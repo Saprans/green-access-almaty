@@ -211,27 +211,27 @@
     if (info) {
       info.innerHTML = `
         <div>
-          <span class="badge-kz">${item.num}</span>
-          <h3 style="margin:8px 0 3px;font-size:19px;font-weight:800;color:#10241c">${item.title}</h3>
-          <div style="font-size:12.5px;color:#688076;font-weight:600">📍 ${item.district}</div>
+          <div class="panel-kicker">${item.num}</div>
+          <h3 class="ba-info-title">${item.title}</h3>
+          <div class="ba-info-sub">${item.district}</div>
         </div>
         <div class="drawer-metrics">
           ${item.metrics.map((m) => `<div class="d-metric"><div class="d-metric-v">${m.v}</div><div class="d-metric-l">${m.l}</div></div>`).join("")}
         </div>
         <div>
           <div class="chip-label">Анықталған проблемалар</div>
-          <div class="tag-row">${item.problems.map((p) => `<span class="info-tag red">⚠ ${p}</span>`).join("")}</div>
+          <div class="tag-row">${item.problems.map((p) => `<span class="info-tag red">${p}</span>`).join("")}</div>
         </div>
         <div>
-          <div class="chip-label">Ұсынылатын шешімдер (AFTER)</div>
+          <div class="chip-label">Ұсынылатын шешімдер (Кейін)</div>
           <ul class="ba-list">${item.solutions.map((s) => `<li>${s}</li>`).join("")}</ul>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-          <button class="btn-primary" type="button" onclick="window.GAAApp.openDiorama('${item.dioramaId}')">🧊 3D макетте ашу</button>
-          <button class="btn-ghost" type="button" onclick="window.GAAApp.jumpFromBA('${item.id}')">🗺 Картадан көрсету</button>
+        <div class="ba-actions">
+          <button class="btn-primary" type="button" onclick="window.GAAApp.openDiorama('${item.dioramaId}')">3D макетте ашу</button>
+          <button class="btn-secondary" type="button" onclick="window.GAAApp.jumpFromBA('${item.id}')">Картадан көрсету</button>
         </div>
-        <div style="font-size:11px;color:#688076;line-height:1.4;border-top:1px solid rgba(16,61,46,0.1);padding-top:9px">
-          ℹ️ ${item.note}. Команда нақты далалық фото/видео түсіргенде осы <code>assets/</code> файлдарын тікелей алмастыра алады.
+        <div class="ba-footnote">
+          ${item.note}. Далалық фото/видео түсірілгенде <span class="mono">assets/</span> файлдарын тікелей алмастыруға болады.
         </div>
       `;
     }
@@ -280,9 +280,9 @@
     if (!grid) return;
     grid.innerHTML = DATA.matrix.map((row) => `
       <div class="mx-item">
-        <div class="mx-before">ДЕЙІН: ${row.b}</div>
+        <div class="mx-before">${row.b}</div>
         <div class="mx-arrow">↓</div>
-        <div class="mx-after">КЕЙІН: ${row.a}</div>
+        <div class="mx-after">${row.a}</div>
       </div>
     `).join("");
   }
@@ -305,8 +305,8 @@
         cool += m.cool * (areaScaledIds.has(m.id) ? Math.min(1.45, Math.sqrt(areaFactor)) : 1);
         people += Math.round(m.people * (areaScaledIds.has(m.id) ? Math.sqrt(areaFactor) : 1));
       }
-      return `<tr style="${on ? "" : "opacity:0.42"}">
-        <td><b>${m.label}</b><div style="font-size:11px;color:#688076;margin-top:2px">${m.desc}</div></td>
+      return `<tr class="${on ? "" : "off"}">
+        <td><div class="budget-item-name">${m.label}</div><div class="budget-item-desc">${m.desc}</div></td>
         <td style="white-space:nowrap">${m.locked ? '<span class="info-tag green">Негізгі</span>' : on ? '<span class="info-tag blue">Қосылған</span>' : '<span class="info-tag red">Өшірілген</span>'}</td>
         <td class="num">${fmtKzt(cost)}</td>
       </tr>`;
@@ -315,8 +315,8 @@
     const tbody = document.getElementById("budget-tbody");
     if (tbody) {
       tbody.innerHTML = rowsHtml + `<tr class="budget-total-row">
-        <td>БАРЛЫҒЫ (${state.areaHa.toFixed(2).replace(".", ",")} га аумаққа)</td>
-        <td>${state.modulesOn.size}/${DATA.pilotModules.length} модуль</td>
+        <td>Барлығы (${state.areaHa.toFixed(2).replace(".", ",")} га аумаққа)</td>
+        <td class="mono">${state.modulesOn.size}/${DATA.pilotModules.length} модуль</td>
         <td class="num">${fmtKzt(total)}</td>
       </tr>`;
     }
@@ -333,9 +333,10 @@
     if (capBar) capBar.style.width = `${capPct}%`;
     const capNote = document.getElementById("cap-note");
     if (capNote) {
+      capNote.classList.toggle("over", total > BUDGET_CAP);
       capNote.textContent = total <= BUDGET_CAP
-        ? `✅ budget.open-almaty.kz «Халық қатысатын бюджет» шегіне (324,3 млн ₸) толық сәйкес келеді · Қор: ${fmtMln(BUDGET_CAP - total)}`
-        : `⚠ Бір пилотқа арналған шектен асты (${fmtMln(total - BUDGET_CAP)}) — кезеңдік бөлу ұсынылады`;
+        ? `Шектен аспайды (324,3 млн ₸) · Қор: ${fmtMln(BUDGET_CAP - total)}`
+        : `Бір пилоттық шектен асты (+${fmtMln(total - BUDGET_CAP)}) — кезеңдік бөлу ұсынылады`;
     }
 
     const toggles = document.getElementById("pilot-module-toggles");
@@ -344,11 +345,11 @@
         const on = state.modulesOn.has(m.id);
         const cost = Math.round(m.cost * (areaScaledIds.has(m.id) ? areaFactor : 1));
         return `<label class="mod-toggle ${on ? "on" : ""}" style="${m.locked ? "cursor:default" : ""}">
-          <div style="display:flex;align-items:center;gap:9px;min-width:0;padding-right:8px">
+          <div class="mod-toggle-left">
             <input type="checkbox" data-mod="${m.id}" ${on ? "checked" : ""} ${m.locked ? "disabled" : ""}>
-            <span style="font-size:12px;font-weight:700;color:#10241c">${m.label}</span>
+            <span class="mod-toggle-lbl">${m.label}</span>
           </div>
-          <span style="font-size:11.5px;font-weight:800;color:#0c4b37;white-space:nowrap">${fmtMln(cost)}</span>
+          <span class="mod-toggle-cost">${fmtMln(cost)}</span>
         </label>`;
       }).join("");
       toggles.querySelectorAll("input[data-mod]").forEach((cb) => {
@@ -381,12 +382,12 @@
     if (dBox) {
       const sorted = [...DISTRICTS.features].map((f) => f.properties).sort((a, b) => a.cov2026 - b.cov2026);
       dBox.innerHTML = sorted.map((p) => {
-        const col = p.cov2026 < 25 ? "#dc5847" : p.cov2026 < 38 ? "#e67e45" : p.cov2026 < 48 ? "#eab308" : "#146c51";
+        const col = p.cov2026 < 25 ? "#b84a3b" : p.cov2026 < 38 ? "#a8623b" : p.cov2026 < 48 ? "#9a6e1f" : "#1b5e43";
         return `<div class="chart-row">
           <span class="chart-lbl">${p.name}</span>
-          <div class="chart-track" style="position:relative">
-            <div class="chart-bar" data-w="${p.cov2035}" style="position:absolute;inset:0 auto 0 0;width:0%;background:rgba(20,108,81,0.22);color:transparent"></div>
-            <div class="chart-bar" data-w="${p.cov2026}" style="position:relative;width:0%;background:${col}">${p.cov2026.toFixed(1).replace(".", ",")}%</div>
+          <div class="chart-track">
+            <div class="chart-bar-ghost chart-bar" data-w="${p.cov2035}" style="width:0%;color:transparent"></div>
+            <div class="chart-bar" data-w="${p.cov2026}" style="width:0%;background:${col}">${p.cov2026.toFixed(1).replace(".", ",")}%</div>
           </div>
           <span class="chart-val">→ ${p.cov2035.toFixed(0)}%</span>
         </div>`;
@@ -396,15 +397,15 @@
     const sBox = document.getElementById("res-survey-chart");
     if (sBox) {
       sBox.innerHTML = DATA.surveyProblems.map((p) => `
-        <div style="margin-bottom:12px">
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:750;margin-bottom:4px">
+        <div class="sv-item">
+          <div class="sv-head">
             <span>${p.label}</span>
-            <span style="color:${p.color}">${p.pct.toFixed(1).replace(".", ",")}%</span>
+            <span class="sv-pct" style="color:${p.color}">${p.pct.toFixed(1).replace(".", ",")}%</span>
           </div>
-          <div class="chart-track" style="height:14px">
-            <div class="chart-bar" data-w="${p.pct * 1.6}" style="width:0%;background:${p.color}"></div>
+          <div class="sv-track">
+            <div class="sv-fill chart-bar" data-w="${p.pct}" style="width:0%;padding:0;background:${p.color}"></div>
           </div>
-          <div style="font-size:11px;color:#415c51;margin-top:3px">↳ Шешім: ${p.action}</div>
+          <div class="sv-action">→ ${p.action}</div>
         </div>
       `).join("");
     }
@@ -462,9 +463,9 @@
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#fdfbf7";
     ctx.fillRect(0, 0, size, size);
-    ctx.fillStyle = "#0f4d39";
+    ctx.fillStyle = "#1f1b16";
     for (let r = 0; r < count; r++) {
       for (let c = 0; c < count; c++) {
         if (qr.isDark(r, c)) {

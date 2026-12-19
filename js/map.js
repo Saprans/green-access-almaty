@@ -16,12 +16,24 @@
     "Түрксіб":   [76.956, 43.362]
   };
 
+  const ICON = {
+    tree: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M12 3 6 12h4l-2 5h8l-2-5h4z"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+    wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 5-2.5 5-2.5"/><path d="M2 15c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 5-2.5 5-2.5"/></svg>',
+    bus:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 17v2M16 17v2"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    play: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+    pause:'<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>',
+    check:'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+    cross:'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+  };
+
   const AMENITY_META = [
-    { key: "bench",     label: "Орындықтар",       icon: "🪑" },
-    { key: "kids",      label: "Балалар алаңы",    icon: "🛝" },
-    { key: "sport",     label: "Спорт алаңы",      icon: "🏃" },
-    { key: "wc",        label: "Дәретхана",        icon: "🚻" },
-    { key: "inclusive", label: "Инклюзивті жолдар", icon: "♿" }
+    { key: "bench",     label: "Орындықтар" },
+    { key: "kids",      label: "Балалар алаңы" },
+    { key: "sport",     label: "Спорт алаңы" },
+    { key: "wc",        label: "Дәретхана" },
+    { key: "inclusive", label: "Инклюзивті жолдар" }
   ];
 
   const PROP_KIND_LABELS = {
@@ -63,11 +75,11 @@
   };
 
   function coverageColor(cov) {
-    if (cov < 25) return "#dc5847";
-    if (cov < 36) return "#e67e45";
-    if (cov < 48) return "#eab308";
-    if (cov < 62) return "#3da362";
-    return "#146c51";
+    if (cov < 25) return "#b84a3b";
+    if (cov < 36) return "#a8623b";
+    if (cov < 48) return "#9a6e1f";
+    if (cov < 62) return "#4f7d64";
+    return "#1b5e43";
   }
 
   function makeCircle(center, radiusMeters, steps = 40) {
@@ -240,10 +252,10 @@
       source: "rivers",
       layout: { "line-cap": "round", "line-join": "round" },
       paint: {
-        "line-color": "#10b981",
+        "line-color": "#1b5e43",
         "line-width": 7,
-        "line-opacity": 0.35,
-        "line-blur": 4
+        "line-opacity": 0.28,
+        "line-blur": 3
       }
     });
     map.addLayer({
@@ -252,9 +264,9 @@
       source: "rivers",
       layout: { "line-cap": "round", "line-join": "round" },
       paint: {
-        "line-color": "#0284c7",
-        "line-width": 3.2,
-        "line-opacity": 0.92
+        "line-color": "#2a6f8f",
+        "line-width": 3,
+        "line-opacity": 0.90
       }
     });
 
@@ -265,27 +277,27 @@
 
     map.addLayer({
       id: "iso-15-fill", type: "fill", source: "iso-15",
-      paint: { "fill-color": "#0ea5e9", "fill-opacity": 0.08 }
+      paint: { "fill-color": "#2a6f8f", "fill-opacity": 0.08 }
     });
     map.addLayer({
       id: "iso-15-line", type: "line", source: "iso-15",
-      paint: { "line-color": "#0284c7", "line-width": 1.1, "line-opacity": 0.55, "line-dasharray": [4, 3] }
+      paint: { "line-color": "#2a6f8f", "line-width": 1.1, "line-opacity": 0.55, "line-dasharray": [4, 3] }
     });
     map.addLayer({
       id: "iso-10-fill", type: "fill", source: "iso-10",
-      paint: { "fill-color": "#2e9e5b", "fill-opacity": 0.14 }
+      paint: { "fill-color": "#4f7d64", "fill-opacity": 0.14 }
     });
     map.addLayer({
       id: "iso-10-line", type: "line", source: "iso-10",
-      paint: { "line-color": "#1d8360", "line-width": 1.3, "line-opacity": 0.65 }
+      paint: { "line-color": "#4f7d64", "line-width": 1.3, "line-opacity": 0.65 }
     });
     map.addLayer({
       id: "iso-5-fill", type: "fill", source: "iso-5",
-      paint: { "fill-color": "#146c51", "fill-opacity": 0.24 }
+      paint: { "fill-color": "#1b5e43", "fill-opacity": 0.22 }
     });
     map.addLayer({
       id: "iso-5-line", type: "line", source: "iso-5",
-      paint: { "line-color": "#0c4b37", "line-width": 1.6, "line-opacity": 0.85 }
+      paint: { "line-color": "#144833", "line-width": 1.5, "line-opacity": 0.85 }
     });
 
     // Clickable districts -> drawer
@@ -312,20 +324,7 @@
       const anchor = LABEL_ANCHORS[p.name] || [p.lon, p.lat];
       const el = document.createElement("div");
       el.className = "dist-map-label";
-      el.style.cssText = [
-        "padding:3px 8px",
-        "border-radius:999px",
-        "background:rgba(255,255,255,0.92)",
-        "border:1.5px solid " + coverageColor(p.cov2026),
-        "box-shadow:0 4px 12px rgba(10,40,29,0.16)",
-        "font-size:10.5px",
-        "font-weight:800",
-        "color:#10241c",
-        "white-space:nowrap",
-        "cursor:pointer",
-        "pointer-events:auto",
-        "transition:border-color 0.35s ease, transform 0.2s ease"
-      ].join(";");
+      el.style.borderColor = coverageColor(p.cov2026);
       el.innerHTML = `${p.name} <span style="color:${coverageColor(p.cov2026)}">${p.cov2026.toFixed(1).replace(".", ",")}%</span>`;
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
@@ -342,11 +341,11 @@
       el.className = "mk-park";
       el.setAttribute("role", "button");
       el.setAttribute("aria-label", p.shortName);
-      el.innerHTML = p.kind === "botanic" ? "🌿" : p.kind === "corridor" ? "🌊" : "🌳";
+      el.innerHTML = p.kind === "botanic" ? ICON.leaf : p.kind === "corridor" ? ICON.wave : ICON.tree;
       const countYes = AMENITY_META.filter((m) => p.amenities[m.key]).length;
 
       const popup = new maplibregl.Popup({ offset: 18, closeButton: false, closeOnClick: false })
-        .setHTML(`<div style="font-size:12px"><b>${p.shortName}</b><br><span style="color:#415c51">${p.district} · ${p.areaHa.toFixed(1).replace(".", ",")} га · Инфрақұрылым: ${countYes}/5</span></div>`);
+        .setHTML(`<div style="font-size:12px"><b>${p.shortName}</b><br><span style="color:#544c42">${p.district} · ${p.areaHa.toFixed(1).replace(".", ",")} га · ${countYes}/5</span></div>`);
 
       el.addEventListener("mouseenter", () => popup.setLngLat(p.coords).addTo(map));
       el.addEventListener("mouseleave", () => popup.remove());
@@ -367,10 +366,10 @@
       el.className = pr.kind === "busstop" ? "mk-bus" : "mk-prop";
       el.setAttribute("role", "button");
       el.setAttribute("aria-label", pr.name);
-      el.innerHTML = pr.kind === "busstop" ? "🚌" : pr.kind === "corridor" ? "〰" : "＋";
+      el.innerHTML = pr.kind === "busstop" ? ICON.bus : pr.kind === "corridor" ? ICON.wave : ICON.plus;
 
       const popup = new maplibregl.Popup({ offset: 20, closeButton: false, closeOnClick: false })
-        .setHTML(`<div style="font-size:12px"><b style="color:#0c4b37">${pr.name}</b><br><span style="color:#415c51">${pr.year} ж. · ${pr.budget} · ${pr.cooling}</span></div>`);
+        .setHTML(`<div style="font-size:12px"><b style="color:#1b5e43">${pr.name}</b><br><span style="color:#544c42">${pr.year} ж. · ${pr.budget} · ${pr.cooling}</span></div>`);
 
       el.addEventListener("mouseenter", () => popup.setLngLat(pr.coords).addTo(map));
       el.addEventListener("mouseleave", () => popup.remove());
@@ -418,15 +417,15 @@
       if (!showParks) return;
       if (state.layers.amenities && filterKey !== "all") {
         const has = Boolean(park.amenities[filterKey]);
-        el.style.background = has ? "#146c51" : "#dc5847";
-        el.style.opacity = has ? "1" : "0.78";
+        el.style.background = has ? "#1b5e43" : "#b84a3b";
+        el.style.opacity = has ? "1" : "0.75";
         el.style.boxShadow = has
-          ? "0 0 0 5px rgba(20,108,81,0.28), 0 4px 12px rgba(0,0,0,0.28)"
-          : "0 0 0 4px rgba(220,88,71,0.25), 0 4px 10px rgba(0,0,0,0.2)";
+          ? "0 0 0 3px rgba(27,94,67,0.28)"
+          : "0 0 0 3px rgba(184,74,59,0.25)";
       } else {
-        el.style.background = "#146c51";
+        el.style.background = "#1b5e43";
         el.style.opacity = "1";
-        el.style.boxShadow = "0 4px 12px rgba(20, 108, 81, 0.4)";
+        el.style.boxShadow = "0 2px 6px rgba(31,27,22,0.25)";
       }
     });
 
@@ -514,29 +513,29 @@
 
     const amenHtml = AMENITY_META.map((m) => {
       const yes = Boolean(park.amenities[m.key]);
-      return `<div class="amenity-item ${yes ? "yes" : "no"}">${m.icon} ${m.label}: <b>${yes ? "Бар" : "Жоқ"}</b></div>`;
+      return `<div class="amenity-item ${yes ? "yes" : "no"}">${yes ? ICON.check : ICON.cross}<span>${m.label}</span></div>`;
     }).join("");
 
     body.innerHTML = `
       <div>
         <div class="drawer-title">${park.name}</div>
-        <div class="drawer-addr">📍 ${park.address} · Ауданы: <b>${park.areaHa.toFixed(1).replace(".", ",")} га</b></div>
+        <div class="drawer-addr">${park.address} · <span class="mono">${park.areaHa.toFixed(1).replace(".", ",")} га</span></div>
       </div>
       <div class="drawer-metrics">
-        <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses5)}</div><div class="d-metric-l">5 мин (400 м) үй</div></div>
-        <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses10)}</div><div class="d-metric-l">10 мин (800 м) үй</div></div>
-        <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses15)}</div><div class="d-metric-l">15 мин (1,2 км) үй</div></div>
+        <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses5)}</div><div class="d-metric-l">5 мин · 400 м</div></div>
+        <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses10)}</div><div class="d-metric-l">10 мин · 800 м</div></div>
+        <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses15)}</div><div class="d-metric-l">15 мин · 1,2 км</div></div>
       </div>
-      <div style="font-size:12px;color:#415c51;background:#eef5f1;padding:8px 11px;border-radius:10px;">
-        🏫 Мектептер (15 мин): <b>${park.schools}</b> &nbsp;·&nbsp; 🏥 Емханалар: <b>${park.clinics}</b>
+      <div class="drawer-info-strip">
+        Мектеп (15 мин): <b class="mono">${park.schools}</b> · Емхана: <b class="mono">${park.clinics}</b>
       </div>
       <div>
-        <div class="chip-label" style="margin-bottom:6px">Саябақ инфрақұрылымы (4-қабат)</div>
+        <div class="chip-label">Саябақ инфрақұрылымы (4-қабат)</div>
         <div class="amenity-grid">${amenHtml}</div>
       </div>
-      <p style="margin:0;font-size:12.5px;color:#415c51;line-height:1.48">${park.note}</p>
-      <button class="btn-ghost" type="button" onclick="window.GAAApp.switchView('pilot')">
-        Пилоттық бюджет пен материалдар →
+      <p class="drawer-note">${park.note}</p>
+      <button class="btn-secondary" type="button" onclick="window.GAAApp.switchView('pilot')">
+        Пилоттық бюджет пен материалдар
       </button>
     `;
     drawer.classList.add("open");
@@ -555,28 +554,28 @@
 
     const actions = [];
     if (prop.dioramaId) {
-      actions.push(`<button class="btn-primary" type="button" onclick="window.GAAApp.openDiorama('${prop.dioramaId}')">🧊 3D макетте көру</button>`);
+      actions.push(`<button class="btn-primary" type="button" onclick="window.GAAApp.openDiorama('${prop.dioramaId}')">3D макетте көру</button>`);
     }
     if (prop.beforeAfterId) {
-      actions.push(`<button class="btn-ghost" type="button" onclick="window.GAAApp.openBeforeAfter('${prop.beforeAfterId}')">⇆ Дейін / Кейін салыстыру</button>`);
+      actions.push(`<button class="btn-secondary" type="button" onclick="window.GAAApp.openBeforeAfter('${prop.beforeAfterId}')">Бұрын / Кейін салыстыру</button>`);
     }
-    actions.push(`<button class="btn-ghost" type="button" onclick="window.GAAApp.switchView('pilot')">₸ Бюджет калькуляторы</button>`);
+    actions.push(`<button class="btn-secondary" type="button" onclick="window.GAAApp.switchView('pilot')">Бюджет калькуляторы</button>`);
 
     body.innerHTML = `
       <div>
         <div class="drawer-title">${prop.name}</div>
-        <div class="drawer-addr">📍 ${prop.address} · ${PROP_KIND_LABELS[prop.kind] || ""}</div>
+        <div class="drawer-addr">${prop.address} · ${PROP_KIND_LABELS[prop.kind] || ""}</div>
       </div>
       <div class="drawer-metrics">
         <div class="d-metric"><div class="d-metric-v">${prop.budget}</div><div class="d-metric-l">Болжам бюджет</div></div>
         <div class="d-metric"><div class="d-metric-v">${prop.cooling}</div><div class="d-metric-l">Салқындау</div></div>
         <div class="d-metric"><div class="d-metric-v">${prop.areaHa < 0.1 ? "1 павильон" : prop.areaHa.toFixed(2).replace(".", ",") + " га"}</div><div class="d-metric-l">Көлемі</div></div>
       </div>
-      <div style="font-size:12px;color:#0f5a40;background:#ecfdf5;border:1px solid #b7ebd1;padding:9px 11px;border-radius:10px;font-weight:700">
-        👥 Қамтылатын халық: ${prop.residents}
+      <div class="drawer-info-strip accent">
+        Қамтылатын халық: ${prop.residents}
       </div>
-      <p style="margin:0;font-size:12.5px;color:#415c51;line-height:1.48">${prop.note}</p>
-      <div style="display:flex;flex-direction:column;gap:8px">${actions.join("")}</div>
+      <p class="drawer-note">${prop.note}</p>
+      <div style="display:flex;flex-direction:column;gap:6px">${actions.join("")}</div>
     `;
     drawer.classList.add("open");
   }
@@ -600,26 +599,26 @@
     body.innerHTML = `
       <div>
         <div class="drawer-title">${p.name} ауданы</div>
-        <div class="drawer-addr">👥 Халқы: ${p.pop} &nbsp;·&nbsp; Тіркелген нысандар: <b>${p.count}</b> (${String(p.share).replace(".", ",")}%)</div>
+        <div class="drawer-addr">Халқы: ${p.pop} · Тіркелген нысандар: <span class="mono">${p.count} (${String(p.share).replace(".", ",")}%)</span></div>
       </div>
       <div class="drawer-metrics">
         <div class="d-metric"><div class="d-metric-v" style="color:${coverageColor(c26)}">${c26.toFixed(1).replace(".", ",")}%</div><div class="d-metric-l">2026 қазіргі</div></div>
         <div class="d-metric"><div class="d-metric-v" style="color:${coverageColor(c35)}">${c35.toFixed(0)}%</div><div class="d-metric-l">2035 мақсат</div></div>
-        <div class="d-metric"><div class="d-metric-v" style="color:#146c51">${c40.toFixed(0)}%</div><div class="d-metric-l">2040 болжам</div></div>
+        <div class="d-metric"><div class="d-metric-v" style="color:#1b5e43">${c40.toFixed(0)}%</div><div class="d-metric-l">2040 болжам</div></div>
       </div>
-      <div style="background:#eef5f1;border-radius:12px;padding:10px 12px;font-size:12px;color:#10241c">
-        <div style="font-weight:800;margin-bottom:4px">Жылдар бойынша өсім серпіні</div>
-        <div style="display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums">
-          <span><b>2026:</b> ${c26.toFixed(1)}%</span> →
-          <span><b>2029:</b> ${c29.toFixed(0)}%</span> →
-          <span><b>2040:</b> ${c40.toFixed(0)}%</span>
+      <div class="drawer-info-strip">
+        <div style="font-weight:500;margin-bottom:4px;color:var(--ink)">Жылдар бойынша өсім серпіні</div>
+        <div class="mono" style="display:flex;gap:8px;align-items:center">
+          <span>2026: ${c26.toFixed(1).replace(".", ",")}%</span> →
+          <span>2029: ${c29.toFixed(0)}%</span> →
+          <span>2040: ${c40.toFixed(0)}%</span>
         </div>
       </div>
       <div>
-        <div class="chip-label" style="margin-bottom:4px">Басым іс-шара (3.2 & 3.4)</div>
-        <p style="margin:0;font-size:12.5px;color:#415c51;line-height:1.48">${p.action}</p>
+        <div class="chip-label">Басым іс-шара (3.2 және 3.4)</div>
+        <p class="drawer-note">${p.action}</p>
       </div>
-      <button class="btn-primary" type="button" onclick="window.GAAApp.switchView('beforeafter')">⇆ Дейін / Кейін шешімдерін көру</button>
+      <button class="btn-primary" type="button" onclick="window.GAAApp.switchView('beforeafter')">Бұрын / Кейін шешімдерін көру</button>
     `;
     drawer.classList.add("open");
   }
@@ -676,11 +675,11 @@
       state.playing = false;
       clearInterval(state.playTimer);
       state.playTimer = null;
-      if (btn) btn.innerHTML = "▶";
+      if (btn) btn.innerHTML = ICON.play;
       return;
     }
     state.playing = true;
-    if (btn) btn.innerHTML = "❚❚";
+    if (btn) btn.innerHTML = ICON.pause;
     state.playTimer = setInterval(() => {
       const nextIdx = (YEARS.indexOf(state.year) + 1) % YEARS.length;
       state.year = YEARS[nextIdx];

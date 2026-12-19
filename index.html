@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GREEN ACCESS ALMATY — Интерактивті жасыл аймақтар картасы &amp; 3D модель</title>
-  <meta name="description" content="Алматы қаласының жасыл аймақтары, 5/10/15 минуттық жаяу қолжетімділік, 3D пилоттық макет, Дейін/Кейін салыстыру және Халық бюджеті есебі.">
+  <title>Green Access Almaty — Интерактивті жасыл аймақтар картасы</title>
+  <meta name="description" content="Алматы қаласының жасыл аймақтары, 5/10/15 минуттық жаяу қолжетімділік, 3D пилоттық макет, Бұрын/Кейін салыстыру және Халық бюджеті есебі.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b5e43'/%3E%3Cpath d='M8 21h16M8 16h10l6-4M10 11v10' fill='none' stroke='%23fdfbf7' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="css/app.css">
@@ -27,44 +28,42 @@
   <!-- TOP NAVIGATION -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22V12"/>
-          <path d="M12 12C12 7 7 3 2 4c0 5 4 9 10 8Z"/>
-          <path d="M12 12c0-5 5-9 10-8 0 5-4 9-10 8Z"/>
-        </svg>
-      </div>
-      <div>
-        <div class="brand-title">GREEN ACCESS ALMATY</div>
-        <div class="brand-sub">JASYL QALA · 3.2 &amp; 3.4 интерактивті зерттеу моделі</div>
+      <svg class="brand-mark" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <path d="M2 15h16"/>
+        <path d="M2 11h10l6-4"/>
+        <path d="M6 15V6h4"/>
+      </svg>
+      <div class="brand-copy">
+        <div class="brand-title">Green Access Almaty</div>
+        <div class="brand-sub">Jasyl Qala · 3.2 &amp; 3.4 зерттеу атласы</div>
       </div>
     </div>
 
     <nav class="nav-tabs" aria-label="Негізгі бөлімдер">
       <button class="nav-tab active" type="button" data-view="map">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
         Карта
       </button>
       <button class="nav-tab" type="button" data-view="3d">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>
-        3D Модель
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>
+        3D модель
       </button>
       <button class="nav-tab" type="button" data-view="beforeafter">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 2v20"/></svg>
-        Дейін / Кейін
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 2v20"/></svg>
+        Бұрын / Кейін
       </button>
       <button class="nav-tab" type="button" data-view="pilot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        Пилот &amp; Бюджет
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h4"/></svg>
+        Пилот және бюджет
       </button>
       <button class="nav-tab" type="button" data-view="research">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7"/><rect x="12" y="7" width="3" height="11"/><rect x="17" y="13" width="3" height="5"/></svg>
-        Зерттеу &amp; QR
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-3"/></svg>
+        Зерттеу және QR
       </button>
     </nav>
 
     <div class="topbar-right">
-      <div class="pill-stat"><span class="pill-dot"></span>8 аудан · 17/101 саябақ · 10 жоба</div>
+      <div class="meta-stat">8 аудан · 17/101 саябақ · 10 жоба</div>
     </div>
   </header>
 
@@ -76,15 +75,15 @@
 
       <!-- Left Layer Control Panel -->
       <aside class="map-overlay-left">
-        <div class="glass-card panel-scroll">
+        <div class="sheet-card panel-scroll">
           <div class="panel-head">
             <span class="panel-title">Карта қабаттары</span>
-            <span class="badge-kz">5 қабат</span>
+            <span class="meta-count">5 қабат</span>
           </div>
 
           <div class="layer-list">
             <button class="layer-btn active" type="button" data-layer="parks">
-              <span class="layer-swatch" style="background:#146c51"></span>
+              <span class="layer-swatch" style="background:#1b5e43"></span>
               <span class="layer-info">
                 <span class="layer-name">1. Жасыл аймақтар</span>
                 <span class="layer-desc">Саябақ, сквер, ботаникалық бақ</span>
@@ -93,7 +92,7 @@
             </button>
 
             <button class="layer-btn active" type="button" data-layer="isochrone">
-              <span class="layer-swatch" style="background:linear-gradient(135deg,#146c51,#0ea5e9)"></span>
+              <span class="layer-swatch" style="background:#2a6f8f"></span>
               <span class="layer-info">
                 <span class="layer-name">2. Қолжетімділік радиусы</span>
                 <span class="layer-desc">5 / 10 / 15 мин жаяу жол</span>
@@ -102,7 +101,7 @@
             </button>
 
             <button class="layer-btn active" type="button" data-layer="deficit">
-              <span class="layer-swatch" style="background:#dc5847"></span>
+              <span class="layer-swatch" style="background:#b84a3b"></span>
               <span class="layer-info">
                 <span class="layer-name">3. Жетіспейтін аумақтар</span>
                 <span class="layer-desc">8 аудан · қызыл = тапшылық</span>
@@ -111,7 +110,7 @@
             </button>
 
             <button class="layer-btn active" type="button" data-layer="amenities">
-              <span class="layer-swatch" style="background:#eab308"></span>
+              <span class="layer-swatch" style="background:#9a6e1f"></span>
               <span class="layer-info">
                 <span class="layer-name">4. Инфрақұрылым сүзгісі</span>
                 <span class="layer-desc">Орындық, балалар, спорт, дәретхана</span>
@@ -120,7 +119,7 @@
             </button>
 
             <button class="layer-btn active" type="button" data-layer="proposals">
-              <span class="layer-swatch" style="background:linear-gradient(135deg,#16a34a,#0284c7)"></span>
+              <span class="layer-swatch" style="background:#3d7a5e"></span>
               <span class="layer-info">
                 <span class="layer-name">5. Біздің ұсыныстарымыз</span>
                 <span class="layer-desc">Жаңа саябақ, аялдама, өзен дәлізі</span>
@@ -152,7 +151,7 @@
           </div>
 
           <div class="chip-section">
-            <div class="chip-label">Аудандар рейтингі (басып көріңіз)</div>
+            <div class="chip-label">Аудандар рейтингі</div>
             <div id="dist-mini" class="dist-mini"></div>
           </div>
         </div>
@@ -165,21 +164,23 @@
           <button class="seg-btn" type="button" data-basemap="dark">Қараңғы</button>
           <button class="seg-btn" type="button" data-basemap="sat">Спутник</button>
           <button class="seg-btn active" type="button" id="map-3d-toggle">3D аумақ</button>
-          <button class="seg-btn" type="button" id="map-reset-btn" title="Алматыға оралу">↺</button>
+          <button class="seg-btn" type="button" id="map-reset-btn" title="Алматыға оралу" aria-label="Алматыға оралу">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
         </div>
 
         <div class="quick-sites">
-          <div class="chip-label" style="margin:2px 4px 2px">3 проблемалық локация</div>
+          <div class="chip-label quick-head">3 проблемалық локация</div>
           <button class="quick-site-btn" type="button" data-fly-prop="prop_sayaly_park">
-            <span class="quick-dot" style="background:#16a34a"></span>
+            <span class="quick-dot" style="background:#1b5e43"></span>
             Саялы · Шағын саябақ (пилот)
           </button>
           <button class="quick-site-btn" type="button" data-fly-prop="prop_kalkaman_stop">
-            <span class="quick-dot" style="background:#0284c7"></span>
+            <span class="quick-dot" style="background:#2a6f8f"></span>
             Қалқаман · Жасыл аялдама
           </button>
           <button class="quick-site-btn" type="button" data-fly-prop="prop_corridor_bak">
-            <span class="quick-dot" style="background:#0d9488"></span>
+            <span class="quick-dot" style="background:#4f6f5e"></span>
             ҮАК / Есентай · Жасыл дәліз
           </button>
         </div>
@@ -189,7 +190,9 @@
       <aside id="detail-drawer" class="detail-drawer" aria-label="Нысан туралы толық ақпарат">
         <div class="drawer-hero">
           <img id="drawer-hero-img" src="assets/tier_1_park.jpg" alt="">
-          <button id="drawer-close-btn" class="drawer-close" type="button" aria-label="Жабу">×</button>
+          <button id="drawer-close-btn" class="drawer-close" type="button" aria-label="Жабу">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
           <span id="drawer-tag" class="drawer-tag"></span>
         </div>
         <div id="drawer-body" class="drawer-body"></div>
@@ -198,13 +201,15 @@
       <!-- Bottom Timeline Simulation Dock -->
       <div class="timeline-dock">
         <div class="tl-left">
-          <button id="tl-play-btn" class="tl-play" type="button" title="Уақыт болжамын ойнату" aria-label="Ойнату">▶</button>
+          <button id="tl-play-btn" class="tl-play" type="button" title="Уақыт болжамын ойнату" aria-label="Ойнату">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
           <div class="tl-slider-wrap">
             <div class="tl-header">
               <span class="tl-title" id="tl-note">Қазіргі жағдай (2026)</span>
               <span class="tl-year" id="tl-year">2026 ж.</span>
             </div>
-            <input id="tl-slider" class="range-emerald" type="range" min="0" max="3" step="1" value="0" aria-label="Даму кезеңі">
+            <input id="tl-slider" class="range-track-input" type="range" min="0" max="3" step="1" value="0" aria-label="Даму кезеңі">
           </div>
         </div>
 
@@ -234,9 +239,9 @@
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="eyebrow">🧊 WebGL · Интерактивті 3D макет</div>
-            <h1 class="page-h1">Алматыда не саламыз? — 3D жоба</h1>
-            <p class="page-lead">Тінтуірмен бұрыңыз, жақындатыңыз және төмендегі жүгірткімен бос жердің жасыл кеңістікке қалай айналатынын нақты уақытта көріңіз.</p>
+            <div class="page-kicker">WebGL · Нақты CC0 3D ассеттер (Poly Haven, Quaternius, Kenney)</div>
+            <h1 class="page-h1">Алматыда не саламыз: 3D пилоттық модельдер</h1>
+            <p class="page-lead">Тінтуірмен бұрып, жақындатыңыз және төмендегі жүгірткімен бос аумақтың жасыл кеңістікке айналуын қараңыз.</p>
           </div>
         </div>
 
@@ -245,54 +250,62 @@
             <canvas id="diorama-canvas"></canvas>
 
             <div class="stage-top-left">
-              <button class="stage-chip active" type="button" data-scene="pocket">🌳 «Саялы» саябағы</button>
-              <button class="stage-chip" type="button" data-scene="busstop">🚌 «Қалқаман» аялдамасы</button>
-              <button class="stage-chip" type="button" data-scene="corridor">🌊 ҮАК / Есентай дәлізі</button>
+              <button class="stage-chip active" type="button" data-scene="pocket"><kbd>1</kbd>«Саялы» саябағы</button>
+              <button class="stage-chip" type="button" data-scene="busstop"><kbd>2</kbd>«Қалқаман» аялдамасы</button>
+              <button class="stage-chip" type="button" data-scene="corridor"><kbd>3</kbd>ҮАК / Есентай дәлізі</button>
             </div>
 
             <div class="stage-hud-bottom">
               <div class="hud-kpi-group">
-                <div><div class="hud-kpi-v" id="hud-temp">+35,8 °C</div><div class="hud-kpi-l">Беткі темп. (жер)</div></div>
-                <div><div class="hud-kpi-v" id="hud-delta">−6,2 °C</div><div class="hud-kpi-l">Беткі салқ. (ауа −2,8 °C)</div></div>
-                <div><div class="hud-kpi-v" id="hud-canopy">31%</div><div class="hud-kpi-l">Көлеңке үлесі</div></div>
+                <div><div class="hud-kpi-v" id="hud-temp">+34,4 °C</div><div class="hud-kpi-l">Беткі темп. (жер)</div></div>
+                <div><div class="hud-kpi-v" id="hud-delta">−7,6 °C</div><div class="hud-kpi-l">Беткі салқ. (ауа −2,8 °C)</div></div>
+                <div><div class="hud-kpi-v" id="hud-canopy">38%</div><div class="hud-kpi-l">Көлеңке үлесі</div></div>
                 <div><div class="hud-kpi-v" id="hud-budget">48,5 млн ₸</div><div class="hud-kpi-l">Болжам бюджет</div></div>
               </div>
               <div class="stage-hint">Сүйреу — бұру · Доңғалақ — зум</div>
             </div>
 
+            <div id="diorama-loader" class="diorama-loader">
+              <div class="loader-box">
+                <div class="loader-title">3D ассеттер жүктелуде</div>
+                <div class="loader-bar"><div class="loader-fill" id="diorama-loader-fill"></div></div>
+                <div class="loader-meta" id="diorama-loader-meta">HDRI, PBR және GLB модельдер</div>
+              </div>
+            </div>
+
             <div id="diorama-fallback" class="diorama-fallback">
-              <img src="assets/after_pocket_park.jpg" alt="3D макет алдын ала қарау" style="max-width:440px;width:100%;border-radius:16px">
-              <div style="font-size:13px;color:#415c51">Бұл құрылғыда WebGL қолжетімсіз. Жоғарыда «Дейін / Кейін» бөлімінен жобалық визуалды қараңыз.</div>
+              <img src="assets/after_pocket_park.jpg" alt="3D макет алдын ала қарау">
+              <p class="fallback-note">Бұл құрылғыда WebGL қолжетімсіз. «Бұрын / Кейін» бөлімінен жобалық визуалды қараңыз.</p>
             </div>
           </div>
 
           <aside class="diorama-panel">
             <div>
-              <span class="badge-kz">Басқару панелі</span>
-              <h2 id="d3-info-title" style="margin:8px 0 3px;font-size:18px;font-weight:800;color:#10241c">«Саялы» шағын саябағы</h2>
-              <div id="d3-info-sub" style="font-size:12px;color:#688076;font-weight:600">Алатау ауданы · 0,35 га · Пилот №1</div>
+              <div class="panel-kicker">Басқару панелі</div>
+              <h2 id="d3-info-title" class="d3-title">«Саялы» шағын саябағы</h2>
+              <div id="d3-info-sub" class="d3-sub">Алатау ауданы · 0,35 га · Пилот №1</div>
             </div>
 
             <div class="ctrl-box">
               <div class="ctrl-title">
-                <span>Өзгеріс: ДЕЙІН ↔ КЕЙІН</span>
-                <span class="ctrl-val" id="d3-morph-val">82%</span>
+                <span>Бұрын ↔ Кейін</span>
+                <span class="ctrl-val" id="d3-morph-val">100%</span>
               </div>
-              <input id="d3-morph" class="range-emerald" type="range" min="0" max="100" value="82" aria-label="Жасылдандыру деңгейі">
+              <input id="d3-morph" class="range-track-input" type="range" min="0" max="100" value="100" aria-label="Жасылдандыру деңгейі">
               <div class="ctrl-scale"><span>Бос жер (0%)</span><span>Толық жоба (100%)</span></div>
-              <div style="display:flex;gap:6px;margin-top:9px">
-                <button class="chip" type="button" data-quick-morph="0" style="flex:1">Дейін (0%)</button>
-                <button class="chip active" type="button" data-quick-morph="100" style="flex:1">Кейін (100%)</button>
+              <div class="ctrl-btns">
+                <button class="chip" type="button" data-quick-morph="0">Бұрын (0%)</button>
+                <button class="chip active" type="button" data-quick-morph="100">Кейін (100%)</button>
               </div>
             </div>
 
             <div class="ctrl-box">
               <div class="ctrl-title">
-                <span>Күн уақыты (жарық &amp; LED)</span>
+                <span>Күн уақыты (жарық және LED)</span>
                 <span class="ctrl-val" id="d3-hour-val">14:30</span>
               </div>
-              <input id="d3-hour" class="range-emerald" type="range" min="8" max="20.5" step="0.25" value="14.5" aria-label="Күн уақыты">
-              <div class="ctrl-scale"><span>Таң (08:00)</span><span>Талтүс</span><span>Түн LED (20:30)</span></div>
+              <input id="d3-hour" class="range-track-input" type="range" min="8" max="20.5" step="0.25" value="14.5" aria-label="Күн уақыты">
+              <div class="ctrl-scale"><span>Таң (08:00)</span><span>Талтүс</span><span>Кеш (20:30)</span></div>
             </div>
 
             <div class="ctrl-box">
@@ -307,11 +320,11 @@
 
             <div>
               <div class="chip-label">Макеттегі негізгі шешімдер</div>
-              <ul id="d3-info-list" class="ba-list" style="margin-top:6px"></ul>
+              <ul id="d3-info-list" class="ba-list"></ul>
             </div>
 
-            <button class="btn-primary" type="button" onclick="window.GAAApp.switchView('pilot')" style="margin-top:auto">
-              ₸ Бюджет пен материалдарды есептеу
+            <button class="btn-primary panel-cta" type="button" onclick="window.GAAApp.switchView('pilot')">
+              Бюджет пен материалдарды есептеу
             </button>
           </aside>
         </div>
@@ -319,37 +332,39 @@
     </section>
 
     <!-- ==================== VIEW 3: BEFORE / AFTER ==================== -->
-    <section id="view-beforeafter" class="view" aria-label="Дейін және Кейін салыстыру">
+    <section id="view-beforeafter" class="view" aria-label="Бұрын және Кейін салыстыру">
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="eyebrow">⇆ 3 проблемалық локация · Алматы</div>
-            <h1 class="page-h1">ДЕЙІН / КЕЙІН — нақты визуалды трансформация</h1>
-            <p class="page-lead">Тұтқаны оңға-солға сүйреп салыстырыңыз. Команда далалық фото түсіргенде осы концепт-рендерлерді нақты фотомен ауыстыруға дайын.</p>
+            <div class="page-kicker">3 проблемалық локация · Алматы</div>
+            <h1 class="page-h1">Бұрын / Кейін визуалды салыстыру</h1>
+            <p class="page-lead">Тұтқаны оңға-солға сүйреп салыстырыңыз. Далалық фото түсіргенде осы концепт-рендерлерді нақты фотомен алмастыруға дайын.</p>
           </div>
         </div>
 
         <div id="ba-tabs" class="ba-tabs"></div>
 
         <div class="ba-grid">
-          <div id="ba-compare" class="ba-compare" tabindex="0" role="slider" aria-label="Дейін және кейін салыстыру" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg" alt="Дейін">
+          <div id="ba-compare" class="ba-compare" tabindex="0" role="slider" aria-label="Бұрын және кейін салыстыру" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg" alt="Бұрын">
             <div id="ba-after-wrap" class="ba-after-wrap">
               <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg" alt="Кейін">
             </div>
-            <span class="ba-badge before">ДЕЙІН</span>
-            <span class="ba-badge after">КЕЙІН</span>
+            <span class="ba-badge before">Бұрын</span>
+            <span class="ba-badge after">Кейін</span>
             <span id="ba-note" class="ba-note">Жобалық визуалды концепт</span>
             <div id="ba-handle" class="ba-handle">
-              <div class="ba-knob">⇆</div>
+              <div class="ba-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+              </div>
             </div>
           </div>
 
           <div id="ba-info-card" class="ba-info-card"></div>
         </div>
 
-        <div class="matrix-card">
-          <div class="card-title" style="margin:0">5 шешімдік қалалық түрлендіру матрицасы</div>
+        <div class="card matrix-card">
+          <h2 class="card-title">5 шешімдік қалалық түрлендіру матрицасы</h2>
           <div id="matrix-grid" class="matrix-grid"></div>
         </div>
       </div>
@@ -360,11 +375,14 @@
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="eyebrow">₸ Пилоттық жоба · Open Almaty «Халық бюджеті»</div>
-            <h1 class="page-h1">«Саялы» шағын саябағы — дизайн, материал және смета</h1>
-            <p class="page-lead">Жоба жай идея болып қалмас үшін нақты аумақты, материалдарды және болжам бюджетті интерактивті түрде есептеңіз.</p>
+            <div class="page-kicker">Пилоттық жоба · Open Almaty «Халық қатысатын бюджет»</div>
+            <h1 class="page-h1">«Саялы» шағын саябағы: дизайн, материал және смета</h1>
+            <p class="page-lead">Аумақты, материалдарды және болжам бюджетті интерактивті түрде есептеңіз — деректер 2026–2027 ж. пилотқа негізделген.</p>
           </div>
-          <button class="btn-primary" type="button" onclick="window.GAAApp.openDiorama('pocket')">🧊 3D макетте көру</button>
+          <button class="btn-primary" type="button" onclick="window.GAAApp.openDiorama('pocket')">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>
+            3D макетте көру
+          </button>
         </div>
 
         <div class="kpi-strip">
@@ -372,40 +390,40 @@
             <div class="kpi-big" id="pilot-kpi-cost">48,5 млн ₸</div>
             <div class="kpi-sub">Жобалық болжам бюджет</div>
           </div>
-          <div class="kpi-card meadow">
+          <div class="kpi-card">
             <div class="kpi-big" id="pilot-kpi-cool">−2,8 °C</div>
             <div class="kpi-sub">Жазғы орташа салқындау</div>
           </div>
-          <div class="kpi-card blue">
+          <div class="kpi-card">
             <div class="kpi-big" id="pilot-kpi-people">8 300 адам</div>
             <div class="kpi-sub">10 мин радиустағы тұрғын</div>
           </div>
-          <div class="kpi-card amber">
+          <div class="kpi-card">
             <div class="kpi-big" id="pilot-kpi-cap">15,0%</div>
             <div class="kpi-sub">324,3 млн ₸ лимиттен үлесі</div>
           </div>
         </div>
 
-        <div class="card" style="margin-bottom:18px">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px">
-            <div style="font-size:13px;font-weight:800">budget.open-almaty.kz · «Халық қатысатын бюджет» (324,3 млн ₸ жылдық шек)</div>
-            <div id="cap-note" style="font-size:12px;font-weight:700;color:#0f5a40"></div>
+        <div class="card cap-card">
+          <div class="cap-head">
+            <div class="cap-title">budget.open-almaty.kz · «Халық қатысатын бюджет» (324,3 млн ₸ жылдық шек)</div>
+            <div id="cap-note" class="cap-note"></div>
           </div>
-          <div style="height:10px;border-radius:99px;background:#e3ece7;overflow:hidden">
-            <div id="cap-bar-fill" style="height:100%;width:15%;background:linear-gradient(90deg,#146c51,#2e9e5b);transition:width 0.45s cubic-bezier(0.22,1,0.36,1)"></div>
+          <div class="cap-track">
+            <div id="cap-bar-fill" class="cap-fill"></div>
           </div>
         </div>
 
         <div class="pilot-grid">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
-              <h2 class="card-title" style="margin:0">Материалдар мен жұмыс сметасы (2026–2027)</h2>
-              <div style="display:flex;align-items:center;gap:10px;min-width:220px">
-                <span style="font-size:12px;font-weight:800;white-space:nowrap">Аумағы: <span id="pilot-area-val" style="color:#146c51">0,35 га</span></span>
-                <input id="pilot-area-slider" class="range-emerald" type="range" min="0.20" max="1.00" step="0.05" value="0.35" aria-label="Пилоттық аумақ гектармен">
+            <div class="tbl-toolbar">
+              <h2 class="card-title tbl-title">Материалдар мен жұмыс сметасы (2026–2027)</h2>
+              <div class="area-ctrl">
+                <span class="area-label">Аумағы: <span id="pilot-area-val" class="mono accent-ink">0,35 га</span></span>
+                <input id="pilot-area-slider" class="range-track-input" type="range" min="0.20" max="1.00" step="0.05" value="0.35" aria-label="Пилоттық аумақ гектармен">
               </div>
             </div>
-            <div style="overflow-x:auto">
+            <div class="tbl-scroll">
               <table class="budget-table">
                 <thead>
                   <tr>
@@ -417,19 +435,19 @@
                 <tbody id="budget-tbody"></tbody>
               </table>
             </div>
-            <div style="font-size:11.5px;color:#688076;margin-top:12px;line-height:1.45">
-              * Бағалар 2026 жылғы Алматы қаласының абаттандыру тәжірибесіне негізделген алдын ала есептік бағалау. Іске асыру мерзімі: 2026 күз — жобалау, 2027 көктем–жаз — құрылыс және отырғызу.
-            </div>
+            <p class="table-footnote">
+              Бағалар 2026 жылғы Алматы қаласының абаттандыру тәжірибесіне негізделген алдын ала есептік бағалау. Іске асыру мерзімі: 2026 күз — жобалау, 2027 көктем–жаз — құрылыс және отырғызу.
+            </p>
           </div>
 
           <div class="card">
             <h2 class="card-title">Модульдерді қосу / өшіру</h2>
-            <p style="font-size:12.5px;color:#415c51;margin:-4px 0 12px;line-height:1.4">Қосымша элементтерді белгілеп, бюджет пен салқындау әсерінің қалай өзгеретінін көріңіз.</p>
+            <p class="card-lead">Қосымша элементтерді белгілеп, бюджет пен салқындау әсерінің қалай өзгеретінін көріңіз.</p>
             <div id="pilot-module-toggles"></div>
           </div>
         </div>
 
-        <h2 style="font-size:18px;font-weight:800;margin:26px 0 4px;color:#10241c">Неліктен бұл Алматыда жұмыс істейді? — Әлемдік дәлелдер</h2>
+        <h2 class="section-heading">Неліктен бұл Алматыда жұмыс істейді — әлемдік дәлелдер</h2>
         <div id="world-grid" class="world-grid"></div>
       </div>
     </section>
@@ -439,42 +457,43 @@
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="eyebrow">📊 Зерттеу деректері · GIS 700 м &amp; n=52 сауалнама</div>
+            <div class="page-kicker">Зерттеу деректері · GIS 700 м және n = 52 сауалнама</div>
             <h1 class="page-h1">Талдау нәтижелері және қорғауға арналған QR</h1>
-            <p class="page-lead">Осы беттен нақты 8 аудан деректерін, тұрғындардың негізгі шағымдарын және Canva слайдына қосатын QR-кодты жүктеп ала аласыз.</p>
+            <p class="page-lead">8 аудан деректері, тұрғындардың негізгі шағымдары және Canva немесе PowerPoint слайдына қосатын QR-код.</p>
           </div>
         </div>
 
         <div class="res-grid">
           <div class="card">
             <h2 class="card-title">8 аудан: 700 м қамту (2026 қазіргі → 2035 мақсат)</h2>
-            <p style="font-size:12px;color:#688076;margin:-4px 0 14px">Қалың жолақ — 2026 ж., ашық жасыл көлеңке — 2035 ж. болжам.</p>
+            <p class="card-lead">Қалың жолақ — 2026 ж., ашық жолақ — 2035 ж. болжам.</p>
             <div id="res-districts-chart"></div>
           </div>
 
           <div class="card">
-            <h2 class="card-title">Сауалнама (n=52): басты проблемалар → шешімдер</h2>
+            <h2 class="card-title">Сауалнама (n = 52): басты проблемалар → шешімдер</h2>
             <div id="res-survey-chart"></div>
           </div>
         </div>
 
-        <div class="qr-card">
+        <div class="card qr-card">
           <div id="qr-box" class="qr-box" aria-label="QR код"></div>
-          <div style="flex:1;min-width:240px">
-            <div style="font-size:11px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:#a7f3d0">Canva / PowerPoint қорғауына</div>
-            <h3 style="margin:4px 0 6px;font-size:20px;font-weight:800">Тікелей интерактивті сілтеменің QR-коды</h3>
-            <p style="margin:0 0 12px;font-size:12.5px;color:rgba(255,255,255,0.84);line-height:1.45">GitHub Pages-те жаңа жеке репозиторий ретінде жариялағаннан кейін, сілтемені төменге енгізіп, PNG ретінде жүктеп алыңыз да слайдқа қойыңыз.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              <input id="qr-url-input" type="url" style="flex:1;min-width:220px;padding:9px 12px;border-radius:10px;border:none;font-size:12.5px;color:#10241c;font-weight:600" placeholder="https://saprans.github.io/green-access-almaty/">
-              <button id="qr-update-btn" class="btn-ghost" type="button" style="border:none">Жаңарту</button>
-              <button id="qr-download-btn" class="btn-ghost" type="button" style="border:none;background:#a7f3d0;color:#0c4b37">⬇ PNG жүктеп алу</button>
+          <div class="qr-content">
+            <div class="panel-kicker">Canva / PowerPoint қорғауына</div>
+            <h3 class="qr-title">Тікелей интерактивті сілтеменің QR-коды</h3>
+            <p class="qr-desc">GitHub Pages сілтемесін төменге енгізіп, PNG ретінде жүктеп алыңыз да слайдқа қойыңыз.</p>
+            <div class="qr-actions">
+              <input id="qr-url-input" class="qr-input" type="url" placeholder="https://saprans.github.io/green-access-almaty/">
+              <button id="qr-update-btn" class="btn-secondary" type="button">Жаңарту</button>
+              <button id="qr-download-btn" class="btn-primary" type="button">PNG жүктеп алу</button>
             </div>
           </div>
         </div>
 
-        <div class="card" style="margin-top:18px">
+        <div class="card sources-card">
           <h2 class="card-title">Ғылыми дереккөздер және геодеректер</h2>
           <div id="sources-list" class="sources-list"></div>
+          <p class="credits-line">3D ассеттер: Poly Haven, Quaternius, Kenney (CC0) · Интерфейс жүйесі: unslop (Damir Sokolovsky, CC BY 4.0) · Толық тізім: <span class="mono">CREDITS.md</span></p>
         </div>
       </div>
     </section>
