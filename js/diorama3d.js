@@ -14,7 +14,7 @@ const SCENE_META = {
     tempAfter: 34.4,
     airDelta: "ауа −2,8 °C",
     canopyAfter: 38,
-    budget: "48,5 млн ₸",
+    scope: "0,35 га · 2027",
     features: [
       "28 ыстыққа төзімді ағаш (қарағаш, қайың, қарағай, алма)",
       "Арықпен тамшылатып суару микро-арнасы және тасты жағалау",
@@ -34,10 +34,10 @@ const SCENE_META = {
     tempAfter: 36.2,
     airDelta: "ауа −4,0 °C",
     canopyAfter: 29,
-    budget: "8,4 / 11,2 млн ₸",
+    scope: "1 павильон · 2027",
     features: [
       "Седум жасыл төбе, тік мүк қабырғасы және күн панельдері",
-      "8,4 млн ₸ павильон модулі (+2,8 млн ₸ орнату және 4 ағаш)",
+      "Термоөңделген балқарағай төбе, 4 көлеңкелі ағаш және арық суаруы",
       "Тактильді плитка, сұрыптау урнасы және микро-тұман",
       "Poly Haven папоротнигі бар биодренажды жиекжол"
     ],
@@ -54,7 +54,7 @@ const SCENE_META = {
     tempAfter: 33.8,
     airDelta: "ауа −3,5 °C",
     canopyAfter: 44,
-    budget: "290 млн ₸",
+    scope: "25+ км · 2029",
     features: [
       "Бетон арнаны табиғи тас-террасаға ауыстыру (тас және өсімдік)",
       "Емен төсемелі және болат жақтаулы жаяу көпір",
@@ -1167,7 +1167,7 @@ class AlmatyDiorama {
     const dl = document.querySelector("#hud-delta + .hud-kpi-l");
     if (dl) dl.textContent = `Беткі салқ. (${m.airDelta})`;
     set("hud-canopy", `${canopy}%`);
-    set("hud-budget", m.budget);
+    set("hud-budget", m.scope);
   }
 
   updateInfoPanel() {

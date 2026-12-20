@@ -369,7 +369,7 @@
       el.innerHTML = pr.kind === "busstop" ? ICON.bus : pr.kind === "corridor" ? ICON.wave : ICON.plus;
 
       const popup = new maplibregl.Popup({ offset: 20, closeButton: false, closeOnClick: false })
-        .setHTML(`<div style="font-size:12px"><b style="color:#1b5e43">${pr.name}</b><br><span style="color:#544c42">${pr.year} ж. · ${pr.budget} · ${pr.cooling}</span></div>`);
+        .setHTML(`<div style="font-size:12px"><b style="color:#1b5e43">${pr.name}</b><br><span style="color:#544c42">${pr.year} ж. · ${pr.areaHa < 0.1 ? "1 павильон" : pr.areaHa.toFixed(2).replace(".", ",") + " га"} · ${pr.cooling}</span></div>`);
 
       el.addEventListener("mouseenter", () => popup.setLngLat(pr.coords).addTo(map));
       el.addEventListener("mouseleave", () => popup.remove());
@@ -535,7 +535,7 @@
       </div>
       <p class="drawer-note">${park.note}</p>
       <button class="btn-secondary" type="button" onclick="window.GAAApp.switchView('pilot')">
-        Пилоттық бюджет пен материалдар
+        Пилоттық дизайн және материалдар
       </button>
     `;
     drawer.classList.add("open");
@@ -559,7 +559,7 @@
     if (prop.beforeAfterId) {
       actions.push(`<button class="btn-secondary" type="button" onclick="window.GAAApp.openBeforeAfter('${prop.beforeAfterId}')">Бұрын / Кейін салыстыру</button>`);
     }
-    actions.push(`<button class="btn-secondary" type="button" onclick="window.GAAApp.switchView('pilot')">Бюджет калькуляторы</button>`);
+    actions.push(`<button class="btn-secondary" type="button" onclick="window.GAAApp.switchView('pilot')">Дизайн және материалдар</button>`);
 
     body.innerHTML = `
       <div>
@@ -567,7 +567,7 @@
         <div class="drawer-addr">${prop.address} · ${PROP_KIND_LABELS[prop.kind] || ""}</div>
       </div>
       <div class="drawer-metrics">
-        <div class="d-metric"><div class="d-metric-v">${prop.budget}</div><div class="d-metric-l">Болжам бюджет</div></div>
+        <div class="d-metric"><div class="d-metric-v">${prop.year} ж.</div><div class="d-metric-l">Іске асыру кезеңі</div></div>
         <div class="d-metric"><div class="d-metric-v">${prop.cooling}</div><div class="d-metric-l">Салқындау</div></div>
         <div class="d-metric"><div class="d-metric-v">${prop.areaHa < 0.1 ? "1 павильон" : prop.areaHa.toFixed(2).replace(".", ",") + " га"}</div><div class="d-metric-l">Көлемі</div></div>
       </div>
@@ -592,7 +592,7 @@
     const c35 = Number(p.cov2035);
     const c40 = Number(p.cov2040);
 
-    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg" : c26 < 46 ? "assets/after_green_corridor.jpg" : "assets/tier_1_park.jpg";
+    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221" : "assets/tier_1_park.jpg";
     hero.alt = p.name;
     tag.textContent = p.tierLabel || "Аудан талдауы";
 

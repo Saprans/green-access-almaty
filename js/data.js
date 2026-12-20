@@ -268,16 +268,16 @@ window.GAA_DATA = {
       name: "«Саялы» пилоттық шағын саябағы",
       kind: "pocket",
       year: 2027,
+      phase: "I кезең",
       district: "Алатау",
       address: "Саялы ш/а (бос аула жері)",
       areaHa: 0.35,
       coords: [76.8195, 43.2985],
-      budget: "48,5 млн ₸",
       cooling: "−2,8 °C",
       residents: "6 200 (500 м) · 8 300 (800 м)",
       beforeAfterId: "sayaly",
       dioramaId: "pocket",
-      photo: "assets/after_pocket_park.jpg",
+      photo: "assets/after_pocket_park.jpg?v=20261221",
       note: "Біздің №1 пилоттық жоба. Бос, шаңды жерді көлеңкелі скверге, арықты тамшылатып суаруға, смарт-урна мен инклюзивті ортаға айналдыру."
     },
     {
@@ -285,11 +285,11 @@ window.GAA_DATA = {
       name: "Саялы–Шаңырақ тірек саябағы",
       kind: "anchor",
       year: 2029,
+      phase: "II кезең",
       district: "Алатау",
       address: "Шаңырақ-2 / Саялы маңы",
       areaHa: 8.0,
       coords: [76.8355, 43.3095],
-      budget: "185 млн ₸",
       cooling: "−3,2 °C",
       residents: "38 000 тұрғын",
       photo: "assets/tier_1_park.jpg",
@@ -300,28 +300,28 @@ window.GAA_DATA = {
       name: "«Қалқаман» жасыл аялдамасы (Green Bus Stop)",
       kind: "busstop",
       year: 2027,
+      phase: "I кезең",
       district: "Наурызбай",
       address: "Қалқаман ш/а, Әшімов көшесі",
       areaHa: 0.01,
       coords: [76.7985, 43.2268],
-      budget: "11,2 млн ₸",
       cooling: "−4,0 °C (панада)",
       residents: "3 400 жолаушы/күн",
       beforeAfterId: "kalkaman",
       dioramaId: "busstop",
-      photo: "assets/after_green_stop.jpg",
-      note: "Күн панелі, жасыл төбе (седум), вертикалды өсімдік қабырғасы, LED-жарық және сұрыптау урнасы бар пилоттық аялдама (модуль — 8,4 млн ₸, орнату/4 ағаш/тактильді жол — 2,8 млн ₸)."
+      photo: "assets/after_green_stop.jpg?v=20261221",
+      note: "Күн панелі, жасыл төбе (седум), вертикалды өсімдік қабырғасы, LED-жарық және сұрыптау урнасы бар пилоттық аялдама (4 көлеңкелі ағаш және тактильді жолмен бірге)."
     },
     {
       id: "prop_kalkaman_anchor",
       name: "Қалқаман–Шұғыла тірек саябағы",
       kind: "anchor",
       year: 2029,
+      phase: "II кезең",
       district: "Наурызбай",
       address: "Шұғыла / Қалқаман шекарасы",
       areaHa: 6.0,
       coords: [76.7920, 43.2145],
-      budget: "152 млн ₸",
       cooling: "−2,9 °C",
       residents: "29 000 тұрғын",
       photo: "assets/tier_1_park.jpg",
@@ -332,11 +332,11 @@ window.GAA_DATA = {
       name: "Жас Қанат–Қайрат тірек саябағы",
       kind: "anchor",
       year: 2029,
+      phase: "II кезең",
       district: "Түрксіб",
       address: "Жас Қанат ш/а солтүстік-шығысы",
       areaHa: 7.0,
       coords: [76.9950, 43.3540],
-      budget: "168 млн ₸",
       cooling: "−2,6 °C",
       residents: "24 000 тұрғын",
       photo: "assets/tier_1_park.jpg",
@@ -347,16 +347,16 @@ window.GAA_DATA = {
       name: "ҮАК & Есентай «Көк-жасыл дәлізі»",
       kind: "corridor",
       year: 2029,
+      phase: "II кезең",
       district: "Жетісу",
       address: "ҮАК / Есентай қиылысы",
       areaHa: 14.5,
       coords: [76.9185, 43.2805],
-      budget: "290 млн ₸ (кезеңдік)",
       cooling: "−3,5 °C",
       residents: "95 000 тұрғын",
       beforeAfterId: "corridor",
       dioramaId: "corridor",
-      photo: "assets/after_green_corridor.jpg",
+      photo: "assets/after_green_corridor.jpg?v=20261221",
       note: "Сеулдегі Чхонгечхон үлгісімен бетон арнаны табиғи жағалауға, жаяу-вело жолға және салқын тау желі дәлізіне айналдыру."
     },
     {
@@ -364,11 +364,11 @@ window.GAA_DATA = {
       name: "Ақсай-3 шағын сквері",
       kind: "pocket",
       year: 2027,
+      phase: "I кезең",
       district: "Әуезов",
       address: "Ақсай-3 ш/а ауласы",
       areaHa: 0.25,
       coords: [76.8425, 43.2260],
-      budget: "34 млн ₸",
       cooling: "−2,2 °C",
       residents: "4 800 тұрғын",
       photo: "assets/tier_3_pocket.jpg",
@@ -379,14 +379,14 @@ window.GAA_DATA = {
       name: "Достық жасыл аялдамасы",
       kind: "busstop",
       year: 2027,
+      phase: "I кезең",
       district: "Медеу",
       address: "Достық даңғылы, 128",
       areaHa: 0.01,
       coords: [76.9590, 43.2360],
-      budget: "10,8 млн ₸",
       cooling: "−3,6 °C",
       residents: "4 100 жолаушы/күн",
-      photo: "assets/after_green_stop.jpg",
+      photo: "assets/after_green_stop.jpg?v=20261221",
       note: "Жазғы аптапта жолаушыларды қорғайтын күн-LED жасыл павильоны."
     },
     {
@@ -394,11 +394,11 @@ window.GAA_DATA = {
       name: "Айнабұлақ-1 қалта-сквері",
       kind: "pocket",
       year: 2028,
+      phase: "I кезең",
       district: "Жетісу",
       address: "Айнабұлақ-1 ш/а",
       areaHa: 0.30,
       coords: [76.9110, 43.3035],
-      budget: "39 млн ₸",
       cooling: "−2,4 °C",
       residents: "5 400 тұрғын",
       photo: "assets/tier_3_pocket.jpg",
@@ -409,14 +409,14 @@ window.GAA_DATA = {
       name: "Абай/Сейфуллин жасыл аялдамасы",
       kind: "busstop",
       year: 2027,
+      phase: "I кезең",
       district: "Алмалы",
       address: "Абай даңғылы, 68",
       areaHa: 0.01,
       coords: [76.9310, 43.2405],
-      budget: "11,5 млн ₸",
       cooling: "−3,8 °C",
       residents: "5 600 жолаушы/күн",
-      photo: "assets/after_green_stop.jpg",
+      photo: "assets/after_green_stop.jpg?v=20261221",
       note: "Ауа тазартатын мүк/седум жабындысы және QR-шағым нүктесі."
     }
   ],
@@ -430,8 +430,8 @@ window.GAA_DATA = {
       district: "Алатау ауданы (қамту: 17,8%)",
       coords: [76.8195, 43.2985],
       dioramaId: "pocket",
-      beforeImg: "assets/before_pocket_park.jpg",
-      afterImg: "assets/after_pocket_park.jpg",
+      beforeImg: "assets/before_pocket_park.jpg?v=20261221",
+      afterImg: "assets/after_pocket_park.jpg?v=20261221",
       problems: ["Көлеңке жоқ (+42 °C асфальт)", "Шаң мен қоқыс", "Балалар/қарттарға орын жоқ"],
       solutions: [
         "Жергілікті ыстыққа төзімді 28 ағаш (қарағаш, емен, Сиверс алмасы)",
@@ -441,7 +441,7 @@ window.GAA_DATA = {
       ],
       metrics: [
         { v: "0,35 га", l: "Аумағы" },
-        { v: "48,5 млн ₸", l: "Болжам бюджет" },
+        { v: "2027 ж.", l: "Іске асыру" },
         { v: "−2,8 °C", l: "Салқындау" }
       ],
       note: "Нақты фото: Wikimedia Commons (Matti Blume, CC BY-SA 4.0) → 3D жобалық концепт"
@@ -453,8 +453,8 @@ window.GAA_DATA = {
       district: "Наурызбай ауданы (қамту: 18,4%)",
       coords: [76.7985, 43.2268],
       dioramaId: "busstop",
-      beforeImg: "assets/before_bus_stop.jpg",
-      afterImg: "assets/after_green_stop.jpg",
+      beforeImg: "assets/before_bus_stop.jpg?v=20261221",
+      afterImg: "assets/after_green_stop.jpg?v=20261221",
       problems: ["Түскі аптапта көлеңке жоқ", "Шыны пана қызады", "Тактильді жол жоқ"],
       solutions: [
         "Седум жасыл төбе және тік (вертикалды) өсімдік қабырғасы",
@@ -463,11 +463,11 @@ window.GAA_DATA = {
         "Аялдама жанындағы арықпен суарылатын 4 көлеңкелі ағаш"
       ],
       metrics: [
-        { v: "11,2 млн ₸", l: "1 аялдама бағасы" },
+        { v: "2027 ж.", l: "Іске асыру" },
         { v: "−4,0 °C", l: "Пана ішінде" },
         { v: "3 400 / күн", l: "Жолаушы" }
       ],
-      note: "Нақты фото: Wikimedia Commons (Nikolai Bulykin, CC BY-SA 4.0) → модуль 8,4 + орнату/4 ағаш 2,8 млн ₸"
+      note: "Нақты фото: Wikimedia Commons (Nikolai Bulykin, CC BY-SA 4.0) → 3D жобалық концепт"
     },
     {
       id: "corridor",
@@ -476,8 +476,8 @@ window.GAA_DATA = {
       district: "Жетісу / Алмалы (42,3% → 63%)",
       coords: [76.9185, 43.2805],
       dioramaId: "corridor",
-      beforeImg: "assets/before_canal.jpg",
-      afterImg: "assets/after_green_corridor.jpg",
+      beforeImg: "assets/before_canal.jpg?v=20261221",
+      afterImg: "assets/after_green_corridor.jpg?v=20261221",
       problems: ["Бетон жағалау қызу жинайды", "Көлеңкелі жаяу жол жоқ", "Тау самалы үзілген"],
       solutions: [
         "Тас-террасалы табиғи жағалау және жергілікті қамыс пен бұталар",
@@ -494,17 +494,17 @@ window.GAA_DATA = {
     }
   ],
 
-  // Pilot Pocket Park ("Саялы", 0.35 га) materials & budget modules (KZT)
+  // Pilot Pocket Park ("Саялы", 0.35 га) design & local materials modules (no speculative money estimates)
   pilotModules: [
-    { id: "base",      label: "Негізгі аумақ, тегістеу және эко-плитка (1 400 м²)", cost: 14200000, cool: 0.6, people: 2500, locked: true, desc: "Жаңбыр суын сіңіретін өткізгіш эко-плитка + инклюзивті пандус" },
-    { id: "trees",     label: "Көгалдандыру: 28 ағаш, 120 бұта және көгал",        cost: 8400000,  cool: 1.2, people: 1400, locked: true, desc: "Қарағаш, емен, Сиверс алмасы + бейімделген көпжылдық гүлдер" },
-    { id: "aryk",      label: "Арықпен тамшылатып суару жүйесі (180 м)",            cost: 5100000,  cool: 0.5, people: 600,  locked: true, desc: "Жауын суын жинап, жазда ағаштардың қурауын болдырмау" },
-    { id: "pergola",   label: "Көлеңкелі ағаш пергола + 12 орындық",                cost: 6800000,  cool: 0.4, people: 900,  locked: false, defaultOn: true, desc: "Термоөңделген балқарағай, арқалығы бар эргономикалық орындықтар" },
-    { id: "lighting",  label: "10 күн-LED шамы + 2 бейнебақылау камерасы",          cost: 4900000,  cool: 0.0, people: 1100, locked: false, defaultOn: true, desc: "Сауалнамада 34,6% тұрғын сұраған түнгі қауіпсіздік" },
-    { id: "bins",      label: "6 датчикті сұрыптау эко-урнасы + QR-шағым",          cost: 2900000,  cool: 0.0, people: 1000, locked: false, defaultOn: true, desc: "Сауалнамада 50% бірінші орынға қойған қоқыс мәселесін шешу" },
-    { id: "kids",      label: "Балалар ойын аймағы (қауіпсіз резеңке жабын)",       cost: 6200000,  cool: 0.1, people: 800,  locked: false, defaultOn: true, desc: "Экологиялық ағаш әткеншектер мен сырғанақтар" },
-    { id: "sport",     label: "Воркаут / қарттарға арналған жаттығу аймағы",        cost: 4600000,  cool: 0.0, people: 650,  locked: false, defaultOn: false, desc: "Барлық жастағы тұрғындарға ашық спорт бұрышы" },
-    { id: "fountain",  label: "Ауыз су бұрқағы + велосипед тұрағы",                 cost: 2300000,  cool: 0.2, people: 500,  locked: false, defaultOn: false, desc: "Жазғы аптапта тегін салқын су және вело-инфрақұрылым" }
+    { id: "base",     label: "Негізгі аумақ, тегістеу және эко-плитка",            qtyNum: 1400, qtyUnit: "м²",   canopy: 0,  areaScaled: true, locked: true,  desc: "Жаңбыр суын сіңіретін өткізгіш эко-плитка + инклюзивті пандус" },
+    { id: "trees",    label: "Көгалдандыру: жергілікті ағаштар мен бұталар",       qtyNum: 28,   qtyUnit: "ағаш", extraQty: 120, extraUnit: "бұта", canopy: 24, areaScaled: true, locked: true, desc: "Қарағаш, емен, Сиверс алмасы + бейімделген көпжылдық гүлдер" },
+    { id: "aryk",     label: "Арықпен тамшылатып суару жүйесі",                    qtyNum: 180,  qtyUnit: "м арық", canopy: 4, areaScaled: true, locked: true, desc: "Жауын суын жинап, жазда ағаштардың қурауын болдырмау" },
+    { id: "pergola",  label: "Көлеңкелі ағаш пергола және орындықтар",             qtyText: "1 пергола · 12 орындық", canopy: 6, locked: false, defaultOn: true,  desc: "Термоөңделген балқарағай, арқалығы бар эргономикалық орындықтар" },
+    { id: "lighting", label: "Күн-LED шамдары және бейнебақылау",                  qtyText: "10 күн-LED · 2 камера",  canopy: 0, locked: false, defaultOn: true,  desc: "Сауалнамада 34,6% тұрғын сұраған түнгі қауіпсіздік" },
+    { id: "bins",     label: "Датчикті сұрыптау эко-урнасы + QR-шағым",            qtyText: "6 эко-урна + QR",        canopy: 0, locked: false, defaultOn: true,  desc: "Сауалнамада 50% бірінші орынға қойған қоқыс мәселесін шешу" },
+    { id: "kids",     label: "Балалар ойын аймағы (қауіпсіз резеңке жабын)",       qtyText: "1 ойын алаңы",           canopy: 4, locked: false, defaultOn: true,  desc: "Экологиялық ағаш әткеншектер мен сырғанақтар" },
+    { id: "sport",    label: "Воркаут / қарттарға арналған жаттығу аймағы",        qtyText: "1 воркаут аймағы",       canopy: 0, locked: false, defaultOn: false, desc: "Барлық жастағы тұрғындарға ашық спорт бұрышы" },
+    { id: "fountain", label: "Ауыз су бұрқағы + велосипед тұрағы",                 qtyText: "1 бұрқақ · 8 велоорын",  canopy: 2, locked: false, defaultOn: false, desc: "Жазғы аптапта тегін салқын су және вело-инфрақұрылым" }
   ],
 
   // Survey n=52 data
@@ -569,6 +569,6 @@ window.GAA_DATA = {
     "[15] Singapore Green Plan 2030 / NParks — Bishan–Ang Mo Kio, 10 мин (96%).",
     "[16] UNEP (2021) — Beating the Heat; Чхонгечхон (Сеул): 3,3–5,9 °C, шаң −35%.",
     "[17] Mueller et al. (2020) — Барселона Superilles моделі, Environ. Int., 134.",
-    "[OSM] OpenStreetMap — Алматының 8 ауданы мен 5 өзен геометриясы; budget.open-almaty.kz (324,3 млн ₸)."
+    "[OSM] OpenStreetMap — Алматының 8 ауданы мен 5 өзен геометриясы; budget.open-almaty.kz («Халық қатысатын бюджет» бағдарламасы)."
   ]
 };

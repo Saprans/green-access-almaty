@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Green Access Almaty — Интерактивті жасыл аймақтар картасы</title>
-  <meta name="description" content="Алматы қаласының жасыл аймақтары, 5/10/15 минуттық жаяу қолжетімділік, 3D пилоттық макет, Бұрын/Кейін салыстыру және Халық бюджеті есебі.">
+  <meta name="description" content="Алматы қаласының жасыл аймақтары, 5/10/15 минуттық жаяу қолжетімділік, 3D пилоттық макет, Бұрын/Кейін салыстыру, пилоттық дизайн және жергілікті материалдар.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b5e43'/%3E%3Cpath d='M8 21h16M8 16h10l6-4M10 11v10' fill='none' stroke='%23fdfbf7' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=20261221">
 
   <script type="importmap">
   {
@@ -57,7 +57,7 @@
       </button>
       <button class="nav-tab" type="button" data-view="pilot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h4"/></svg>
-        Пилот және бюджет
+        Пилот және материалдар
       </button>
       <button class="nav-tab" type="button" data-view="research">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-3"/></svg>
@@ -263,7 +263,7 @@
                 <div><div class="hud-kpi-v" id="hud-temp">+34,4 °C</div><div class="hud-kpi-l">Беткі темп. (жер)</div></div>
                 <div><div class="hud-kpi-v" id="hud-delta">−7,6 °C</div><div class="hud-kpi-l">Беткі салқ. (ауа −2,8 °C)</div></div>
                 <div><div class="hud-kpi-v" id="hud-canopy">38%</div><div class="hud-kpi-l">Көлеңке үлесі</div></div>
-                <div><div class="hud-kpi-v" id="hud-budget">48,5 млн ₸</div><div class="hud-kpi-l">Болжам бюджет</div></div>
+                <div><div class="hud-kpi-v" id="hud-budget">0,35 га · 2027</div><div class="hud-kpi-l">Аумағы / Кезең</div></div>
               </div>
               <div class="stage-hint">Сүйреу — бұру · Доңғалақ — зум</div>
             </div>
@@ -277,7 +277,7 @@
             </div>
 
             <div id="diorama-fallback" class="diorama-fallback">
-              <img src="assets/after_pocket_park.jpg" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
+              <img src="assets/after_pocket_park.jpg?v=20261221" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
               <p class="fallback-note">Бұл құрылғыда WebGL қолжетімсіз. «Бұрын / Кейін» бөлімінен жобалық визуалды қараңыз.</p>
             </div>
           </div>
@@ -327,7 +327,7 @@
             </div>
 
             <button class="btn-primary panel-cta" type="button" onclick="window.GAAApp.switchView('pilot')">
-              Бюджет пен материалдарды есептеу
+              Дизайн мен материалдарды қарау
             </button>
           </aside>
         </div>
@@ -349,9 +349,9 @@
 
         <div class="ba-grid">
           <div id="ba-compare" class="ba-compare" tabindex="0" role="slider" aria-label="Бұрын және кейін салыстыру" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg" alt="Бұрын" decoding="async">
+            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221" alt="Бұрын" decoding="async">
             <div id="ba-after-wrap" class="ba-after-wrap">
-              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg" alt="Кейін" decoding="async">
+              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221" alt="Кейін" decoding="async">
             </div>
             <span class="ba-badge before">Бұрын</span>
             <span class="ba-badge after">Кейін</span>
@@ -373,14 +373,14 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: PILOT & BUDGET ==================== -->
-    <section id="view-pilot" class="view" aria-label="Пилоттық жоба және бюджет калькуляторы">
+    <!-- ==================== VIEW 4: PILOT & MATERIALS ==================== -->
+    <section id="view-pilot" class="view" aria-label="Пилоттық жоба, дизайн және материалдар">
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="page-kicker">Пилоттық жоба · Open Almaty «Халық қатысатын бюджет»</div>
-            <h1 class="page-h1">«Саялы» шағын саябағы: дизайн, материал және смета</h1>
-            <p class="page-lead">Аумақты, материалдарды және болжам бюджетті интерактивті түрде есептеңіз — деректер 2026–2027 ж. пилотқа негізделген.</p>
+            <div class="page-kicker">Пилоттық жоба · Дизайн, жергілікті материалдар және экожүйелік әсер</div>
+            <h1 class="page-h1">«Саялы» шағын саябағы: дизайн, материал және құрам</h1>
+            <p class="page-lead">Аумақ көлемі мен элементтерді таңдап, материалдар құрамын, көлеңке үлесін және салқындау әсерін бағалаңыз.</p>
           </div>
           <button class="btn-primary" type="button" onclick="window.GAAApp.openDiorama('pocket')">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>
@@ -390,26 +390,26 @@
 
         <div class="kpi-strip">
           <div class="kpi-card">
-            <div class="kpi-big" id="pilot-kpi-cost">48,5 млн ₸</div>
-            <div class="kpi-sub">Жобалық болжам бюджет</div>
+            <div class="kpi-big" id="pilot-kpi-area">0,35 га</div>
+            <div class="kpi-sub">Таңдалған пилот аумағы</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-big" id="pilot-kpi-cool">−2,8 °C</div>
-            <div class="kpi-sub">Жазғы орташа салқындау</div>
+            <div class="kpi-sub">Жазғы орташа салқындау (модель)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-big" id="pilot-kpi-people">8 300 адам</div>
-            <div class="kpi-sub">10 мин радиустағы тұрғын</div>
+            <div class="kpi-sub">10 мин радиустағы тұрғын (GIS)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-big" id="pilot-kpi-cap">15,0%</div>
-            <div class="kpi-sub">324,3 млн ₸ лимиттен үлесі</div>
+            <div class="kpi-big" id="pilot-kpi-canopy">38%</div>
+            <div class="kpi-sub">Жасыл жамылғы және көлеңке</div>
           </div>
         </div>
 
         <div class="card cap-card">
           <div class="cap-head">
-            <div class="cap-title">budget.open-almaty.kz · «Халық қатысатын бюджет» (324,3 млн ₸ жылдық шек)</div>
+            <div class="cap-title">Іске асыру тетігі · Open Almaty «Халық қатысатын бюджет» + 2040 Бас жоспар</div>
             <div id="cap-note" class="cap-note"></div>
           </div>
           <div class="cap-track">
@@ -420,7 +420,7 @@
         <div class="pilot-grid">
           <div class="card">
             <div class="tbl-toolbar">
-              <h2 class="card-title tbl-title">Материалдар мен жұмыс сметасы (2026–2027)</h2>
+              <h2 class="card-title tbl-title">Инженерлік шешімдер мен жергілікті материалдар құрамы</h2>
               <div class="area-ctrl">
                 <span class="area-label">Аумағы: <span id="pilot-area-val" class="mono accent-ink">0,35 га</span></span>
                 <input id="pilot-area-slider" class="range-track-input" type="range" min="0.20" max="1.00" step="0.05" value="0.35" aria-label="Пилоттық аумақ гектармен">
@@ -432,20 +432,20 @@
                   <tr>
                     <th>Жұмыс және материал түрі</th>
                     <th>Мәртебе</th>
-                    <th class="num">Болжам сома</th>
+                    <th class="num">Көлемі / Құрамы</th>
                   </tr>
                 </thead>
                 <tbody id="budget-tbody"></tbody>
               </table>
             </div>
             <p class="table-footnote">
-              Бағалар 2026 жылғы Алматы қаласының абаттандыру тәжірибесіне негізделген алдын ала есептік бағалау. Іске асыру мерзімі: 2026 күз — жобалау, 2027 көктем–жаз — құрылыс және отырғызу.
+              Көлемдер 0,35 га базалық пилоттық аумаққа пропорционалды есептелген. Іске асыру кезеңі: 2026 күз — өтінім мен жобалау, 2027 көктем–жаз — отырғызу және іске қосу; нақты смета жобалық-сметалық құжаттама (ЖСҚ) сатысында анықталады.
             </p>
           </div>
 
           <div class="card">
             <h2 class="card-title">Модульдерді қосу / өшіру</h2>
-            <p class="card-lead">Қосымша элементтерді белгілеп, бюджет пен салқындау әсерінің қалай өзгеретінін көріңіз.</p>
+            <p class="card-lead">Қосымша элементтерді белгілеп, көлеңке үлесі, салқындау және қамтылатын тұрғындар санының өзгерісін көріңіз.</p>
             <div id="pilot-module-toggles"></div>
           </div>
         </div>
@@ -505,10 +505,10 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="js/almaty-geo.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/map.js"></script>
-  <script src="js/app.js"></script>
-  <script type="module" src="js/diorama3d.js"></script>
+  <script src="js/almaty-geo.js?v=20261221"></script>
+  <script src="js/data.js?v=20261221"></script>
+  <script src="js/map.js?v=20261221"></script>
+  <script src="js/app.js?v=20261221"></script>
+  <script type="module" src="js/diorama3d.js?v=20261221"></script>
 </body>
 </html>

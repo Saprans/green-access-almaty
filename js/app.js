@@ -2,7 +2,6 @@
 (function () {
   const DATA = window.GAA_DATA;
   const DISTRICTS = window.ALMATY_DISTRICTS;
-  const BUDGET_CAP = 324300000; // Open Almaty · Халық қатысатын бюджет (budget.open-almaty.kz: 324,3 млн ₸)
 
   const state = {
     view: "map",
@@ -13,11 +12,8 @@
     qrUrl: ""
   };
 
-  function fmtMln(kzt) {
-    return (kzt / 1000000).toFixed(1).replace(".", ",") + " млн ₸";
-  }
-  function fmtKzt(kzt) {
-    return Math.round(kzt).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+  function fmtInt(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   }
 
   function whenDiorama(cb, tries = 0) {
@@ -297,76 +293,87 @@
     `).join("");
   }
 
-  // ===== PILOT BUDGET CALCULATOR =====
-  function renderPilotBudget() {
-    const areaFactor = state.areaHa / 0.35;
-    const areaScaledIds = new Set(["base", "trees", "aryk"]);
+  // ===== PILOT MATERIALS & IMPACT CALCULATOR =====
+  const COOL_WEIGHT = { base: 0.6, trees: 1.2, aryk: 0.5, pergola: 0.4, lighting: 0.0, bins: 0.0, kids: 0.1, sport: 0.0, fountain: 0.2 };
+  const PEOPLE_WEIGHT = { base: 2500, trees: 1400, aryk: 600, pergola: 900, lighting: 1100, bins: 1000, kids: 800, sport: 650, fountain: 500 };
 
-    let total = 0;
+  function formatModuleQty(m, areaFactor) {
+    if (m.areaScaled) {
+      const main = `${fmtInt(m.qtyNum * areaFactor)} ${m.qtyUnit}`;
+      if (m.extraQty) return `${main} · ${fmtInt(m.extraQty * areaFactor)} ${m.extraUnit}`;
+      return main;
+    }
+    return m.qtyText;
+  }
+
+  function renderPilotMaterials() {
+    const areaFactor = state.areaHa / 0.35;
     let cool = 0;
     let people = 0;
+    let canopy = 0;
 
     const rowsHtml = DATA.pilotModules.map((m) => {
       const on = state.modulesOn.has(m.id);
-      const mult = areaScaledIds.has(m.id) ? areaFactor : 1;
-      const cost = Math.round(m.cost * mult);
+      const qtyStr = formatModuleQty(m, areaFactor);
       if (on) {
-        total += cost;
-        cool += m.cool * (areaScaledIds.has(m.id) ? Math.min(1.45, Math.sqrt(areaFactor)) : 1);
-        people += Math.round(m.people * (areaScaledIds.has(m.id) ? Math.sqrt(areaFactor) : 1));
+        const wCool = COOL_WEIGHT[m.id] || 0;
+        const wPeople = PEOPLE_WEIGHT[m.id] || 0;
+        cool += wCool * (m.areaScaled ? Math.min(1.45, Math.sqrt(areaFactor)) : 1);
+        people += Math.round(wPeople * (m.areaScaled ? Math.sqrt(areaFactor) : 1));
+        canopy += (m.canopy || 0) * (m.areaScaled ? Math.min(1.25, Math.pow(areaFactor, 0.25)) : 1);
       }
       return `<tr class="${on ? "" : "off"}">
         <td><div class="budget-item-name">${m.label}</div><div class="budget-item-desc">${m.desc}</div></td>
         <td style="white-space:nowrap">${m.locked ? '<span class="info-tag green">Негізгі</span>' : on ? '<span class="info-tag blue">Қосылған</span>' : '<span class="info-tag red">Өшірілген</span>'}</td>
-        <td class="num">${fmtKzt(cost)}</td>
+        <td class="num">${qtyStr}</td>
       </tr>`;
     }).join("");
 
+    const canopyRounded = Math.min(65, Math.round(canopy));
+    const areaStr = state.areaHa.toFixed(2).replace(".", ",");
     const tbody = document.getElementById("budget-tbody");
     if (tbody) {
       tbody.innerHTML = rowsHtml + `<tr class="budget-total-row">
-        <td>Барлығы (${state.areaHa.toFixed(2).replace(".", ",")} га аумаққа)</td>
+        <td>Барлығы (${areaStr} га аумаққа)</td>
         <td class="mono">${state.modulesOn.size}/${DATA.pilotModules.length} модуль</td>
-        <td class="num">${fmtKzt(total)}</td>
+        <td class="num">${canopyRounded}% көлеңке</td>
       </tr>`;
     }
 
-    const capPct = Math.min(100, (total / BUDGET_CAP) * 100);
+    const compPct = Math.round((state.modulesOn.size / DATA.pilotModules.length) * 100);
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set("pilot-kpi-cost", fmtMln(total));
+    set("pilot-kpi-area", `${areaStr} га`);
     set("pilot-kpi-cool", `−${cool.toFixed(1).replace(".", ",")} °C`);
-    set("pilot-kpi-people", `${people.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} адам`);
-    set("pilot-kpi-cap", `${capPct.toFixed(1).replace(".", ",")}%`);
-    set("pilot-area-val", `${state.areaHa.toFixed(2).replace(".", ",")} га`);
+    set("pilot-kpi-people", `${fmtInt(people)} адам`);
+    set("pilot-kpi-canopy", `${canopyRounded}%`);
+    set("pilot-area-val", `${areaStr} га`);
 
     const capBar = document.getElementById("cap-bar-fill");
-    if (capBar) capBar.style.width = `${capPct}%`;
+    if (capBar) capBar.style.width = `${compPct}%`;
     const capNote = document.getElementById("cap-note");
     if (capNote) {
-      capNote.classList.toggle("over", total > BUDGET_CAP);
-      capNote.textContent = total <= BUDGET_CAP
-        ? `Шектен аспайды (324,3 млн ₸) · Қор: ${fmtMln(BUDGET_CAP - total)}`
-        : `Бір пилоттық шектен асты (+${fmtMln(total - BUDGET_CAP)}) — кезеңдік бөлу ұсынылады`;
+      capNote.classList.remove("over");
+      capNote.textContent = `${state.modulesOn.size}/${DATA.pilotModules.length} модуль белсенді · 2026 күз (жобалау) → 2027 (отырғызу)`;
     }
 
     const toggles = document.getElementById("pilot-module-toggles");
     if (toggles) {
       toggles.innerHTML = DATA.pilotModules.map((m) => {
         const on = state.modulesOn.has(m.id);
-        const cost = Math.round(m.cost * (areaScaledIds.has(m.id) ? areaFactor : 1));
+        const shortQty = m.areaScaled ? `${fmtInt(m.qtyNum * areaFactor)} ${m.qtyUnit}` : m.qtyText.split("·")[0].trim();
         return `<label class="mod-toggle ${on ? "on" : ""}" style="${m.locked ? "cursor:default" : ""}">
           <div class="mod-toggle-left">
             <input type="checkbox" data-mod="${m.id}" ${on ? "checked" : ""} ${m.locked ? "disabled" : ""}>
             <span class="mod-toggle-lbl">${m.label}</span>
           </div>
-          <span class="mod-toggle-cost">${fmtMln(cost)}</span>
+          <span class="mod-toggle-cost">${shortQty}</span>
         </label>`;
       }).join("");
       toggles.querySelectorAll("input[data-mod]").forEach((cb) => {
         cb.addEventListener("change", () => {
           if (cb.checked) state.modulesOn.add(cb.dataset.mod);
           else state.modulesOn.delete(cb.dataset.mod);
-          renderPilotBudget();
+          renderPilotMaterials();
         });
       });
     }
@@ -506,10 +513,10 @@
     if (areaSlider) {
       areaSlider.addEventListener("input", () => {
         state.areaHa = Number(areaSlider.value);
-        renderPilotBudget();
+        renderPilotMaterials();
       });
     }
-    renderPilotBudget();
+    renderPilotMaterials();
     renderWorldCases();
     renderResearch();
 
