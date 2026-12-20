@@ -1,4 +1,4 @@
-// Main controller for GREEN ACCESS ALMATY (100% Kazakh UI)
+// главный контроллер для green access almaty
 (function () {
   const DATA = window.GAA_DATA;
   const DISTRICTS = window.ALMATY_DISTRICTS;
@@ -7,21 +7,17 @@
     view: "map",
     baId: "sayaly",
     baPct: 50,
-    areaHa: 0.35,
-    modulesOn: new Set(DATA.pilotModules.filter((m) => m.locked || m.defaultOn).map((m) => m.id)),
+    solFilter: "all",
     qrUrl: ""
   };
 
-  function fmtInt(n) {
-    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  }
-
+  // если 3d еще не подгрузился — чуть подождем
   function whenDiorama(cb, tries = 0) {
     if (window.GAADiorama) return cb(window.GAADiorama);
     if (tries < 60) setTimeout(() => whenDiorama(cb, tries + 1), 80);
   }
 
-  // ===== VIEW NAVIGATION =====
+  // переключение вкладок
   function switchView(name) {
     state.view = name;
     document.querySelectorAll(".nav-tab").forEach((b) => {
@@ -69,7 +65,7 @@
     switchView("beforeafter");
   }
 
-  // ===== MAP CONTROLS =====
+  // кнопки карты
   function wireMapControls() {
     document.querySelectorAll(".layer-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -134,7 +130,7 @@
     if (closeBtn) closeBtn.addEventListener("click", () => window.GAAMap.closeDrawer());
   }
 
-  // ===== 3D DIORAMA CONTROLS =====
+  // контролы 3d сцены
   function wireDioramaControls() {
     document.querySelectorAll("[data-scene]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -178,7 +174,7 @@
     });
   }
 
-  // ===== BEFORE / AFTER SLIDER =====
+  // слайдер до/после
   function setBaPosition(pct) {
     state.baPct = Math.max(0, Math.min(100, pct));
     const afterWrap = document.getElementById("ba-after-wrap");
@@ -251,6 +247,12 @@
     if (prop) setTimeout(() => window.GAAMap.flyToProposal(prop.id), 220);
   }
 
+  // перелет с карточки решения прямо на точку на карте
+  function jumpToProposal(propId) {
+    switchView("map");
+    setTimeout(() => window.GAAMap && window.GAAMap.flyToProposal(propId), 220);
+  }
+
   function wireBaDrag() {
     const stage = document.getElementById("ba-compare");
     if (!stage) return;
@@ -293,90 +295,83 @@
     `).join("");
   }
 
-  // ===== PILOT MATERIALS & IMPACT CALCULATOR =====
-  const COOL_WEIGHT = { base: 0.6, trees: 1.2, aryk: 0.5, pergola: 0.4, lighting: 0.0, bins: 0.0, kids: 0.1, sport: 0.0, fountain: 0.2 };
-  const PEOPLE_WEIGHT = { base: 2500, trees: 1400, aryk: 600, pergola: 900, lighting: 1100, bins: 1000, kids: 800, sport: 650, fountain: 500 };
+  // карточки 6 решений (кайда / кашан / калай)
+  function renderSolutions() {
+    const grid = document.getElementById("solutions-grid");
+    if (!grid) return;
 
-  function formatModuleQty(m, areaFactor) {
-    if (m.areaScaled) {
-      const main = `${fmtInt(m.qtyNum * areaFactor)} ${m.qtyUnit}`;
-      if (m.extraQty) return `${main} · ${fmtInt(m.extraQty * areaFactor)} ${m.extraUnit}`;
-      return main;
-    }
-    return m.qtyText;
+    const list = state.solFilter === "all"
+      ? DATA.solutions6
+      : DATA.solutions6.filter((s) => s.phase === state.solFilter);
+
+    grid.innerHTML = list.map((s) => {
+      const actions = [];
+      if (s.mapPropId) {
+        actions.push(`<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.jumpToProposal('${s.mapPropId}')">Картадан көру</button>`);
+      }
+      if (s.dioramaId) {
+        actions.push(`<button class="btn-primary btn-sm" type="button" onclick="window.GAAApp.openDiorama('${s.dioramaId}')">3D макетте</button>`);
+      }
+      if (s.beforeAfterId) {
+        actions.push(`<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.openBeforeAfter('${s.beforeAfterId}')">Бұрын / Кейін</button>`);
+      }
+      if (s.ext3dUrl) {
+        actions.push(`<a class="btn-primary btn-sm" href="${s.ext3dUrl}" target="_blank" rel="noopener">${s.ext3dLabel}</a>`);
+      }
+      if (s.researchJump) {
+        actions.push(`<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.switchView('research')">Сауалнама нәтижесі</button>`);
+      }
+
+      const tagClass = s.phase === "p1" ? "green" : "blue";
+      return `<article class="sol-card" data-phase="${s.phase}">
+        <div class="sol-head">
+          <span class="sol-kicker">${s.num} · ${s.en}</span>
+          <span class="info-tag ${tagClass}">${s.phaseLabel}</span>
+        </div>
+        <h3 class="sol-title">${s.title}</h3>
+        <p class="sol-summary">${s.summary}</p>
+        <dl class="sol-qa">
+          <div class="sol-qa-row"><dt>Қайда?</dt><dd>${s.where}</dd></div>
+          <div class="sol-qa-row"><dt>Қашан?</dt><dd>${s.when}</dd></div>
+          <div class="sol-qa-row"><dt>Қалай?</dt><dd>${s.how}</dd></div>
+        </dl>
+        <div class="sol-result"><b>Нәтиже:</b> ${s.result}</div>
+        <div class="sol-actions">${actions.join("")}</div>
+      </article>`;
+    }).join("");
   }
 
-  function renderPilotMaterials() {
-    const areaFactor = state.areaHa / 0.35;
-    let cool = 0;
-    let people = 0;
-    let canopy = 0;
-
-    const rowsHtml = DATA.pilotModules.map((m) => {
-      const on = state.modulesOn.has(m.id);
-      const qtyStr = formatModuleQty(m, areaFactor);
-      if (on) {
-        const wCool = COOL_WEIGHT[m.id] || 0;
-        const wPeople = PEOPLE_WEIGHT[m.id] || 0;
-        cool += wCool * (m.areaScaled ? Math.min(1.45, Math.sqrt(areaFactor)) : 1);
-        people += Math.round(wPeople * (m.areaScaled ? Math.sqrt(areaFactor) : 1));
-        canopy += (m.canopy || 0) * (m.areaScaled ? Math.min(1.25, Math.pow(areaFactor, 0.25)) : 1);
-      }
-      return `<tr class="${on ? "" : "off"}">
-        <td><div class="budget-item-name">${m.label}</div><div class="budget-item-desc">${m.desc}</div></td>
-        <td style="white-space:nowrap">${m.locked ? '<span class="info-tag green">Негізгі</span>' : on ? '<span class="info-tag blue">Қосылған</span>' : '<span class="info-tag red">Өшірілген</span>'}</td>
-        <td class="num">${qtyStr}</td>
-      </tr>`;
-    }).join("");
-
-    const canopyRounded = Math.min(65, Math.round(canopy));
-    const areaStr = state.areaHa.toFixed(2).replace(".", ",");
-    const tbody = document.getElementById("budget-tbody");
-    if (tbody) {
-      tbody.innerHTML = rowsHtml + `<tr class="budget-total-row">
-        <td>Барлығы (${areaStr} га аумаққа)</td>
-        <td class="mono">${state.modulesOn.size}/${DATA.pilotModules.length} модуль</td>
-        <td class="num">${canopyRounded}% көлеңке</td>
-      </tr>`;
-    }
-
-    const compPct = Math.round((state.modulesOn.size / DATA.pilotModules.length) * 100);
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set("pilot-kpi-area", `${areaStr} га`);
-    set("pilot-kpi-cool", `−${cool.toFixed(1).replace(".", ",")} °C`);
-    set("pilot-kpi-people", `${fmtInt(people)} адам`);
-    set("pilot-kpi-canopy", `${canopyRounded}%`);
-    set("pilot-area-val", `${areaStr} га`);
-
-    const capBar = document.getElementById("cap-bar-fill");
-    if (capBar) capBar.style.width = `${compPct}%`;
-    const capNote = document.getElementById("cap-note");
-    if (capNote) {
-      capNote.classList.remove("over");
-      capNote.textContent = `${state.modulesOn.size}/${DATA.pilotModules.length} модуль белсенді · 2026 күз (жобалау) → 2027 (отырғызу)`;
-    }
-
-    const toggles = document.getElementById("pilot-module-toggles");
-    if (toggles) {
-      toggles.innerHTML = DATA.pilotModules.map((m) => {
-        const on = state.modulesOn.has(m.id);
-        const shortQty = m.areaScaled ? `${fmtInt(m.qtyNum * areaFactor)} ${m.qtyUnit}` : m.qtyText.split("·")[0].trim();
-        return `<label class="mod-toggle ${on ? "on" : ""}" style="${m.locked ? "cursor:default" : ""}">
-          <div class="mod-toggle-left">
-            <input type="checkbox" data-mod="${m.id}" ${on ? "checked" : ""} ${m.locked ? "disabled" : ""}>
-            <span class="mod-toggle-lbl">${m.label}</span>
-          </div>
-          <span class="mod-toggle-cost">${shortQty}</span>
-        </label>`;
-      }).join("");
-      toggles.querySelectorAll("input[data-mod]").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          if (cb.checked) state.modulesOn.add(cb.dataset.mod);
-          else state.modulesOn.delete(cb.dataset.mod);
-          renderPilotMaterials();
+  function wireSolutionFilters() {
+    const box = document.getElementById("sol-filters");
+    if (!box) return;
+    box.querySelectorAll("[data-sol-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.solFilter = btn.dataset.solFilter;
+        box.querySelectorAll("[data-sol-filter]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
         });
+        renderSolutions();
       });
-    }
+    });
+  }
+
+  function renderRoadmap() {
+    const grid = document.getElementById("roadmap-grid");
+    if (!grid) return;
+    grid.innerHTML = DATA.roadmapPhases.map((ph) => `
+      <div class="phase-card">
+        <div class="sol-head">
+          <span class="sol-kicker">${ph.step}</span>
+          <span class="mono phase-period">${ph.period}</span>
+        </div>
+        <h3 class="phase-title">${ph.title}</h3>
+        <dl class="phase-qa">
+          <div><dt>Қайда</dt><dd>${ph.where}</dd></div>
+          <div><dt>Не</dt><dd>${ph.what}</dd></div>
+          <div><dt>Қалай</dt><dd>${ph.how}</dd></div>
+        </dl>
+      </div>
+    `).join("");
   }
 
   function renderWorldCases() {
@@ -393,7 +388,7 @@
     `).join("");
   }
 
-  // ===== RESEARCH CHARTS & QR =====
+  // графики и qr-код
   function renderResearch() {
     const dBox = document.getElementById("res-districts-chart");
     if (dBox) {
@@ -432,7 +427,7 @@
       srcEl.innerHTML = DATA.sources.map((s) => `<div>${s}</div>`).join("");
     }
 
-    // Default QR URL: live https origin if published, else proposed separate GitHub Pages repo URL
+    // если открыли с гитхаба берем текущий адрес, локально подставляем прод
     const defaultUrl = window.location.protocol.startsWith("http") && !window.location.hostname.includes("localhost") && !window.location.hostname.includes("127.0.0.1")
       ? window.location.href.split("#")[0]
       : "https://saprans.github.io/green-access-almaty/";
@@ -496,7 +491,7 @@
     a.click();
   }
 
-  // ===== INIT =====
+  // старт
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.view));
@@ -509,14 +504,9 @@
     wireBaDrag();
     renderMatrix();
 
-    const areaSlider = document.getElementById("pilot-area-slider");
-    if (areaSlider) {
-      areaSlider.addEventListener("input", () => {
-        state.areaHa = Number(areaSlider.value);
-        renderPilotMaterials();
-      });
-    }
-    renderPilotMaterials();
+    wireSolutionFilters();
+    renderSolutions();
+    renderRoadmap();
     renderWorldCases();
     renderResearch();
 
@@ -530,12 +520,12 @@
     const qrDl = document.getElementById("qr-download-btn");
     if (qrDl) qrDl.addEventListener("click", downloadQrPng);
 
-    // Optional hash route
+    // хэш-роуты чтобы прямые ссылки типа #pilot работали сразу
     const h = (location.hash || "").replace("#", "");
     if (["map", "3d", "beforeafter", "pilot", "research"].includes(h)) {
       switchView(h);
     }
   });
 
-  window.GAAApp = { switchView, openDiorama, openBeforeAfter, jumpFromBA };
+  window.GAAApp = { switchView, openDiorama, openBeforeAfter, jumpFromBA, jumpToProposal };
 })();

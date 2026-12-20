@@ -1,6 +1,5 @@
-// Interactive Three.js WebGL 3D architectural dioramas for GREEN ACCESS ALMATY
-// Powered by local CC0 assets in ./assets/3d/ (Poly Haven HDRIs/PBR/flora, Quaternius GLBs, Kenney GLBs)
-// Scenes: "pocket" (Саялы шағын саябағы), "busstop" (Қалқаман жасыл аялдамасы), "corridor" (ҮАК/Есентай жасыл дәлізі)
+// 3d макеты для атласа (саялы, калкаман, уак/есентай)
+// модельки лежат локально в ./assets/3d/
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -114,7 +113,7 @@ function fbmRidge(x, z) {
   return sum;
 }
 
-// Lightweight canvas textures for architectural signage & living panels
+// канвас текстуры для табличек и зеленых панелей
 function makeCanvas(w, h) {
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
@@ -606,7 +605,7 @@ class AlmatyDiorama {
     const bus = new THREE.Group();
     const body = new THREE.Mesh(new THREE.BoxGeometry(6.3, 1.85, 2.24), stdMat("#f6f5f1", 0.32, 0.12));
     body.position.y = 1.42; body.castShadow = true; bus.add(body);
-    // Slightly wider skirt & window band to eliminate Z-fighting
+    // чуть шире делаем чтоб текстуры не мерцали (z-fighting)
     const skirt = new THREE.Mesh(new THREE.BoxGeometry(6.34, 0.68, 2.30), stdMat("#1b5e43", 0.36, 0.2));
     skirt.position.y = 0.84; bus.add(skirt);
     const winBand = new THREE.Mesh(new THREE.BoxGeometry(5.85, 0.72, 2.31), stdMat("#1b2629", 0.14, 0.72));
@@ -650,7 +649,7 @@ class AlmatyDiorama {
     this.scene.add(mt);
   }
 
-  // ===== SCENE 1: «САЯЛЫ» POCKET PARK (0.35 га) =====
+  // сцена 1: сквер саялы
   buildPocketPark() {
     const key = "pocket";
     const root = new THREE.Group();
@@ -661,11 +660,11 @@ class AlmatyDiorama {
     const bare = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.08, 21.6), new THREE.MeshStandardMaterial({ map: this.tex.barren, roughness: 0.96 }));
     bare.position.y = 0.0; bare.receiveShadow = true; root.add(bare);
 
-    // Residential context blocks
+    // дома на фоне
     root.add(this.makeApartment(-8.6, -12.6, 10.6, 9.4, 4.4, "#f0ebe1"));
     root.add(this.makeApartment(7.6, -12.6, 11.0, 10.8, 4.4, "#e6e1d7"));
 
-    // BEFORE: Real Kenney cars parked on dusty courtyard + rubble
+    // до: старые тачки и камни на пыльном пустыре
     const parked = [
       ["sedan", -7.2, 6.2, 0.15],
       ["suv",   -2.8, 6.4, -0.08],
@@ -682,7 +681,7 @@ class AlmatyDiorama {
       if (rk) { root.add(rk); this.fadeBefore.push({ obj: rk, sceneKey: key }); }
     }
 
-    // AFTER: Poly Haven grass lawn + cobblestone paths
+    // после: газон и эко-плитка
     const lawn = new THREE.Mesh(new THREE.BoxGeometry(25.2, 0.14, 19.2), this.pbrMat("grass", "#5b7d4e", { normalScale: 0.8 }));
     lawn.position.y = 0.07; lawn.receiveShadow = true; root.add(lawn);
     this.growables.push({ obj: lawn, sceneKey: key, start: 0.02, end: 0.45, mode: "opacity" });
@@ -695,7 +694,7 @@ class AlmatyDiorama {
     this.growables.push({ obj: path1, sceneKey: key, start: 0.05, end: 0.48, mode: "scaleY" });
     this.growables.push({ obj: path2, sceneKey: key, start: 0.08, end: 0.50, mode: "scaleY" });
 
-    // Bio-aryk gravel channel + flowing water + mossy stones + oak footbridge
+    // арык с водой, камнями и мостиком
     const arykBed = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.18, 19.0), this.pbrMat("gravel", "#8f8a82"));
     arykBed.position.set(1.25, 0.06, 0); arykBed.receiveShadow = true; root.add(arykBed);
     const waterMat = stdMat("#2a8cb0", 0.14, 0.25, { transparent: true, opacity: 0.86 });
@@ -715,7 +714,7 @@ class AlmatyDiorama {
     bridge.position.set(1.25, 0.28, -0.5); bridge.castShadow = true; bridge.receiveShadow = true; root.add(bridge);
     this.growables.push({ obj: bridge, sceneKey: key, start: 0.28, end: 0.72, mode: "scaleY" });
 
-    // Timber pergola + real Kenney benches
+    // пергола и скамейки
     const perg = new THREE.Group();
     perg.position.set(-7.1, 0.13, -2.5);
     const pergBase = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.12, 4.6), cobMat);
@@ -736,7 +735,7 @@ class AlmatyDiorama {
     root.add(this.makeBench(-3.2, 0.15, 4.1, Math.PI / 2, key));
     root.add(this.makeBench(3.3, 0.15, 4.4, -Math.PI / 2, key));
 
-    // Kids playground on muted terracotta safety pad
+    // детская площадка
     const playPad = new THREE.Mesh(new THREE.CylinderGeometry(3.35, 3.35, 0.14, 28), stdMat("#b86b52", 0.90));
     playPad.position.set(7.2, 0.13, 2.2); playPad.receiveShadow = true; root.add(playPad);
     this.growables.push({ obj: playPad, sceneKey: key, start: 0.2, end: 0.62, mode: "scaleY" });
@@ -752,7 +751,7 @@ class AlmatyDiorama {
     root.add(slide);
     this.growables.push({ obj: slide, sceneKey: key, start: 0.35, end: 0.85, mode: "scaleY" });
 
-    // Eco sorting bins (3 muted matte compartments)
+    // урны для сортировки
     const bins = new THREE.Group();
     bins.position.set(-3.4, 0.16, 1.8);
     ["#1b5e43", "#2a6f8f", "#9a6e1f"].forEach((col, i) => {
@@ -762,7 +761,7 @@ class AlmatyDiorama {
     root.add(bins);
     this.growables.push({ obj: bins, sceneKey: key, start: 0.42, end: 0.88, mode: "scale" });
 
-    // Real Quaternius CC0 Trees & Shrubs
+    // деревья и кусты
     const trees = [
       [-10.4, 5.2, 5.8, "treeC1", 0.4], [-10.5, -5.8, 6.4, "pine1", 1.1], [-5.2, -7.2, 5.6, "birch1", 2.0],
       [4.5, -6.5, 5.9, "treeC2", 0.9], [9.9, -5.4, 6.3, "pine2", 0.2], [10.4, 5.6, 5.1, "treeC3", 1.8],
@@ -782,7 +781,7 @@ class AlmatyDiorama {
     return root;
   }
 
-  // ===== SCENE 2: «ҚАЛҚАМАН» GREEN BUS STOP =====
+  // сцена 2: зеленая остановка калкаман
   buildBusStop() {
     const key = "busstop";
     const root = new THREE.Group();
@@ -790,7 +789,7 @@ class AlmatyDiorama {
     const plinth = new THREE.Mesh(new THREE.BoxGeometry(26, 1.2, 18.4), this.pbrMat("soil", "#8c745a", { normalScale: 0.9 }));
     plinth.position.y = -0.6; plinth.receiveShadow = true; root.add(plinth);
 
-    // Asphalt avenue + lane markings
+    // дорога и разметка
     const road = new THREE.Mesh(new THREE.BoxGeometry(25.6, 0.1, 8.8), this.pbrMat("asphalt", "#434648", { normalScale: 0.75 }));
     road.position.set(0, 0.03, 4.4); road.receiveShadow = true; root.add(road);
     for (let x = -10; x <= 10; x += 4) {
@@ -810,7 +809,7 @@ class AlmatyDiorama {
     // Background residential building
     root.add(this.makeApartment(0, -11.4, 22, 9.4, 4.0, "#f0ebe1"));
 
-    // BEFORE: rusted old shelter
+    // до: старая ржавая остановка
     const oldSh = new THREE.Group();
     oldSh.position.set(0, 0.26, -3.2);
     const oldRoof = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.12, 1.9), stdMat("#82634c", 0.88, 0.25));
@@ -824,7 +823,7 @@ class AlmatyDiorama {
     root.add(oldSh);
     this.fadeBefore.push({ obj: oldSh, sceneKey: key });
 
-    // AFTER: Architectural Timber-Steel Green Bus Stop
+    // после: новая эко-остановка
     const pav = new THREE.Group();
     pav.position.set(0, 0.26, -3.3);
     const steelMat = stdMat("#1f2421", 0.45, 0.58);
@@ -840,7 +839,7 @@ class AlmatyDiorama {
       col.position.set(px, 1.52, pz); col.castShadow = true; pav.add(col);
     });
 
-    // Group roof layers so they share the exact same slope pivot (-0.06 rad)
+    // в одной группе чтоб уклон крыши был общий
     const roofGrp = new THREE.Group();
     roofGrp.position.set(0, 3.05, -0.05);
     roofGrp.rotation.x = -0.06;
@@ -867,7 +866,7 @@ class AlmatyDiorama {
       b.position.set(4.15 + i * 0.48, 0.42, -0.2); b.castShadow = true; pav.add(b);
     });
 
-    // Subtle mist cooling particles
+    // мелкий туман под козырьком
     const mistGroup = new THREE.Group();
     const mistMat = new THREE.MeshBasicMaterial({ color: "#e6f2f6", transparent: true, opacity: 0.22 });
     for (let i = 0; i < 12; i++) {
@@ -882,7 +881,7 @@ class AlmatyDiorama {
     root.add(pav);
     this.growables.push({ obj: pav, sceneKey: key, start: 0.08, end: 0.72, mode: "scaleY" });
 
-    // Bioswale rain gardens with real Poly Haven ferns/sorrel & Quaternius trees
+    // клумбы/дождевые сады вдоль бордюра
     [-8.4, 8.4].forEach((bx) => {
       const swale = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.28, 1.5), this.pbrMat("gravel", "#7a766e"));
       swale.position.set(bx, 0.14, -1.4); swale.receiveShadow = true; root.add(swale);
@@ -903,20 +902,20 @@ class AlmatyDiorama {
     const trafficLight = this.placeModel("trafficlight", { x: -4.2, y: 0.26, z: -0.2, height: 3.8, ry: Math.PI / 2 });
     if (trafficLight) root.add(trafficLight);
 
-    // Moving Almaty electric bus
+    // электробус и тачка на внешней полосе
     const bus = this.makeElectricBus();
     bus.position.set(-4, 0.08, 2.45);
     root.add(bus);
     this.movingBus = bus;
 
-    // Passing Kenney sedan on outer lane
+    // седан мимо проезжает
     const car = this.placeModel("sedan", { x: 6, y: 0.08, z: 6.2, height: 1.48, ry: -Math.PI / 2 });
     if (car) { root.add(car); this.movingCars.push(car); }
 
     return root;
   }
 
-  // ===== SCENE 3: ҮАК / ЕСЕНТАЙ RIVER CORRIDOR =====
+  // сцена 3: коридор уак / есентай
   buildCorridor() {
     const key = "corridor";
     const root = new THREE.Group();
@@ -933,7 +932,7 @@ class AlmatyDiorama {
       bank.position.set(sx, 0.0, 0); bank.receiveShadow = true; root.add(bank);
     });
 
-    // Concrete trapezoidal BEFORE bed
+    // старое бетонное русло
     const bed = new THREE.Mesh(new THREE.BoxGeometry(10.4, 0.3, 23.6), this.pbrMat("gravel", "#8d8a84"));
     bed.position.set(0, -0.5, 0); bed.receiveShadow = true; root.add(bed);
     [-4.1, 4.1].forEach((sx) => {
@@ -971,14 +970,14 @@ class AlmatyDiorama {
       prom.position.set(dir * 9.0, 0.84, 0); prom.receiveShadow = true; root.add(prom);
       this.growables.push({ obj: prom, sceneKey: key, start: 0.12, end: 0.52, mode: "opacity" });
 
-      // Poly Haven rocks + ferns along terraced banks
+      // камни и папоротник по берегам
       for (let z = -9.5; z <= 9.5; z += 3.2) {
         const fk = (Math.abs(Math.round(z)) % 3 === 0) ? "fern" : (Math.abs(Math.round(z)) % 2 === 0 ? "bush2" : "sorrel");
         root.add(this.makeFlora(dir * (3.5 + (Math.abs(z) % 2) * 0.7), 0.38, z, 0.72, fk, key, z, 0.2));
         root.add(this.makeFlora(dir * 2.85, -0.05, z + 1.2, 0.45, Math.round(z) % 2 === 0 ? "rockQ1" : "rockQ2", key, z, 0.15));
       }
 
-      // Quaternius trees lining both promenades
+      // деревья по обе стороны
       for (let z = -9; z <= 9; z += 4.5) {
         const vk = z % 9 === 0 ? "pine2" : (z < 0 ? "birch1" : "treeC2");
         root.add(this.makeTree(dir * 10.7, 0.84, z, 5.2 + (z === 0 ? 0.8 : 0), vk, key, z * 0.4));
@@ -990,7 +989,7 @@ class AlmatyDiorama {
       });
     });
 
-    // Arched oak & steel footbridge with continuous curved steel handrails
+    // мостик через канал
     const bridge = new THREE.Group();
     const railMat = stdMat("#222825", 0.45, 0.55);
     const railPtsL = [], railPtsR = [];

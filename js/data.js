@@ -1,8 +1,8 @@
-// Real research dataset for GREEN ACCESS ALMATY (100% Kazakh)
-// Sources: University GIS analysis (2.1/2.2), Survey n=52 (2.3), 2040 Almaty General Plan, OpenStreetMap.
+// данные по алматы для карты (районы, парки, решения)
+// источники: наш GIS (2.1/2.2), опрос n=52 (2.3), генплан 2040, osm
 
 window.GAA_DATA = {
-  // Layer 1 & 4: Existing green spaces in Almaty (accurate real-world WGS84 [lon, lat])
+  // 1 и 4 слой — существующие парки, координаты реальные [lon, lat]
   parks: [
     {
       id: "gorky",
@@ -261,7 +261,7 @@ window.GAA_DATA = {
     }
   ],
 
-  // Layer 5: Proposed JASYL QALA interventions
+  // 5 слой — наши предложения на карте
   proposals: [
     {
       id: "prop_sayaly_park",
@@ -277,7 +277,7 @@ window.GAA_DATA = {
       residents: "6 200 (500 м) · 8 300 (800 м)",
       beforeAfterId: "sayaly",
       dioramaId: "pocket",
-      photo: "assets/after_pocket_park.jpg?v=20261221",
+      photo: "assets/after_pocket_park.jpg?v=20261221b",
       note: "Біздің №1 пилоттық жоба. Бос, шаңды жерді көлеңкелі скверге, арықты тамшылатып суаруға, смарт-урна мен инклюзивті ортаға айналдыру."
     },
     {
@@ -309,7 +309,7 @@ window.GAA_DATA = {
       residents: "3 400 жолаушы/күн",
       beforeAfterId: "kalkaman",
       dioramaId: "busstop",
-      photo: "assets/after_green_stop.jpg?v=20261221",
+      photo: "assets/after_green_stop.jpg?v=20261221b",
       note: "Күн панелі, жасыл төбе (седум), вертикалды өсімдік қабырғасы, LED-жарық және сұрыптау урнасы бар пилоттық аялдама (4 көлеңкелі ағаш және тактильді жолмен бірге)."
     },
     {
@@ -356,7 +356,7 @@ window.GAA_DATA = {
       residents: "95 000 тұрғын",
       beforeAfterId: "corridor",
       dioramaId: "corridor",
-      photo: "assets/after_green_corridor.jpg?v=20261221",
+      photo: "assets/after_green_corridor.jpg?v=20261221b",
       note: "Сеулдегі Чхонгечхон үлгісімен бетон арнаны табиғи жағалауға, жаяу-вело жолға және салқын тау желі дәлізіне айналдыру."
     },
     {
@@ -386,7 +386,7 @@ window.GAA_DATA = {
       coords: [76.9590, 43.2360],
       cooling: "−3,6 °C",
       residents: "4 100 жолаушы/күн",
-      photo: "assets/after_green_stop.jpg?v=20261221",
+      photo: "assets/after_green_stop.jpg?v=20261221b",
       note: "Жазғы аптапта жолаушыларды қорғайтын күн-LED жасыл павильоны."
     },
     {
@@ -416,12 +416,12 @@ window.GAA_DATA = {
       coords: [76.9310, 43.2405],
       cooling: "−3,8 °C",
       residents: "5 600 жолаушы/күн",
-      photo: "assets/after_green_stop.jpg?v=20261221",
+      photo: "assets/after_green_stop.jpg?v=20261221b",
       note: "Ауа тазартатын мүк/седум жабындысы және QR-шағым нүктесі."
     }
   ],
 
-  // 3 Concrete Almaty Problematic Locations (BEFORE / AFTER)
+  // 3 локации для слайдера до/после
   beforeAfter: [
     {
       id: "sayaly",
@@ -430,8 +430,8 @@ window.GAA_DATA = {
       district: "Алатау ауданы (қамту: 17,8%)",
       coords: [76.8195, 43.2985],
       dioramaId: "pocket",
-      beforeImg: "assets/before_pocket_park.jpg?v=20261221",
-      afterImg: "assets/after_pocket_park.jpg?v=20261221",
+      beforeImg: "assets/before_pocket_park.jpg?v=20261221b",
+      afterImg: "assets/after_pocket_park.jpg?v=20261221b",
       problems: ["Көлеңке жоқ (+42 °C асфальт)", "Шаң мен қоқыс", "Балалар/қарттарға орын жоқ"],
       solutions: [
         "Жергілікті ыстыққа төзімді 28 ағаш (қарағаш, емен, Сиверс алмасы)",
@@ -453,8 +453,8 @@ window.GAA_DATA = {
       district: "Наурызбай ауданы (қамту: 18,4%)",
       coords: [76.7985, 43.2268],
       dioramaId: "busstop",
-      beforeImg: "assets/before_bus_stop.jpg?v=20261221",
-      afterImg: "assets/after_green_stop.jpg?v=20261221",
+      beforeImg: "assets/before_bus_stop.jpg?v=20261221b",
+      afterImg: "assets/after_green_stop.jpg?v=20261221b",
       problems: ["Түскі аптапта көлеңке жоқ", "Шыны пана қызады", "Тактильді жол жоқ"],
       solutions: [
         "Седум жасыл төбе және тік (вертикалды) өсімдік қабырғасы",
@@ -476,8 +476,8 @@ window.GAA_DATA = {
       district: "Жетісу / Алмалы (42,3% → 63%)",
       coords: [76.9185, 43.2805],
       dioramaId: "corridor",
-      beforeImg: "assets/before_canal.jpg?v=20261221",
-      afterImg: "assets/after_green_corridor.jpg?v=20261221",
+      beforeImg: "assets/before_canal.jpg?v=20261221b",
+      afterImg: "assets/after_green_corridor.jpg?v=20261221b",
       problems: ["Бетон жағалау қызу жинайды", "Көлеңкелі жаяу жол жоқ", "Тау самалы үзілген"],
       solutions: [
         "Тас-террасалы табиғи жағалау және жергілікті қамыс пен бұталар",
@@ -494,20 +494,131 @@ window.GAA_DATA = {
     }
   ],
 
-  // Pilot Pocket Park ("Саялы", 0.35 га) design & local materials modules (no speculative money estimates)
-  pilotModules: [
-    { id: "base",     label: "Негізгі аумақ, тегістеу және эко-плитка",            qtyNum: 1400, qtyUnit: "м²",   canopy: 0,  areaScaled: true, locked: true,  desc: "Жаңбыр суын сіңіретін өткізгіш эко-плитка + инклюзивті пандус" },
-    { id: "trees",    label: "Көгалдандыру: жергілікті ағаштар мен бұталар",       qtyNum: 28,   qtyUnit: "ағаш", extraQty: 120, extraUnit: "бұта", canopy: 24, areaScaled: true, locked: true, desc: "Қарағаш, емен, Сиверс алмасы + бейімделген көпжылдық гүлдер" },
-    { id: "aryk",     label: "Арықпен тамшылатып суару жүйесі",                    qtyNum: 180,  qtyUnit: "м арық", canopy: 4, areaScaled: true, locked: true, desc: "Жауын суын жинап, жазда ағаштардың қурауын болдырмау" },
-    { id: "pergola",  label: "Көлеңкелі ағаш пергола және орындықтар",             qtyText: "1 пергола · 12 орындық", canopy: 6, locked: false, defaultOn: true,  desc: "Термоөңделген балқарағай, арқалығы бар эргономикалық орындықтар" },
-    { id: "lighting", label: "Күн-LED шамдары және бейнебақылау",                  qtyText: "10 күн-LED · 2 камера",  canopy: 0, locked: false, defaultOn: true,  desc: "Сауалнамада 34,6% тұрғын сұраған түнгі қауіпсіздік" },
-    { id: "bins",     label: "Датчикті сұрыптау эко-урнасы + QR-шағым",            qtyText: "6 эко-урна + QR",        canopy: 0, locked: false, defaultOn: true,  desc: "Сауалнамада 50% бірінші орынға қойған қоқыс мәселесін шешу" },
-    { id: "kids",     label: "Балалар ойын аймағы (қауіпсіз резеңке жабын)",       qtyText: "1 ойын алаңы",           canopy: 4, locked: false, defaultOn: true,  desc: "Экологиялық ағаш әткеншектер мен сырғанақтар" },
-    { id: "sport",    label: "Воркаут / қарттарға арналған жаттығу аймағы",        qtyText: "1 воркаут аймағы",       canopy: 0, locked: false, defaultOn: false, desc: "Барлық жастағы тұрғындарға ашық спорт бұрышы" },
-    { id: "fountain", label: "Ауыз су бұрқағы + велосипед тұрағы",                 qtyText: "1 бұрқақ · 8 велоорын",  canopy: 2, locked: false, defaultOn: false, desc: "Жазғы аптапта тегін салқын су және вело-инфрақұрылым" }
+  // 6 решений от команды — на каждое отвечаем Қайда / Қашан / Қалай
+  solutions6: [
+    {
+      id: "busstop",
+      num: "01",
+      en: "Green Bus Stop",
+      title: "Жасыл аялдама",
+      phase: "p1",
+      phaseLabel: "I кезең · 2027",
+      summary: "Автобус аялдамаларының шатырын және айналасын өсімдіктермен көгалдандыру.",
+      where: "Қалқаман (Әшімов көш.), Абай/Сейфуллин, Достық даңғылы — күн астындағы негізгі аялдамалар.",
+      when: "I кезең (2026–2027 ж.) — 3 пилоттық аялдамадан бастап, кейін қала бойынша кеңейту.",
+      how: "Седум жасыл төбе, тік мүк қабырғасы, күн панелі мен LED-жарық, жанына 4 көлеңкелі ағаш пен тактильді жол.",
+      result: "Көлеңке, шаңды азайту және аптапта жайлы қоғамдық кеңістік.",
+      mapPropId: "prop_kalkaman_stop",
+      dioramaId: "busstop",
+      beforeAfterId: "kalkaman"
+    },
+    {
+      id: "walls",
+      num: "02",
+      en: "Green Walls",
+      title: "Вертикалды бақ",
+      phase: "p1",
+      phaseLabel: "I–II кезең · 2027–2028",
+      summary: "Ғимараттардың бос қабырғаларына вертикалды жасыл бақтар орнату.",
+      where: "Алатау, Алмалы және Әуезов аудандарындағы күнге қараған бос тұрғын үй мен мектеп қабырғалары.",
+      when: "I–II кезең (2027–2028 ж.) — пилоттық аулалар мен аялдама маңындағы ғимараттарда.",
+      how: "Қабырғаға болат тор мен модульдік өсімдік кассеталарын бекітіп, арық суынан тамшылатып суару қосу.",
+      result: "Бос жер жоқ тығыз аудандарда жасыл кеңістікті көбейтіп, қабырға қызуын азайту.",
+      ext3dUrl: "https://saprans.github.io/jasyl-qala-3d/",
+      ext3dLabel: "3D фасадты көру ↗"
+    },
+    {
+      id: "pocket",
+      num: "03",
+      en: "Pocket Parks",
+      title: "Шағын саябақтар",
+      phase: "p1",
+      phaseLabel: "I кезең · 2027",
+      summary: "Бос жатқан кішкентай жерлерді 5–10 минут жаяу жететін шағын саябаққа айналдыру.",
+      where: "Саялы ш/а (Алатау, №1 пилот), Ақсай-3 (Әуезов), Айнабұлақ-1 (Жетісу) — жасыл тапшылығы жоғары аудандар.",
+      when: "I кезең (2026 күз — жобалау, 2027 көктем–жаз — ағаш отырғызу және ашу).",
+      how: "Ыстыққа төзімді жергілікті ағаштар (қарағаш, емен, Сиверс алмасы), ағаш пергола, орындық, ойын алаңы және өткізгіш эко-плитка.",
+      result: "Әр ауданда балалар, қарттар мен отбасылар демалатын жақын жасыл орын.",
+      mapPropId: "prop_sayaly_park",
+      dioramaId: "pocket",
+      beforeAfterId: "sayaly"
+    },
+    {
+      id: "rain",
+      num: "04",
+      en: "Rain Gardens",
+      title: "Жаңбыр бақтары мен био-арық",
+      phase: "p2",
+      phaseLabel: "I–II кезең · 2027–2029",
+      summary: "Жаңбыр мен тау суын жинайтын өсімдіктері бар арнайы бақтар мен био-арықтар жасау.",
+      where: "Саялы пилоттық сквері, Қалқаман көшесі және нөсерде су жиналатын тротуар-аула жиектері.",
+      when: "I–II кезең (2027–2029 ж.) — әр жаңа шағын сквер мен көше жөндеуімен қатар салынады.",
+      how: "Арық түбіне өзен қиыршығы мен ылғал сүйгіш өсімдіктер (қырыққұлақ, қамыс) отырғызып, суды ағаш тамырына сіңіру.",
+      result: "Жаңбыр суын тиімді пайдалану, көшеде су жиналуын азайту және ағаштарды табиғи суару.",
+      ext3dUrl: "https://saprans.github.io/jasyl-qala-3d/",
+      ext3dLabel: "3D био-арықты көру ↗"
+    },
+    {
+      id: "corridor",
+      num: "05",
+      en: "Green Corridors",
+      title: "Жасыл дәліздер",
+      phase: "p2",
+      phaseLabel: "II–III кезең · 2028–2035",
+      summary: "Көшелер мен өзен бойына ағаштар отырғызып, саябақтарды жасыл жолдармен байланыстыру.",
+      where: "Үлкен Алматы каналы (ҮАК), Есентай және Кіші Алматы өзендері бойы (Жетісу, Алмалы, Бостандық, Медеу).",
+      when: "II–III кезең (2028–2035 ж.) — Алматының 2040 Бас жоспары аясында кезең-кезеңімен.",
+      how: "Бетон арнаны табиғи тас-террасаға ауыстыру, үздіксіз көлеңкелі жаяу-вело жол және ағаш көпірлер орнату.",
+      result: "Үздіксіз жасыл инфрақұрылым және тау самалының қала ішіне еркін өтуі.",
+      mapPropId: "prop_corridor_bak",
+      dioramaId: "corridor",
+      beforeAfterId: "corridor"
+    },
+    {
+      id: "bins",
+      num: "06",
+      en: "Smart Eco Bins",
+      title: "Смарт эко-урналар",
+      phase: "p1",
+      phaseLabel: "I кезең · 2027",
+      summary: "Қоқысты бөлек жинайтын, толу датчигі мен QR-шағым нүктесі бар контейнерлер орнату.",
+      where: "Барлық пилоттық скверлер, жасыл аялдамалар, Сайран жағалауы және Баум тоғайы.",
+      when: "I кезең (2027 ж.) — сауалнамада 50% тұрғын бірінші орынға қойған қоқыс мәселесін дереу шешу.",
+      how: "Пластик/қағаз/жалпы 3 секциялы жәшік, толу сигналы бар датчик және Open Almaty QR-кері байланыс белгісі.",
+      result: "Саябақтарда тазалықты сақтау және сұрыптау мәдениетін қалыптастыру.",
+      researchJump: true
+    }
   ],
 
-  // Survey n=52 data
+  // 3 этапа реализации на дорожную карту
+  roadmapPhases: [
+    {
+      step: "I кезең",
+      period: "2026–2027 ж.",
+      title: "Жылдам пилоттар",
+      where: "Саялы, Қалқаман, Ақсай-3, Абай/Сейфуллин",
+      what: "Шағын саябақ, 3 жасыл аялдама, смарт эко-урналар және алғашқы вертикалды бақ.",
+      how: "Open Almaty «Халық қатысатын бюджет» арқылы аула өтінімдерімен бастау."
+    },
+    {
+      step: "II кезең",
+      period: "2028–2029 ж.",
+      title: "Өзен дәліздері мен тірек парктер",
+      where: "ҮАК, Есентай, Шаңырақ, Шұғыла, Жас Қанат",
+      what: "Бетон арнаны табиғи жағалауға ауыстыру, био-арық желісі және 3 ірі тірек саябақ.",
+      how: "Қалалық көгалдандыру жоспары мен жол-аула жөндеу жұмыстарын біріктіру."
+    },
+    {
+      step: "III кезең",
+      period: "2030–2040 ж.",
+      title: "Біртұтас жасыл Алматы",
+      where: "Барлық 8 аудан (әсіресе Алатау, Наурызбай, Түрксіб)",
+      what: "Әр тұрғынға 5–10 минут жаяу жететін үздіксіз жасыл желі (+90 га).",
+      how: "Алматының 2040 Бас жоспары аясында тұрақты күтім және QR-бақылау."
+    }
+  ],
+
+  // опрос n=52
   surveyProblems: [
     { label: "Қоқыс пен тазалық",     pct: 50.0, color: "#b84a3b", action: "Датчикті эко-урна + QR-шағым + «Эко-патруль»" },
     { label: "Жарық пен қауіпсіздік", pct: 34.6, color: "#1b5e43", action: "Күн-LED шамдар + бейнебақылау" },
@@ -534,7 +645,7 @@ window.GAA_DATA = {
     }
   ],
 
-  // Transformation quick matrix
+  // быстрая таблица до -> после
   matrix: [
     { b: "Бос жатқан жер",           a: "Шағын парк (Pocket Park)" },
     { b: "Ағашсыз ыстық аялдама",    a: "Жасыл аялдама (Green Bus Stop)" },
@@ -543,7 +654,7 @@ window.GAA_DATA = {
     { b: "Көлеңкесіз бетон көше",    a: "Ағашты жасыл дәліз" }
   ],
 
-  // Global KPI evolution by timeline year
+  // таймлайн по годам
   timelineKpis: {
     2026: { cov: 34.1, dist: 1094, m2: 12.4, sat: 61.5, note: "Қазіргі жағдай (2026): 8 аудан арасында 4× алшақтық" },
     2029: { cov: 52.0, dist: 720,  m2: 14.1, sat: 75.0, note: "II кезең (2029): Өзен дәліздері мен 3 ірі тірек саябақ" },

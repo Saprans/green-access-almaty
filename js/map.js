@@ -1,10 +1,10 @@
-// Interactive 5-layer MapLibre GL JS map of Almaty for GREEN ACCESS ALMATY
+// карта алматы на maplibre, 5 слоев
 (function () {
   const DATA = window.GAA_DATA;
   const DISTRICTS = window.ALMATY_DISTRICTS;
   const RIVERS = window.ALMATY_RIVERS;
 
-  // Curated urban label anchors so mountain districts & pins never overlap labels
+  // подвинул подписи районов вручную чтоб не налезали на пины
   const LABEL_ANCHORS = {
     "Алмалы":    [76.912, 43.257],
     "Бостандық": [76.912, 43.204],
@@ -207,7 +207,7 @@
   function addDataLayers() {
     const map = state.map;
 
-    // Layer 3: Districts (flat fill + 3D extrusion + border)
+    // слои карты, порядок не ломать (3й слой — районы)
     map.addSource("districts", { type: "geojson", data: buildDistrictFC(state.year) });
 
     map.addLayer({
@@ -244,7 +244,7 @@
       }
     });
 
-    // Rivers & canals green-blue corridors
+    // реки и каналы
     map.addSource("rivers", { type: "geojson", data: RIVERS });
     map.addLayer({
       id: "rivers-halo",
@@ -270,7 +270,7 @@
       }
     });
 
-    // Layer 2: Walking accessibility isochrone rings (400m / 800m / 1200m)
+    // 2 слой — радиусы 5/10/15 мин пешком
     map.addSource("iso-15", { type: "geojson", data: buildIsoFC(1200) });
     map.addSource("iso-10", { type: "geojson", data: buildIsoFC(800) });
     map.addSource("iso-5",  { type: "geojson", data: buildIsoFC(400) });
@@ -559,7 +559,7 @@
     if (prop.beforeAfterId) {
       actions.push(`<button class="btn-secondary" type="button" onclick="window.GAAApp.openBeforeAfter('${prop.beforeAfterId}')">Бұрын / Кейін салыстыру</button>`);
     }
-    actions.push(`<button class="btn-secondary" type="button" onclick="window.GAAApp.switchView('pilot')">Дизайн және материалдар</button>`);
+    actions.push(`<button class="btn-secondary" type="button" onclick="window.GAAApp.switchView('pilot')">6 шешім · Қайда / Қашан / Қалай</button>`);
 
     body.innerHTML = `
       <div>
@@ -592,7 +592,7 @@
     const c35 = Number(p.cov2035);
     const c40 = Number(p.cov2040);
 
-    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221" : "assets/tier_1_park.jpg";
+    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221b" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221b" : "assets/tier_1_park.jpg";
     hero.alt = p.name;
     tag.textContent = p.tierLabel || "Аудан талдауы";
 
@@ -697,9 +697,11 @@
 
   function flyToProposal(id) {
     const pr = DATA.proposals.find((x) => x.id === id);
-    if (!pr || !state.ready) return;
+    if (!pr) return;
     openProposalDrawer(pr);
-    state.map.flyTo({ center: pr.coords, zoom: 14.3, pitch: state.is3d ? 50 : 0, duration: 1050 });
+    if (state.ready && state.map) {
+      state.map.flyTo({ center: pr.coords, zoom: 14.3, pitch: state.is3d ? 50 : 0, duration: 1050 });
+    }
   }
 
   function resetView() {
