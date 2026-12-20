@@ -853,6 +853,7 @@ button:focus-visible, input:focus-visible {
   background: var(--surface);
   transform: translateX(-50%);
   pointer-events: none;
+  z-index: 3;
 }
 .ba-knob {
   position: absolute;
@@ -876,6 +877,7 @@ button:focus-visible, input:focus-visible {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
+  z-index: 4;
 }
 .ba-badge.before { left: 12px; }
 .ba-badge.after  { right: 12px; background: var(--accent); color: var(--surface); border-color: var(--accent); }
@@ -887,6 +889,7 @@ button:focus-visible, input:focus-visible {
   font-size: 11px;
   color: var(--surface);
   background: rgba(31, 27, 22, 0.80);
+  z-index: 4;
 }
 
 .ba-info-card {

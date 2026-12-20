@@ -56,7 +56,7 @@ const SCENE_META = {
     canopyAfter: 44,
     budget: "290 млн ₸",
     features: [
-      "Бетон арнаны табиғи тас-террасаға ауыстыру (Poly Haven тастары)",
+      "Бетон арнаны табиғи тас-террасаға ауыстыру (тас және өсімдік)",
       "Емен төсемелі және болат жақтаулы жаяу көпір",
       "Екі жағалауда үздіксіз жасыл веложол мен эко-плитка",
       "Тау самалы дәлізі, Қарағай/Қайың аллеясы және LED шамдар"
@@ -238,6 +238,9 @@ class AlmatyDiorama {
     this.pbr = {};
     this.models = {};
     this.envs = {};
+    this.rgbeLoader = null;
+    this.duskLoading = false;
+    this.tabHidden = false;
     this.sceneGroups = {};
     this.growables = [];
     this.fadeBefore = [];
@@ -268,7 +271,7 @@ class AlmatyDiorama {
       return;
     }
 
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -300,7 +303,8 @@ class AlmatyDiorama {
 
     this.sun = new THREE.DirectionalLight("#fff3e0", 2.45);
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(2048, 2048);
+    const sm = window.innerWidth > 900 ? 2048 : 1024;
+    this.sun.shadow.mapSize.set(sm, sm);
     this.sun.shadow.camera.near = 2;
     this.sun.shadow.camera.far = 90;
     const d = 25;
@@ -327,6 +331,15 @@ class AlmatyDiorama {
     this.resizeObserver = new ResizeObserver(() => requestAnimationFrame(() => this.resize()));
     if (canvas.parentElement) this.resizeObserver.observe(canvas.parentElement);
     this.resize();
+
+    document.addEventListener("visibilitychange", () => {
+      this.tabHidden = document.hidden;
+      if (this.tabHidden) {
+        this.pause();
+      } else if (document.getElementById("view-3d")?.classList.contains("active")) {
+        this.resume();
+      }
+    });
 
     this.initialized = true;
     this.startLoop();
@@ -360,7 +373,8 @@ class AlmatyDiorama {
 
   async loadAllAssets() {
     const gltfLoader = new GLTFLoader();
-    const rgbeLoader = new RGBELoader();
+    this.rgbeLoader = new RGBELoader();
+    const rgbeLoader = this.rgbeLoader;
     const texLoader = new THREE.TextureLoader();
 
     const pbrDefs = [
@@ -390,14 +404,13 @@ class AlmatyDiorama {
       ["trafficlight", "./assets/3d/models/quaternius/TrafficLight.glb"],
       ["fern",         "./assets/3d/models/polyhaven/fern_02/fern_02_1k.gltf"],
       ["sorrel",       "./assets/3d/models/polyhaven/shrub_sorrel_01/shrub_sorrel_01_1k.gltf"],
-      ["rockPH",       "./assets/3d/models/polyhaven/rock_moss_set_01/rock_moss_set_01_1k.gltf"],
       ["sedan",        "./assets/3d/models/kenney/car/sedan.glb"],
       ["suv",          "./assets/3d/models/kenney/car/suv.glb"],
       ["taxi",         "./assets/3d/models/kenney/car/taxi.glb"],
       ["benchK",       "./assets/3d/models/kenney/retro-urban/detail-bench.glb"]
     ];
 
-    const total = 2 + pbrDefs.length * 3 + modelDefs.length;
+    const total = 1 + pbrDefs.length * 3 + modelDefs.length;
     let done = 0;
     const fillEl = document.getElementById("diorama-loader-fill");
     const metaEl = document.getElementById("diorama-loader-meta");
@@ -445,8 +458,7 @@ class AlmatyDiorama {
     });
 
     const tasks = [
-      loadHDR("day",  "./assets/3d/hdri/rooitou_park_1k.hdr"),
-      loadHDR("dusk", "./assets/3d/hdri/qwantani_dusk_2_puresky_1k.hdr")
+      loadHDR("day", "./assets/3d/hdri/rooitou_park_1k.hdr")
     ];
     for (const [key, folder, rx, ry] of pbrDefs) {
       this.pbr[key] = {};
@@ -1059,6 +1071,21 @@ class AlmatyDiorama {
     if (this.mistGroup) this.mistGroup.visible = key === "busstop" && t > 0.45;
   }
 
+  loadDuskEnv() {
+    if (this.envs.dusk || this.duskLoading || !this.rgbeLoader || !this.pmrem) return;
+    this.duskLoading = true;
+    this.rgbeLoader.load("./assets/3d/hdri/qwantani_dusk_2_puresky_1k.hdr", (hdr) => {
+      hdr.mapping = THREE.EquirectangularReflectionMapping;
+      this.envs.dusk = this.pmrem.fromEquirectangular(hdr).texture;
+      hdr.dispose();
+      this.duskLoading = false;
+      if (this.hour >= 17.5 && this.scene) {
+        this.envMode = "dusk";
+        this.scene.environment = this.envs.dusk;
+      }
+    }, undefined, () => { this.duskLoading = false; });
+  }
+
   setHour(h) {
     this.hour = Math.max(8, Math.min(20.5, Number(h)));
     const lbl = document.getElementById("d3-hour-val");
@@ -1102,7 +1129,9 @@ class AlmatyDiorama {
     this.sun.intensity = sunInt;
     this.hemi.intensity = hemiInt;
 
-    if (mode !== this.envMode && this.envs[mode]) {
+    if (mode === "dusk" && !this.envs.dusk) {
+      this.loadDuskEnv();
+    } else if (mode !== this.envMode && this.envs[mode]) {
       this.envMode = mode;
       this.scene.environment = this.envs[mode];
     }
@@ -1162,13 +1191,31 @@ class AlmatyDiorama {
     this.camera.updateProjectionMatrix();
   }
 
-  pause() { this.paused = true; }
-  resume() { this.paused = false; this.resize(); }
+  pause() {
+    this.paused = true;
+    if (this.rafId) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+  }
+  resume() {
+    if (this.tabHidden) return;
+    this.paused = false;
+    this.resize();
+    if (this.initialized && !this.rafId) {
+      this.clock.getDelta();
+      this.startLoop();
+    }
+  }
 
   startLoop() {
+    if (this.rafId || this.paused) return;
     const tick = () => {
+      if (this.paused) {
+        this.rafId = null;
+        return;
+      }
       this.rafId = requestAnimationFrame(tick);
-      if (this.paused) return;
       const dt = Math.min(0.05, this.clock.getDelta());
       const elapsed = this.clock.elapsedTime;
 

@@ -158,7 +158,16 @@
     if (orbitBtn) orbitBtn.addEventListener("click", () => whenDiorama((d) => d.toggleOrbit()));
 
     const morph = document.getElementById("d3-morph");
-    if (morph) morph.addEventListener("input", () => whenDiorama((d) => d.setMorph(morph.value)));
+    const syncMorphBtns = (val) => {
+      const n = Number(val);
+      document.querySelectorAll("[data-quick-morph]").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.quickMorph) === n);
+      });
+    };
+    if (morph) morph.addEventListener("input", () => {
+      syncMorphBtns(morph.value);
+      whenDiorama((d) => d.setMorph(morph.value));
+    });
 
     const hour = document.getElementById("d3-hour");
     if (hour) hour.addEventListener("input", () => whenDiorama((d) => d.setHour(hour.value)));
@@ -167,6 +176,7 @@
       b.addEventListener("click", () => {
         const v = Number(b.dataset.quickMorph);
         if (morph) morph.value = v;
+        syncMorphBtns(v);
         whenDiorama((d) => d.setMorph(v));
       });
     });
@@ -231,7 +241,7 @@
           <button class="btn-secondary" type="button" onclick="window.GAAApp.jumpFromBA('${item.id}')">Картадан көрсету</button>
         </div>
         <div class="ba-footnote">
-          ${item.note}. Далалық фото/видео түсірілгенде <span class="mono">assets/</span> файлдарын тікелей алмастыруға болады.
+          ${item.note}. Толық дереккөздер мен лицензиялар: <span class="mono">CREDITS.md</span>.
         </div>
       `;
     }
@@ -367,7 +377,7 @@
     if (!grid) return;
     grid.innerHTML = DATA.worldCases.map((c) => `
       <div class="world-card">
-        <img src="${c.img}" alt="${c.city}" loading="lazy">
+        <img src="${c.img}" alt="${c.city}" loading="lazy" decoding="async">
         <div class="world-card-body">
           <div class="world-card-city">${c.city}</div>
           <div class="world-card-txt">${c.txt}</div>

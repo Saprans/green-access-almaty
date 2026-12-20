@@ -1,11 +1,16 @@
 # Ашық дереккөздер мен лицензиялар (Credits)
 
 ## 3D ассеттер (`assets/3d/`) — CC0 1.0 Public Domain
-- **HDRI (Poly Haven)**: `rooitou_park_1k.hdr`, `qwantani_dusk_2_puresky_1k.hdr`
+- **HDRI (Poly Haven)**: `rooitou_park_1k.hdr`, `qwantani_dusk_2_puresky_1k.hdr` (кешкі режимде ғана жүктеледі)
 - **PBR текстуралар (Poly Haven)**: `asphalt_02`, `grassy_cobblestone`, `oak_wood_planks`, `leafy_grass`, `sandy_gravel_02`, `white_plaster_02`, `excavated_soil_wall`
-- **Өсімдіктер мен тастар (Poly Haven)**: `fern_02`, `shrub_sorrel_01`, `rock_moss_set_01`
-- **Ағаштар, бұталар, шамдар (Quaternius)**: `CommonTree_1–3`, `BirchTree_1–2`, `PineTree_1–2`, `Bush_1–2`, `Flowers`, `Rock_Moss_1–2`, `Streetlight_Single`, `TrafficLight`
-- **Көліктер мен орындық (Kenney)**: `car/sedan.glb`, `car/suv.glb`, `car/taxi.glb`, `retro-urban/detail-bench.glb`
+- **Өсімдіктер (Poly Haven)**: `fern_02`, `shrub_sorrel_01`
+- **Ағаштар, бұталар, тастар, шамдар (Quaternius)**: `CommonTree_1–3`, `BirchTree_1–2`, `PineTree_1–2`, `Bush_1–2`, `Flowers`, `Rock_Moss_1–2`, `Streetlight_Single`, `TrafficLight`
+- **Көліктер мен орындық (Kenney)**: `car/sedan.glb`, `car/suv.glb`, `car/taxi.glb`, `retro-urban/detail-bench.glb` (`Textures/metal.png`, `Textures/planks.png`)
+
+## Алматының нақты көше фотолары (Бұрын / Кейін референстері) — Wikimedia Commons
+- **01 · «Саялы» пилоттық шағын саябағы (`assets/before_pocket_park.jpg`)**: [File:Parking, Almaty (LRM 20240403 095838).jpg](https://commons.wikimedia.org/wiki/File:Parking,_Almaty_(LRM_20240403_095838).jpg) — авторы: **Matti Blume**, лицензиясы: **CC BY-SA 4.0**. `assets/after_pocket_park.jpg` — сол ракурсқа бекітілген жобалық визуалды концепт.
+- **02 · «Қалқаман» жасыл аялдамасы (`assets/before_bus_stop.jpg`)**: [File:Алматы, остановка Тоймарт на Розыбакиева.jpg](https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0_%D0%A2%D0%BE%D0%B9%D0%BC%D0%B0%D1%80%D1%82_%D0%BD%D0%B0_%D0%A0%D0%BE%D0%B7%D1%8B%D0%B1%D0%B0%D0%BA%D0%B8%D0%B5%D0%B2%D0%B0.jpg) — авторы: **Nikolai Bulykin**, лицензиясы: **CC BY-SA 4.0**. `assets/after_green_stop.jpg` — сол ракурсқа бекітілген жобалық визуалды концепт.
+- **03 · ҮАК / Есентай жасыл дәлізі (`assets/before_canal.jpg`)**: [File:Yesentay river.jpg](https://commons.wikimedia.org/wiki/File:Yesentay_river.jpg) — авторы: **Carpodacus**, лицензиясы: **CC BY-SA 4.0**. `assets/after_green_corridor.jpg` — сол ракурсқа бекітілген жобалық визуалды концепт.
 
 ## Интерфейс және кітапханалар
 - Дизайн жүйесі: [unslop](https://github.com/heydamir/unslop) — Damir Sokolovsky (`@heydamir`, **CC BY 4.0**)

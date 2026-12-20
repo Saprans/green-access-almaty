@@ -9,6 +9,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
@@ -189,7 +192,7 @@
       <!-- Contextual Detail Drawer -->
       <aside id="detail-drawer" class="detail-drawer" aria-label="Нысан туралы толық ақпарат">
         <div class="drawer-hero">
-          <img id="drawer-hero-img" src="assets/tier_1_park.jpg" alt="">
+          <img id="drawer-hero-img" src="assets/tier_1_park.jpg" alt="" loading="lazy" decoding="async">
           <button id="drawer-close-btn" class="drawer-close" type="button" aria-label="Жабу">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
@@ -274,7 +277,7 @@
             </div>
 
             <div id="diorama-fallback" class="diorama-fallback">
-              <img src="assets/after_pocket_park.jpg" alt="3D макет алдын ала қарау">
+              <img src="assets/after_pocket_park.jpg" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
               <p class="fallback-note">Бұл құрылғыда WebGL қолжетімсіз. «Бұрын / Кейін» бөлімінен жобалық визуалды қараңыз.</p>
             </div>
           </div>
@@ -338,7 +341,7 @@
           <div>
             <div class="page-kicker">3 проблемалық локация · Алматы</div>
             <h1 class="page-h1">Бұрын / Кейін визуалды салыстыру</h1>
-            <p class="page-lead">Тұтқаны оңға-солға сүйреп салыстырыңыз. Далалық фото түсіргенде осы концепт-рендерлерді нақты фотомен алмастыруға дайын.</p>
+            <p class="page-lead">«Бұрын» — Алматының Wikimedia Commons-тан алынған нақты фотолары; «Кейін» — дәл сол ракурста 3D моделімізбен сәйкестендірілген жобалық визуал. Тұтқаны сүйреп салыстырыңыз.</p>
           </div>
         </div>
 
@@ -346,9 +349,9 @@
 
         <div class="ba-grid">
           <div id="ba-compare" class="ba-compare" tabindex="0" role="slider" aria-label="Бұрын және кейін салыстыру" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg" alt="Бұрын">
+            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg" alt="Бұрын" decoding="async">
             <div id="ba-after-wrap" class="ba-after-wrap">
-              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg" alt="Кейін">
+              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg" alt="Кейін" decoding="async">
             </div>
             <span class="ba-badge before">Бұрын</span>
             <span class="ba-badge after">Кейін</span>
