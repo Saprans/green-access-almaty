@@ -21,9 +21,9 @@ const SCENE_META = {
       "Балалар алаңы, 6 датчикті эко-урна, күн-LED шамдары"
     ],
     cam: {
-      overview: { pos: [21, 15.2, 22], target: [0, 1.4, -0.5] },
-      entry:    { pos: [1.5, 4.1, 16.5], target: [0, 1.6, -2.0] },
-      top:      { pos: [0.1, 31, 7], target: [0, 0, 0] }
+      overview: { pos: [40, 24, 46], target: [0, 3.0, -6] },
+      entry:    { pos: [4, 5.5, 30], target: [0, 2.2, -6] },
+      top:      { pos: [0.1, 68, 16], target: [0, 0, -4] }
     }
   },
   busstop: {
@@ -41,9 +41,9 @@ const SCENE_META = {
       "Poly Haven папоротнигі бар биодренажды жиекжол"
     ],
     cam: {
-      overview: { pos: [15.5, 9.8, 16.5], target: [0, 1.6, -1.0] },
-      entry:    { pos: [5.5, 3.2, 9.0], target: [0, 1.7, -1.6] },
-      top:      { pos: [0.1, 24, 6], target: [0, 0, -1] }
+      overview: { pos: [32, 16, 36], target: [0, 2.6, -4] },
+      entry:    { pos: [10, 4.2, 17], target: [0, 2.0, -2] },
+      top:      { pos: [0.1, 56, 14], target: [0, 0, -2] }
     }
   },
   corridor: {
@@ -61,9 +61,9 @@ const SCENE_META = {
       "Тау самалы дәлізі, Қарағай/Қайың аллеясы және LED шамдар"
     ],
     cam: {
-      overview: { pos: [20.5, 13.8, 22.5], target: [0, 1.2, -1] },
-      entry:    { pos: [0.4, 4.5, 19.0], target: [0, 1.8, -4] },
-      top:      { pos: [0.1, 33, 6], target: [0, 0, 0] }
+      overview: { pos: [38, 22, 46], target: [0, 2.5, -10] },
+      entry:    { pos: [2, 6, 36], target: [0, 2.0, -18] },
+      top:      { pos: [0.1, 68, 14], target: [0, 0, -6] }
     }
   }
 };
@@ -169,6 +169,49 @@ function makeSolarTex() {
   g.lineWidth = 1.5;
   for (let x = 0; x <= 512; x += 32) {
     g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke();
+  }
+  return finalizeTex(c, 1, 1);
+}
+
+// фасады алматинских домов (общие на все 3 сцены)
+function makeAlmatyFacadeTex(variant = "panel5") {
+  const [c, g] = makeCanvas(512, 512);
+  const rnd = mulberry(variant.length * 131 + variant.charCodeAt(0) * 17);
+  if (variant === "glass20") {
+    g.fillStyle = "#536875"; g.fillRect(0, 0, 512, 512);
+    const cols = 8, rows = 16, cw = 512 / cols, rh = 512 / rows;
+    for (let r = 0; r < rows; r++) {
+      for (let col = 0; col < cols; col++) {
+        const s = 0.8 + rnd() * 0.35;
+        g.fillStyle = `rgb(${Math.round(92 * s)},${Math.round(122 * s)},${Math.round(142 * s)})`;
+        g.fillRect(col * cw + 3, r * rh + 3, cw - 6, rh - 6);
+      }
+      g.fillStyle = "#38464f"; g.fillRect(0, r * rh, 512, 4);
+    }
+    return finalizeTex(c, 1, 1);
+  }
+  const cfg = {
+    panel5:   { base: "#d6cfc2", seam: "#a89f90", cols: 6, rows: 5, win: "#2d3b42", bal: "#bdb5a6" },
+    tower9:   { base: "#cfc0a6", seam: "#a3957c", cols: 6, rows: 9, win: "#2c3940", bal: "#e2dacb" },
+    modern14: { base: "#e5dfd3", seam: "#b5aa99", cols: 8, rows: 12, win: "#27343b", bal: "#80888b" }
+  }[variant] || { base: "#d6cfc2", seam: "#a89f90", cols: 6, rows: 5, win: "#2d3b42", bal: "#bdb5a6" };
+  g.fillStyle = cfg.base; g.fillRect(0, 0, 512, 512);
+  const cw = 512 / cfg.cols, rh = 512 / cfg.rows;
+  g.strokeStyle = cfg.seam; g.lineWidth = variant === "modern14" ? 2 : 3;
+  for (let r = 0; r <= cfg.rows; r++) { g.beginPath(); g.moveTo(0, r * rh); g.lineTo(512, r * rh); g.stroke(); }
+  for (let col = 0; col <= cfg.cols; col++) { g.beginPath(); g.moveTo(col * cw, 0); g.lineTo(col * cw, 512); g.stroke(); }
+  for (let r = 0; r < cfg.rows; r++) {
+    for (let col = 0; col < cfg.cols; col++) {
+      const x = col * cw, y = r * rh;
+      const ww = cw * (variant === "modern14" ? 0.62 : 0.52), wh = rh * 0.52;
+      const wx = x + (cw - ww) / 2, wy = y + (rh - wh) / 2 - rh * 0.04;
+      g.fillStyle = "#3f423e"; g.fillRect(wx - 2, wy - 2, ww + 4, wh + 4);
+      g.fillStyle = rnd() < 0.16 ? "#5b6460" : cfg.win; g.fillRect(wx, wy, ww, wh);
+      g.fillStyle = "#dcd9d0"; g.fillRect(wx + ww * 0.48, wy, 2, wh);
+      if ((variant === "panel5" && r < cfg.rows - 1 && col % 2 === 1) || (variant === "tower9" && (col === 1 || col === 4)) || (variant === "modern14" && col % 3 === 0)) {
+        g.fillStyle = cfg.bal; g.fillRect(wx - 6, wy + wh * 0.56, ww + 12, rh * 0.32);
+      }
+    }
   }
   return finalizeTex(c, 1, 1);
 }
@@ -282,17 +325,17 @@ class AlmatyDiorama {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color("#eae6df");
-    this.scene.fog = new THREE.FogExp2("#eae6df", 0.0085);
+    this.scene.fog = new THREE.FogExp2("#eae6df", 0.0019);
 
-    this.camera = new THREE.PerspectiveCamera(40, 16 / 10, 0.2, 240);
-    this.camera.position.set(21, 15.2, 22);
+    this.camera = new THREE.PerspectiveCamera(42, 16 / 10, 0.4, 850);
+    this.camera.position.set(40, 24, 46);
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.06;
     this.controls.maxPolarAngle = Math.PI * 0.478;
-    this.controls.minDistance = 6.5;
-    this.controls.maxDistance = 56;
+    this.controls.minDistance = 8.5;
+    this.controls.maxDistance = 145;
     this.controls.autoRotate = this.autoOrbit;
     this.controls.autoRotateSpeed = 0.45;
     this.controls.addEventListener("start", () => { this.camLerp = null; });
@@ -304,9 +347,9 @@ class AlmatyDiorama {
     this.sun.castShadow = true;
     const sm = window.innerWidth > 900 ? 2048 : 1024;
     this.sun.shadow.mapSize.set(sm, sm);
-    this.sun.shadow.camera.near = 2;
-    this.sun.shadow.camera.far = 90;
-    const d = 25;
+    this.sun.shadow.camera.near = 6;
+    this.sun.shadow.camera.far = 190;
+    const d = 65;
     this.sun.shadow.camera.left = -d;
     this.sun.shadow.camera.right = d;
     this.sun.shadow.camera.top = d;
@@ -621,32 +664,93 @@ class AlmatyDiorama {
     return bus;
   }
 
+  makeAlmatyBlock({ x, z, w, h, d, variant = "panel5", castShadow = false }) {
+    if (!this.facadeMats) {
+      this.facadeMats = {
+        panel5: stdMat("#ffffff", 0.9, 0.02, { map: makeAlmatyFacadeTex("panel5") }),
+        tower9: stdMat("#ffffff", 0.88, 0.03, { map: makeAlmatyFacadeTex("tower9") }),
+        modern14: stdMat("#ffffff", 0.82, 0.05, { map: makeAlmatyFacadeTex("modern14") }),
+        glass20: stdMat("#ffffff", 0.28, 0.48, { map: makeAlmatyFacadeTex("glass20") })
+      };
+    }
+    const g = new THREE.Group();
+    g.position.set(x, 0, z);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), this.facadeMats[variant] || this.facadeMats.panel5);
+    body.position.y = h / 2; body.castShadow = castShadow; body.receiveShadow = true; g.add(body);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.36, d + 0.4), stdMat(variant === "glass20" ? "#3b4952" : "#54524c", 0.88));
+    roof.position.y = h + 0.18; g.add(roof);
+    return g;
+  }
+
+  // фоновая городская застройка алматы вокруг любой сцены
+  addAlmatyCityRing(root, mode = "pocket") {
+    const horizon = new THREE.Mesh(new THREE.PlaneGeometry(520, 520), stdMat("#d8d2c6", 0.98));
+    horizon.rotation.x = -Math.PI / 2; horizon.position.y = -0.06; horizon.receiveShadow = true;
+    root.add(horizon);
+
+    const blocks = mode === "corridor"
+      ? [
+          [-38, -12, 18, 16, 9, "panel5"], [-42, -38, 22, 26, 10, "tower9"], [-44, -68, 20, 34, 11, "modern14"],
+          [38, -14, 18, 18, 9, "panel5"],  [42, -40, 22, 28, 10, "modern14"], [46, -72, 20, 40, 12, "glass20"],
+          [-68, -28, 22, 24, 10, "tower9"], [68, -32, 22, 30, 11, "modern14"], [-72, -66, 22, 32, 11, "modern14"],
+          [74, -64, 22, 36, 12, "glass20"], [-24, -102, 24, 28, 11, "tower9"], [28, -104, 24, 34, 12, "modern14"],
+          [-56, -100, 22, 22, 10, "panel5"], [58, -98, 22, 28, 11, "tower9"],
+        ]
+      : [
+          [-54, -18, 22, 16, 9, "panel5"], [-54, -44, 22, 26, 10, "tower9"], [-52, -74, 22, 34, 11, "modern14"],
+          [-26, -46, 22, 20, 9.5, "panel5"], [-22, -78, 22, 30, 11, "tower9"],
+          [26, -46, 22, 28, 10, "modern14"], [28, -80, 22, 24, 10, "tower9"],
+          [56, -20, 22, 18, 9.5, "panel5"], [58, -46, 22, 32, 11, "modern14"], [58, -78, 20, 40, 12, "glass20"],
+          [-84, -22, 22, 22, 10, "tower9"], [-86, -54, 24, 34, 11, "modern14"],
+          [86, -24, 22, 24, 10, "tower9"], [88, -56, 22, 36, 12, "glass20"],
+          [-40, -106, 24, 24, 10, "panel5"], [44, -106, 24, 30, 11, "modern14"],
+          [4, -104, 20, 22, 10, "tower9"],
+        ];
+    blocks.forEach(([x, z, w, h, d, v]) => root.add(this.makeAlmatyBlock({ x, z, w, h, d, variant: v, castShadow: false })));
+  }
+
   buildMountains() {
-    const w = 220, d = 76;
-    const geo = new THREE.PlaneGeometry(w, d, 92, 30);
+    // огромный хребет иле-алатау + телебашня коктобе
+    const w = 720, d = 220;
+    const geo = new THREE.PlaneGeometry(w, d, 110, 38);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position;
     const cols = new Float32Array(pos.count * 3);
-    const cBase = new THREE.Color(0x9a9c97), cMid = new THREE.Color(0x828c92), cSnow = new THREE.Color(0xf2f0eb);
+    const cBase = new THREE.Color(0x576e54), cMid = new THREE.Color(0x60707c), cSnow = new THREE.Color(0xf5f4f0);
     for (let i = 0; i < pos.count; i++) {
       const px = pos.getX(i), pz = pos.getZ(i);
       const nx = px / (w * 0.5), nz = (pz + d * 0.5) / d;
-      const edgeX = Math.max(0, 1 - nx * nx * 0.85);
-      const crest = Math.sin(Math.min(1, nz * 1.15) * Math.PI);
-      const h = fbmRidge(px * 0.022 + 3.1, pz * 0.03 + 1.7) * 34 * edgeX * (0.28 + 0.72 * crest);
-      const boost = fbmRidge(px * 0.055 - 4.0, pz * 0.045) * 9 * edgeX * crest;
-      const py = Math.max(0, h + boost - (1 - crest) * 4.5);
-      pos.setY(i, py - 2.6);
-      const t = THREE.MathUtils.clamp((py - 6) / 20, 0, 1);
-      const col = cBase.clone().lerp(cMid, Math.min(1, t * 1.35));
-      if (py > 16) col.lerp(cSnow, THREE.MathUtils.clamp((py - 16) / 9, 0, 0.92));
+      const edgeX = Math.max(0, 1 - nx * nx * 0.72);
+      const crest = Math.sin(Math.min(1, nz * 1.1) * Math.PI);
+      const h = fbmRidge(px * 0.009 + 2.3, pz * 0.012 + 1.1) * 105 * edgeX * (0.28 + 0.72 * crest);
+      const boost = fbmRidge(px * 0.024 - 3.6, pz * 0.022) * 32 * edgeX * crest;
+      const py = Math.max(0, h + boost - (1 - crest) * 12);
+      pos.setY(i, py - 4);
+      const t = THREE.MathUtils.clamp((py - 20) / 36, 0, 1);
+      const col = cBase.clone().lerp(cMid, t);
+      if (py > 54) col.lerp(cSnow, THREE.MathUtils.clamp((py - 54) / 26, 0, 0.95));
       cols[i * 3] = col.r; cols[i * 3 + 1] = col.g; cols[i * 3 + 2] = col.b;
     }
     geo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
     geo.computeVertexNormals();
     const mt = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0.0 }));
-    mt.position.set(0, -1.0, -56);
+    mt.position.set(0, -1.0, -195);
     this.scene.add(mt);
+
+    // коктобе и телебашня
+    const kt = new THREE.Group();
+    const hill = new THREE.Mesh(new THREE.ConeGeometry(42, 26, 24), stdMat("#5d7653", 0.96));
+    hill.position.set(76, 11, -132);
+    kt.add(hill);
+    const whiteMat = stdMat("#f1f0ec", 0.45, 0.12), redMat = stdMat("#c23f35", 0.5, 0.08);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 3.6, 12, 10), whiteMat); base.position.set(76, 29, -132); kt.add(base);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.65, 22, 10), whiteMat); shaft.position.set(76, 44, -132); kt.add(shaft);
+    const pod1 = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.1, 2.3, 12), redMat); pod1.position.set(76, 46, -132); kt.add(pod1);
+    const pod2 = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.5, 1.9, 12), whiteMat); pod2.position.set(76, 54, -132); kt.add(pod2);
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.7, 19, 8), whiteMat); spire.position.set(76, 65, -132); kt.add(spire);
+    const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.6, 8, 8), stdMat("#ff3b30", 0.3, 0, { emissive: "#ff2211", emissiveIntensity: 1.5 }));
+    beacon.position.set(76, 74.8, -132); kt.add(beacon);
+    this.scene.add(kt);
   }
 
   // сцена 1: сквер саялы
@@ -654,15 +758,25 @@ class AlmatyDiorama {
     const key = "pocket";
     const root = new THREE.Group();
 
-    const plinth = new THREE.Mesh(new THREE.BoxGeometry(28, 1.35, 22), this.pbrMat("soil", "#8c745a", { normalScale: 0.9 }));
-    plinth.position.y = -0.68; plinth.receiveShadow = true; root.add(plinth);
+    // сплошной город вокруг двора + 180м улица спереди
+    this.addAlmatyCityRing(root, "pocket");
 
-    const bare = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.08, 21.6), new THREE.MeshStandardMaterial({ map: this.tex.barren, roughness: 0.96 }));
-    bare.position.y = 0.0; bare.receiveShadow = true; root.add(bare);
+    const bare = new THREE.Mesh(new THREE.BoxGeometry(56, 0.08, 36), new THREE.MeshStandardMaterial({ map: this.tex.barren, roughness: 0.96 }));
+    bare.position.set(0, 0.0, -2); bare.receiveShadow = true; root.add(bare);
 
-    // дома на фоне
-    root.add(this.makeApartment(-8.6, -12.6, 10.6, 9.4, 4.4, "#f0ebe1"));
-    root.add(this.makeApartment(7.6, -12.6, 11.0, 10.8, 4.4, "#e6e1d7"));
+    // 180м проспект вдоль двора
+    const stRoad = new THREE.Mesh(new THREE.BoxGeometry(180, 0.08, 11), this.pbrMat("asphalt", "#3d4042", { normalScale: 0.7 }));
+    stRoad.position.set(0, -0.01, 21.5); stRoad.receiveShadow = true; root.add(stRoad);
+    for (let dx = -84; dx <= 84; dx += 6) {
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.02, 0.16), stdMat("#eceae2", 0.85));
+      dash.position.set(dx, 0.04, 21.5); root.add(dash);
+    }
+
+    // настоящие алматинские дома вокруг двора (панельки + 9-этажка)
+    root.add(this.makeAlmatyBlock({ x: -19, z: -18, w: 20, h: 15, d: 8.5, variant: "panel5", castShadow: true }));
+    root.add(this.makeAlmatyBlock({ x: 16, z: -19, w: 20, h: 24, d: 9.0, variant: "tower9", castShadow: true }));
+    root.add(this.makeAlmatyBlock({ x: -34, z: -2, w: 12, h: 14, d: 16, variant: "panel5", castShadow: true }));
+    root.add(this.makeAlmatyBlock({ x: 34, z: -2, w: 12, h: 18, d: 16, variant: "modern14", castShadow: true }));
 
     // до: старые тачки и камни на пыльном пустыре
     const parked = [
@@ -766,7 +880,12 @@ class AlmatyDiorama {
       [-10.4, 5.2, 5.8, "treeC1", 0.4], [-10.5, -5.8, 6.4, "pine1", 1.1], [-5.2, -7.2, 5.6, "birch1", 2.0],
       [4.5, -6.5, 5.9, "treeC2", 0.9], [9.9, -5.4, 6.3, "pine2", 0.2], [10.4, 5.6, 5.1, "treeC3", 1.8],
       [4.2, 6.3, 4.9, "birch2", 2.4], [-4.2, 6.8, 5.2, "treeC2", 1.3], [0.1, -7.2, 5.6, "treeC1", 0.6],
-      [-9.5, 1.2, 4.6, "birch1", 1.5], [9.8, -0.8, 4.9, "treeC3", 2.2]
+      [-9.5, 1.2, 4.6, "birch1", 1.5], [9.8, -0.8, 4.9, "treeC3", 2.2],
+      // дополнительные деревья по периметру расширенного двора 56×42 м и вдоль проспекта
+      [-21, 12, 6.2, "treeC1", 0.3], [-12, 12.5, 5.9, "birch2", 1.2], [12, 12.5, 6.0, "pine1", 2.1], [22, 12, 6.5, "treeC3", 0.8],
+      [-24, 2, 6.4, "pine2", 1.5], [24, 3, 6.1, "treeC2", 0.7], [-24, -8, 6.2, "birch1", 2.5], [24, -8, 6.3, "treeC1", 1.1],
+      [-16, 13.5, 5.7, "treeC2", 0.2], [16, 13.5, 5.8, "birch1", 1.9], [-42, 14, 6.8, "treeC3", 0.5], [42, 14, 6.8, "pine1", 1.3],
+      [-56, 14, 6.5, "birch2", 2.0], [56, 14, 6.5, "treeC1", 0.4]
     ];
     trees.forEach(([x, z, h, v, ry]) => root.add(this.makeTree(x, 0.14, z, h, v, key, ry)));
 
@@ -786,28 +905,37 @@ class AlmatyDiorama {
     const key = "busstop";
     const root = new THREE.Group();
 
-    const plinth = new THREE.Mesh(new THREE.BoxGeometry(26, 1.2, 18.4), this.pbrMat("soil", "#8c745a", { normalScale: 0.9 }));
-    plinth.position.y = -0.6; plinth.receiveShadow = true; root.add(plinth);
+    // сплошной город вокруг остановки
+    this.addAlmatyCityRing(root, "busstop");
 
-    // дорога и разметка
-    const road = new THREE.Mesh(new THREE.BoxGeometry(25.6, 0.1, 8.8), this.pbrMat("asphalt", "#434648", { normalScale: 0.75 }));
-    road.position.set(0, 0.03, 4.4); road.receiveShadow = true; root.add(road);
-    for (let x = -10; x <= 10; x += 4) {
-      const dash = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.12, 0.2), stdMat("#ebe8e1", 0.88));
-      dash.position.set(x, 0.04, 4.4); root.add(dash);
+    // 200м 6-полосный проспект
+    const road = new THREE.Mesh(new THREE.BoxGeometry(200, 0.1, 12.6), this.pbrMat("asphalt", "#3d4042", { normalScale: 0.75 }));
+    road.position.set(0, 0.03, 6.3); road.receiveShadow = true; root.add(road);
+    [-0.18, 0.18].forEach((dz) => {
+      const mid = new THREE.Mesh(new THREE.BoxGeometry(198, 0.02, 0.12), stdMat("#d4a938", 0.8));
+      mid.position.set(0, 0.09, 6.3 + dz); root.add(mid);
+    });
+    for (let x = -94; x <= 94; x += 5.5) {
+      [3.2, 9.4].forEach((lz) => {
+        const dash = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.02, 0.14), stdMat("#ebe8e1", 0.85));
+        dash.position.set(x, 0.09, lz); root.add(dash);
+      });
     }
 
-    // Cobblestone promenade
-    const walk = new THREE.Mesh(new THREE.BoxGeometry(25.6, 0.26, 9.4), this.pbrMat("cobble", "#c7c0b4", { normalScale: 0.8 }));
-    walk.position.set(0, 0.13, -4.5); walk.receiveShadow = true; root.add(walk);
+    // широкий тротуар и зеленая велодорожка
+    const walk = new THREE.Mesh(new THREE.BoxGeometry(200, 0.24, 11.4), this.pbrMat("cobble", "#c7c0b4", { normalScale: 0.8 }));
+    walk.position.set(0, 0.12, -5.7); walk.receiveShadow = true; root.add(walk);
 
-    // Tactile yellow strip (AFTER)
-    const tactile = new THREE.Mesh(new THREE.BoxGeometry(22.4, 0.29, 0.56), stdMat("#c99d2a", 0.78));
+    // тактильная желтая плитка (после)
+    const tactile = new THREE.Mesh(new THREE.BoxGeometry(36, 0.28, 0.56), stdMat("#c99d2a", 0.78));
     tactile.position.set(0, 0.14, -0.35); root.add(tactile);
     this.growables.push({ obj: tactile, sceneKey: key, start: 0.2, end: 0.65, mode: "opacity" });
 
-    // Background residential building
-    root.add(this.makeApartment(0, -11.4, 22, 9.4, 4.0, "#f0ebe1"));
+    // алматинские дома вдоль магистрали
+    root.add(this.makeAlmatyBlock({ x: -16, z: -18, w: 22, h: 15.5, d: 9.0, variant: "panel5", castShadow: true }));
+    root.add(this.makeAlmatyBlock({ x: 16, z: -18, w: 22, h: 24, d: 9.5, variant: "tower9", castShadow: true }));
+    root.add(this.makeAlmatyBlock({ x: -46, z: -18, w: 22, h: 16, d: 9.0, variant: "modern14", castShadow: false }));
+    root.add(this.makeAlmatyBlock({ x: 46, z: -18, w: 22, h: 15.5, d: 9.0, variant: "panel5", castShadow: false }));
 
     // до: старая ржавая остановка
     const oldSh = new THREE.Group();
@@ -895,6 +1023,9 @@ class AlmatyDiorama {
     root.add(this.makeTree(-10.8, 0.26, -5.2, 5.4, "birch1", key, 1.7));
     root.add(this.makeTree(7.8, 0.26, -4.3, 5.8, "treeC2", key, 0.9));
     root.add(this.makeTree(10.8, 0.26, -5.0, 6.2, "pine1", key, 0.2));
+    [-22, -32, -44, -56, 20, 30, 42, 54].forEach((bx, idx) => {
+      root.add(this.makeTree(bx, 0.24, -4.8, 6.2 + (idx % 3) * 0.8, ["treeC1", "birch2", "pine2"][idx % 3], key, idx * 0.6));
+    });
 
     root.add(this.makeLamp(-5.4, 0.26, -1.9, 3.6, key));
     root.add(this.makeLamp(5.6, 0.26, -1.9, 3.6, key, Math.PI));
@@ -920,72 +1051,81 @@ class AlmatyDiorama {
     const key = "corridor";
     const root = new THREE.Group();
 
-    const plinth = new THREE.Mesh(new THREE.BoxGeometry(28, 1.4, 24), this.pbrMat("soil", "#8c745a", { normalScale: 0.9 }));
-    plinth.position.y = -1.2; plinth.receiveShadow = true; root.add(plinth);
+    // сплошной город по берегам канала уак/есентай
+    this.addAlmatyCityRing(root, "corridor");
 
     const cobMat = this.pbrMat("cobble", "#c7c0b4", { normalScale: 0.85 });
     const grassMat = this.pbrMat("grass", "#5b7d4e", { normalScale: 0.8 });
     const oakMat = this.pbrMat("oak", "#a7825a", { normalScale: 0.7 });
 
-    [-9.5, 9.5].forEach((sx) => {
-      const bank = new THREE.Mesh(new THREE.BoxGeometry(9.0, 1.6, 23.6), this.pbrMat("soil", "#8c745a"));
-      bank.position.set(sx, 0.0, 0); bank.receiveShadow = true; root.add(bank);
+    [-16, 16].forEach((sx) => {
+      const bank = new THREE.Mesh(new THREE.BoxGeometry(22, 1.4, 200), stdMat("#9c9589", 0.94));
+      bank.position.set(sx, 0.1, -40); bank.receiveShadow = true; root.add(bank);
     });
 
-    // старое бетонное русло
-    const bed = new THREE.Mesh(new THREE.BoxGeometry(10.4, 0.3, 23.6), this.pbrMat("gravel", "#8d8a84"));
-    bed.position.set(0, -0.5, 0); bed.receiveShadow = true; root.add(bed);
+    // 200м бетонное русло, уходящее к алатау
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(10.4, 0.3, 200), this.pbrMat("gravel", "#8d8a84"));
+    bed.position.set(0, -0.45, -40); bed.receiveShadow = true; root.add(bed);
     [-4.1, 4.1].forEach((sx) => {
-      const slab = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.35, 23.4), stdMat("#9b9c98", 0.95));
-      slab.position.set(sx, 0.15, 0); slab.rotation.z = sx < 0 ? -0.55 : 0.55;
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.35, 198), stdMat("#9b9c98", 0.95));
+      slab.position.set(sx, 0.18, -40); slab.rotation.z = sx < 0 ? -0.55 : 0.55;
       root.add(slab);
       this.fadeBefore.push({ obj: slab, sceneKey: key });
     });
 
-    const riverMat = stdMat("#2a8cb0", 0.14, 0.28, { transparent: true, opacity: 0.88 });
-    const river = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 23.4, 12, 24), riverMat);
-    river.rotation.x = -Math.PI / 2; river.position.set(0, -0.18, 0); root.add(river);
-    this.waterMeshes.push({ mesh: river, sceneKey: key, baseY: -0.18 });
+    const riverMat = stdMat("#1e9bc4", 0.12, 0.26, { transparent: true, opacity: 0.9, emissive: "#0a4b63", emissiveIntensity: 0.18 });
+    const river = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 198, 12, 32), riverMat);
+    river.rotation.x = -Math.PI / 2; river.position.set(0, -0.10, -40); root.add(river);
+    this.waterMeshes.push({ mesh: river, sceneKey: key, baseY: -0.10 });
 
-    root.add(this.makeApartment(-10.5, -13.6, 8.2, 9.6, 4.2, "#f0ebe1"));
-    root.add(this.makeApartment(10.5, -13.6, 8.2, 8.6, 4.2, "#e5e1d8"));
+    // дальний автомобильный мост через канал
+    const roadBridge = new THREE.Mesh(new THREE.BoxGeometry(82, 0.85, 10), this.pbrMat("asphalt", "#3d4042"));
+    roadBridge.position.set(0, 1.85, -36); roadBridge.castShadow = true; root.add(roadBridge);
+
+    // жилые кварталы вдоль обеих набережных
+    root.add(this.makeAlmatyBlock({ x: -20, z: -18, w: 14, h: 16, d: 18, variant: "panel5", castShadow: true }));
+    root.add(this.makeAlmatyBlock({ x: 20, z: -18, w: 14, h: 24, d: 18, variant: "tower9", castShadow: true }));
 
     [-1, 1].forEach((dir) => {
       [0, 1, 2].forEach((step) => {
         const terrace = new THREE.Mesh(
-          new THREE.BoxGeometry(1.18, 0.48, 23.4),
+          new THREE.BoxGeometry(1.18, 0.48, 160),
           step % 2 === 0 ? cobMat : grassMat
         );
-        terrace.position.set(dir * (3.0 + step * 0.92), -0.1 + step * 0.34, 0);
+        terrace.position.set(dir * (3.0 + step * 0.92), -0.05 + step * 0.34, -26);
         terrace.receiveShadow = true;
         root.add(terrace);
         this.growables.push({ obj: terrace, sceneKey: key, start: 0.06 + step * 0.06, end: 0.52 + step * 0.08, mode: "scaleY" });
       });
 
-      const bike = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.08, 23.4), stdMat("#2b614b", 0.78));
-      bike.position.set(dir * 6.4, 0.84, 0); bike.receiveShadow = true; root.add(bike);
+      const bankGrass = new THREE.Mesh(new THREE.BoxGeometry(21.6, 0.10, 165), stdMat("#5d7d4d", 0.94));
+      bankGrass.position.set(dir * 16, 0.80, -26); bankGrass.receiveShadow = true; root.add(bankGrass);
+      this.growables.push({ obj: bankGrass, sceneKey: key, start: 0.06, end: 0.48, mode: "opacity" });
+
+      const bike = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 160), stdMat("#2b614b", 0.78));
+      bike.position.set(dir * 6.5, 0.87, -26); bike.receiveShadow = true; root.add(bike);
       this.growables.push({ obj: bike, sceneKey: key, start: 0.14, end: 0.58, mode: "opacity" });
 
-      const prom = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 23.4), cobMat);
-      prom.position.set(dir * 9.0, 0.84, 0); prom.receiveShadow = true; root.add(prom);
+      const prom = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.08, 160), cobMat);
+      prom.position.set(dir * 9.2, 0.87, -26); prom.receiveShadow = true; root.add(prom);
       this.growables.push({ obj: prom, sceneKey: key, start: 0.12, end: 0.52, mode: "opacity" });
 
       // камни и папоротник по берегам
-      for (let z = -9.5; z <= 9.5; z += 3.2) {
+      for (let z = -30; z <= 22; z += 4.2) {
         const fk = (Math.abs(Math.round(z)) % 3 === 0) ? "fern" : (Math.abs(Math.round(z)) % 2 === 0 ? "bush2" : "sorrel");
         root.add(this.makeFlora(dir * (3.5 + (Math.abs(z) % 2) * 0.7), 0.38, z, 0.72, fk, key, z, 0.2));
-        root.add(this.makeFlora(dir * 2.85, -0.05, z + 1.2, 0.45, Math.round(z) % 2 === 0 ? "rockQ1" : "rockQ2", key, z, 0.15));
+        root.add(this.makeFlora(dir * 2.85, -0.02, z + 1.2, 0.45, Math.round(z) % 2 === 0 ? "rockQ1" : "rockQ2", key, z, 0.15));
       }
 
-      // деревья по обе стороны
-      for (let z = -9; z <= 9; z += 4.5) {
-        const vk = z % 9 === 0 ? "pine2" : (z < 0 ? "birch1" : "treeC2");
-        root.add(this.makeTree(dir * 10.7, 0.84, z, 5.2 + (z === 0 ? 0.8 : 0), vk, key, z * 0.4));
+      // деревья вдоль всей 160м набережной
+      for (let z = -56; z <= 24; z += 7.5) {
+        const vk = Math.abs(Math.round(z)) % 2 === 0 ? "pine2" : (z < 0 ? "birch1" : "treeC2");
+        root.add(this.makeTree(dir * 11.4, 0.84, z, 5.8 + (Math.abs(z) % 3) * 0.7, vk, key, z * 0.4));
       }
 
       root.add(this.makeBench(dir * 8.15, 0.88, -3.5, dir > 0 ? -Math.PI / 2 : Math.PI / 2, key));
-      [-6, 4.5].forEach((lz) => {
-        root.add(this.makeLamp(dir * 7.45, 0.88, lz, 3.3, key, dir > 0 ? Math.PI : 0));
+      [-10, 4.5].forEach((lz) => {
+        root.add(this.makeLamp(dir * 7.45, 0.88, lz, 3.5, key, dir > 0 ? Math.PI : 0));
       });
     });
 
@@ -1218,8 +1358,9 @@ class AlmatyDiorama {
       const dt = Math.min(0.05, this.clock.getDelta());
       const elapsed = this.clock.elapsedTime;
 
-      if (this.assetsReady && Math.abs(this.targetMorph - this.currentMorph) > 0.002) {
-        this.currentMorph += (this.targetMorph - this.currentMorph) * Math.min(1, dt * 8);
+      if (this.assetsReady && Math.abs(this.targetMorph - this.currentMorph) > 0.001) {
+        const diff = this.targetMorph - this.currentMorph;
+        this.currentMorph = Math.abs(diff) < 0.012 ? this.targetMorph : this.currentMorph + diff * Math.min(1, dt * 10);
         this.applyMorph(this.currentMorph);
       }
       this.swayTrees.forEach((tr) => {
@@ -1238,11 +1379,11 @@ class AlmatyDiorama {
         });
       }
       if (this.movingBus && this.activeSceneKey === "busstop") {
-        this.movingBus.position.x = ((elapsed * 2.2 + 12) % 30) - 15;
+        this.movingBus.position.x = ((elapsed * 4.2 + 50) % 160) - 80;
       }
       this.movingCars.forEach((c) => {
         if (this.activeSceneKey === "busstop") {
-          c.position.x = 15 - ((elapsed * 4.4 + 4) % 30);
+          c.position.x = 80 - ((elapsed * 8.5 + 20) % 160);
         }
       });
       if (this.camLerp) {

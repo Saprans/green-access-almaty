@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/app.css?v=20261221b">
+  <link rel="stylesheet" href="css/app.css?v=20261221c">
 
   <script type="importmap">
   {
@@ -66,7 +66,7 @@
     </nav>
 
     <div class="topbar-right">
-      <div class="meta-stat">8 аудан · 17/101 саябақ · 10 жоба</div>
+      <div class="meta-stat">8 аудан · 101–133 GIS нысан · 10 жоба</div>
     </div>
   </header>
 
@@ -277,7 +277,7 @@
             </div>
 
             <div id="diorama-fallback" class="diorama-fallback">
-              <img src="assets/after_pocket_park.jpg?v=20261221b" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
+              <img src="assets/after_pocket_park.jpg?v=20261221c" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
               <p class="fallback-note">Бұл құрылғыда WebGL қолжетімсіз. «Бұрын / Кейін» бөлімінен жобалық визуалды қараңыз.</p>
             </div>
           </div>
@@ -349,9 +349,9 @@
 
         <div class="ba-grid">
           <div id="ba-compare" class="ba-compare" tabindex="0" role="slider" aria-label="Бұрын және кейін салыстыру" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221b" alt="Бұрын" decoding="async">
+            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221c" alt="Бұрын" decoding="async">
             <div id="ba-after-wrap" class="ba-after-wrap">
-              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221b" alt="Кейін" decoding="async">
+              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221c" alt="Кейін" decoding="async">
             </div>
             <span class="ba-badge before">Бұрын</span>
             <span class="ba-badge after">Кейін</span>
@@ -387,14 +387,14 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>
               3D макетте көру
             </button>
-            <a class="btn-secondary" href="https://saprans.github.io/jasyl-qala-3d/" target="_blank" rel="noopener">Үлкен 3D орам (52×34 м) ↗</a>
+            <a class="btn-secondary" href="https://saprans.github.io/jasyl-qala-3d/" target="_blank" rel="noopener">Үлкен 3D орам (220×180 м) ↗</a>
           </div>
         </div>
 
         <div id="sol-filters" class="sol-filters" role="group" aria-label="Кезең бойынша сүзгі">
           <button class="chip active" type="button" data-sol-filter="all">Барлығы (6)</button>
           <button class="chip" type="button" data-sol-filter="p1">I кезең · 2026–2027</button>
-          <button class="chip" type="button" data-sol-filter="p2">II–III кезең · 2028–2035</button>
+          <button class="chip" type="button" data-sol-filter="p2">II–III кезең · 2027–2040</button>
         </div>
 
         <div id="solutions-grid" class="sol-grid"></div>
@@ -415,7 +415,7 @@
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="page-kicker">Зерттеу деректері · GIS 700 м және n = 52 сауалнама</div>
+            <div class="page-kicker">Абай атындағы ҚазҰПУ · География (IP) 4-топ · 2.1 (101 нысан), 2.2 (133 нысан, 700 м GIS), n = 52</div>
             <h1 class="page-h1">Талдау нәтижелері және қорғауға арналған QR</h1>
             <p class="page-lead">8 аудан деректері, тұрғындардың негізгі шағымдары және Canva немесе PowerPoint слайдына қосатын QR-код.</p>
           </div>
@@ -451,6 +451,7 @@
         <div class="card sources-card">
           <h2 class="card-title">Ғылыми дереккөздер және геодеректер</h2>
           <div id="sources-list" class="sources-list"></div>
+          <p class="plan-note">Ескертпе: 12,4 → 16,3 м²/адам — 2040 Бас жоспар бойынша жалпы жасыл аумақ; 3.1-бөлімдегі абаттандырылған саябақтар үлесі ~5 → 15–16,05 м²/адам.</p>
           <p class="credits-line">3D ассеттер: Poly Haven, Quaternius, Kenney (CC0) · Интерфейс жүйесі: unslop (Damir Sokolovsky, CC BY 4.0) · Толық тізім: <span class="mono">CREDITS.md</span></p>
         </div>
       </div>
@@ -460,10 +461,10 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="js/almaty-geo.js?v=20261221b"></script>
-  <script src="js/data.js?v=20261221b"></script>
-  <script src="js/map.js?v=20261221b"></script>
-  <script src="js/app.js?v=20261221b"></script>
-  <script type="module" src="js/diorama3d.js?v=20261221b"></script>
+  <script src="js/almaty-geo.js?v=20261221c"></script>
+  <script src="js/data.js?v=20261221c"></script>
+  <script src="js/map.js?v=20261221c"></script>
+  <script src="js/app.js?v=20261221c"></script>
+  <script type="module" src="js/diorama3d.js?v=20261221c"></script>
 </body>
 </html>

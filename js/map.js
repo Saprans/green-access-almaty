@@ -592,7 +592,7 @@
     const c35 = Number(p.cov2035);
     const c40 = Number(p.cov2040);
 
-    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221b" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221b" : "assets/tier_1_park.jpg";
+    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221c" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221c" : "assets/tier_1_park.jpg";
     hero.alt = p.name;
     tag.textContent = p.tierLabel || "Аудан талдауы";
 
