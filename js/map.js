@@ -495,6 +495,8 @@
   }
 
   function renderDistrictMiniRanking() {
+    const lbl = document.getElementById("dist-mini-lbl");
+    if (lbl) lbl.textContent = `Аудандар: 700 м жаяу қамту (${state.year} ж.)`;
     const box = document.getElementById("dist-mini");
     if (!box) return;
     const key = "cov" + state.year;
@@ -537,10 +539,13 @@
         <div class="drawer-title">${park.name}</div>
         <div class="drawer-addr">${park.address} · <span class="mono">${park.areaHa.toFixed(1).replace(".", ",")} га</span></div>
       </div>
-      <div class="drawer-metrics">
-        <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses5)}</div><div class="d-metric-l">5 мин · 400 м</div></div>
-        <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses10)}</div><div class="d-metric-l">10 мин · 800 м</div></div>
-        <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses15)}</div><div class="d-metric-l">15 мин · 1,2 км</div></div>
+      <div>
+        <div class="chip-label">Жаяу радиустағы тұрғын үй саны (2-қабат)</div>
+        <div class="drawer-metrics">
+          <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses5)} үй</div><div class="d-metric-l">5 мин · 400 м</div></div>
+          <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses10)} үй</div><div class="d-metric-l">10 мин · 800 м</div></div>
+          <div class="d-metric"><div class="d-metric-v">${fmtNum(park.houses15)} үй</div><div class="d-metric-l">15 мин · 1,2 км</div></div>
+        </div>
       </div>
       <div class="drawer-info-strip">
         Мектеп (15 мин): <b class="mono">${park.schools}</b> · Емхана: <b class="mono">${park.clinics}</b>
@@ -551,7 +556,7 @@
       </div>
       <p class="drawer-note">${park.note}</p>
       <button class="btn-secondary" type="button" onclick="window.GAAApp.switchView('pilot')">
-        Пилоттық дизайн және материалдар
+        6 шешім және материалдарды көру
       </button>
     `;
     drawer.classList.add("open");
@@ -608,7 +613,7 @@
     const c35 = Number(p.cov2035);
     const c40 = Number(p.cov2040);
 
-    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221d" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221d" : "assets/tier_1_park.jpg";
+    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221e" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221e" : "assets/tier_1_park.jpg";
     hero.alt = p.name;
     tag.textContent = p.tierLabel || "Аудан талдауы";
 
@@ -617,10 +622,13 @@
         <div class="drawer-title">${p.name} ауданы</div>
         <div class="drawer-addr">Халқы: ${p.pop} · Тіркелген нысандар: <span class="mono">${p.count} (${String(p.share).replace(".", ",")}%)</span></div>
       </div>
-      <div class="drawer-metrics">
-        <div class="d-metric"><div class="d-metric-v" style="color:${coverageColor(c26)}">${c26.toFixed(1).replace(".", ",")}%</div><div class="d-metric-l">2026 қазіргі</div></div>
-        <div class="d-metric"><div class="d-metric-v" style="color:${coverageColor(c35)}">${c35.toFixed(0)}%</div><div class="d-metric-l">2035 мақсат</div></div>
-        <div class="d-metric"><div class="d-metric-v" style="color:#1b5e43">${c40.toFixed(0)}%</div><div class="d-metric-l">2040 болжам</div></div>
+      <div>
+        <div class="chip-label">700 м (10 мин жаяу) саябақпен қамтылуы</div>
+        <div class="drawer-metrics">
+          <div class="d-metric"><div class="d-metric-v" style="color:${coverageColor(c26)}">${c26.toFixed(1).replace(".", ",")}%</div><div class="d-metric-l">2026 қазіргі</div></div>
+          <div class="d-metric"><div class="d-metric-v" style="color:${coverageColor(c35)}">${c35.toFixed(0)}%</div><div class="d-metric-l">2035 мақсат</div></div>
+          <div class="d-metric"><div class="d-metric-v" style="color:#1b5e43">${c40.toFixed(0)}%</div><div class="d-metric-l">2040 болжам</div></div>
+        </div>
       </div>
       <div class="drawer-info-strip">
         <div style="font-weight:500;margin-bottom:4px;color:var(--ink)">Жылдар бойынша өсім серпіні</div>

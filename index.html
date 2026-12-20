@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/app.css?v=20261221d">
+  <link rel="stylesheet" href="css/app.css?v=20261221e">
 
   <script type="importmap">
   {
@@ -38,7 +38,7 @@
       </svg>
       <div class="brand-copy">
         <div class="brand-title">Green Access Almaty</div>
-        <div class="brand-sub">Jasyl Qala · 3.2 &amp; 3.4 зерттеу атласы</div>
+        <div class="brand-sub">Алматы жасыл инфрақұрылым атласы</div>
       </div>
     </div>
 
@@ -66,7 +66,7 @@
     </nav>
 
     <div class="topbar-right">
-      <div class="meta-stat">8 аудан · 101–133 GIS нысан · 16 жоба</div>
+      <div class="meta-stat">8 аудан · 17 саябақ · 16 жоба · n = 52</div>
     </div>
   </header>
 
@@ -83,6 +83,7 @@
             <span class="panel-title">Карта қабаттары</span>
             <span class="meta-count">5 қабат</span>
           </div>
+          <p class="panel-guide">Қабаттарды қосып-өшіріңіз; аудан не нүктені бассаңыз толық ақпарат ашылады</p>
 
           <div class="layer-list">
             <button class="layer-btn active" type="button" data-layer="parks">
@@ -154,7 +155,7 @@
           </div>
 
           <div class="chip-section">
-            <div class="chip-label">Аудандар рейтингі</div>
+            <div class="chip-label" id="dist-mini-lbl">Аудандар: 700 м жаяу қамту (2026 ж.)</div>
             <div id="dist-mini" class="dist-mini"></div>
           </div>
         </div>
@@ -231,19 +232,19 @@
         <div class="tl-kpis">
           <div class="tl-kpi">
             <div class="tl-kpi-val" id="kpi-tl-cov">34,1%</div>
-            <div class="tl-kpi-lbl">700 м қамту</div>
+            <div class="tl-kpi-lbl">10 мин қамту (700 м)</div>
           </div>
           <div class="tl-kpi">
             <div class="tl-kpi-val" id="kpi-tl-dist">1 094 м</div>
-            <div class="tl-kpi-lbl">Орташа қашықтық</div>
+            <div class="tl-kpi-lbl">Саябаққа орташа жол</div>
           </div>
           <div class="tl-kpi">
             <div class="tl-kpi-val" id="kpi-tl-m2">12,4 м²</div>
-            <div class="tl-kpi-lbl">1 адамға жасыл</div>
+            <div class="tl-kpi-lbl">1 адамға жасыл аумақ</div>
           </div>
           <div class="tl-kpi">
             <div class="tl-kpi-val" id="kpi-tl-sat">61,5%</div>
-            <div class="tl-kpi-lbl">Қанағаттану</div>
+            <div class="tl-kpi-lbl">Тұрғындар қанағаттануы</div>
           </div>
         </div>
       </div>
@@ -254,9 +255,9 @@
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="page-kicker">WebGL · Нақты CC0 3D ассеттер (Poly Haven, Quaternius, Kenney)</div>
+            <div class="page-kicker">Интерактивті 3D макет · 3 негізгі пилоттық түр</div>
             <h1 class="page-h1">Алматыда не саламыз: 3D пилоттық модельдер</h1>
-            <p class="page-lead">Тінтуірмен бұрып, жақындатыңыз және төмендегі жүгірткімен бос аумақтың жасыл кеңістікке айналуын қараңыз.</p>
+            <p class="page-lead">Тінтуірмен бұрып, жақындатыңыз; оң жақтағы жүгірткімен аумақтың қазіргі (0%) және жобадан кейінгі (100%) күйін салыстырыңыз</p>
           </div>
           <div class="hero-actions">
             <a class="btn-secondary" href="https://saprans.github.io/jasyl-qala-3d/" target="_blank" rel="noopener">Толық экранды 3D орам (жел / жаңбыр) ↗</a>
@@ -275,8 +276,8 @@
 
             <div class="stage-hud-bottom">
               <div class="hud-kpi-group">
-                <div><div class="hud-kpi-v" id="hud-temp">+34,4 °C</div><div class="hud-kpi-l">Беткі темп. (жер)</div></div>
-                <div><div class="hud-kpi-v" id="hud-delta">−7,6 °C</div><div class="hud-kpi-l">Беткі салқ. (ауа −2,8 °C)</div></div>
+                <div><div class="hud-kpi-v" id="hud-temp">+34,4 °C</div><div class="hud-kpi-l">Жер беті қызуы</div></div>
+                <div><div class="hud-kpi-v" id="hud-delta">−7,6 °C</div><div class="hud-kpi-l">Салқындау (ауа −2,8 °C)</div></div>
                 <div><div class="hud-kpi-v" id="hud-canopy">38%</div><div class="hud-kpi-l">Көлеңке үлесі</div></div>
                 <div><div class="hud-kpi-v" id="hud-budget">0,35 га · 2027</div><div class="hud-kpi-l">Аумағы / Кезең</div></div>
               </div>
@@ -292,7 +293,7 @@
             </div>
 
             <div id="diorama-fallback" class="diorama-fallback">
-              <img src="assets/after_pocket_park.jpg?v=20261221d" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
+              <img src="assets/after_pocket_park.jpg?v=20261221e" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
               <p class="fallback-note">Бұл құрылғыда WebGL қолжетімсіз. «Бұрын / Кейін» бөлімінен жобалық визуалды қараңыз.</p>
             </div>
           </div>
@@ -306,11 +307,11 @@
 
             <div class="ctrl-box">
               <div class="ctrl-title">
-                <span>Бұрын ↔ Кейін</span>
+                <span>Қазіргі ↔ Жобадан кейін</span>
                 <span class="ctrl-val" id="d3-morph-val">100%</span>
               </div>
               <input id="d3-morph" class="range-track-input" type="range" min="0" max="100" value="100" aria-label="Жасылдандыру деңгейі">
-              <div class="ctrl-scale"><span>Бос жер (0%)</span><span>Толық жоба (100%)</span></div>
+              <div class="ctrl-scale"><span>Қазір (0%)</span><span>Жобадан кейін (100%)</span></div>
               <div class="ctrl-btns">
                 <button class="chip" type="button" data-quick-morph="0">Бұрын (0%)</button>
                 <button class="chip active" type="button" data-quick-morph="100">Кейін (100%)</button>
@@ -319,7 +320,7 @@
 
             <div class="ctrl-box">
               <div class="ctrl-title">
-                <span>Күн уақыты (жарық және LED)</span>
+                <span>Күн уақыты (көлеңке және түнгі LED)</span>
                 <span class="ctrl-val" id="d3-hour-val">14:30</span>
               </div>
               <input id="d3-hour" class="range-track-input" type="range" min="8" max="20.5" step="0.25" value="14.5" aria-label="Күн уақыты">
@@ -354,9 +355,9 @@
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="page-kicker">6 нақты шешім · Алматының Wikimedia Commons фотолары</div>
+            <div class="page-kicker">6 нақты шешім · Алматының нақты фотолары негізінде</div>
             <h1 class="page-h1">Бұрын / Кейін визуалды салыстыру</h1>
-            <p class="page-lead">«Бұрын» — Алматының Wikimedia Commons-тан алынған нақты фотолары; «Кейін» — дәл сол ракурсқа бекітілген жобалық дизайн-концепт. Тұтқаны сүйреп салыстырыңыз.</p>
+            <p class="page-lead">Сол жақ («Бұрын») — Алматының нақты фотосы; оң жақ («Кейін») — дәл сол ракурсқа салынған жобалық өзгеріс. Тұтқаны сүйреп салыстырыңыз</p>
           </div>
         </div>
 
@@ -364,9 +365,9 @@
 
         <div class="ba-grid">
           <div id="ba-compare" class="ba-compare" tabindex="0" role="slider" aria-label="Бұрын және кейін салыстыру" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221d" alt="Бұрын" decoding="async">
+            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221e" alt="Бұрын" decoding="async">
             <div id="ba-after-wrap" class="ba-after-wrap">
-              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221d" alt="Кейін" decoding="async">
+              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221e" alt="Кейін" decoding="async">
             </div>
             <span class="ba-badge before">Бұрын</span>
             <span class="ba-badge after">Кейін</span>
@@ -382,7 +383,8 @@
         </div>
 
         <div class="card matrix-card">
-          <h2 class="card-title">5 шешімдік қалалық түрлендіру матрицасы</h2>
+          <h2 class="card-title">Қалалық ортаны өзгерту матрицасы (проблема → шешім)</h2>
+          <p class="card-lead">Алматыда жиі кездесетін 5 проблемалық орын және әрқайсысына ұсынылған нақты шешім</p>
           <div id="matrix-grid" class="matrix-grid"></div>
         </div>
       </div>
@@ -393,9 +395,9 @@
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="page-kicker">3.4 практикалық бөлім · Қайда? · Қашан? · Қалай?</div>
+            <div class="page-kicker">Практикалық бөлім (3.4) · Қайда? · Қашан? · Қалай? · Материалдар</div>
             <h1 class="page-h1">Алматыны жасылдандырудың 6 нақты шешімі</h1>
-            <p class="page-lead">Әр шешім бойынша қысқа әрі түсінікті жауап: қайда жасаймыз, қашан іске асады, қалай орнатылады және қандай нәтиже береді.</p>
+            <p class="page-lead">Әр шешім бойынша қысқа әрі түсінікті жауап: қай жерде жасалады, қашан іске асады, қандай материалдар қолданылады және қаржы көзі қандай</p>
           </div>
           <div class="hero-actions">
             <button class="btn-primary" type="button" onclick="window.GAAApp.openDiorama('pocket')">
@@ -408,19 +410,25 @@
 
         <div id="sol-filters" class="sol-filters" role="group" aria-label="Кезең бойынша сүзгі">
           <button class="chip active" type="button" data-sol-filter="all">Барлығы (6)</button>
-          <button class="chip" type="button" data-sol-filter="p1">I кезең · 2026–2027</button>
-          <button class="chip" type="button" data-sol-filter="p2">II–III кезең · 2027–2040</button>
+          <button class="chip" type="button" data-sol-filter="p1">I кезең · 2026–2027 (3)</button>
+          <button class="chip" type="button" data-sol-filter="p2">II–III кезең · 2027–2040 (3)</button>
         </div>
 
         <div id="solutions-grid" class="sol-grid"></div>
 
+        <h2 class="section-heading">№1 нақты пилоттық локация паспорты</h2>
+        <p class="section-lead">Бір нақты локация мысалында жобалық дизайн, қажетті материалдар, қаржыландыру тетігі және күтілетін нәтиже</p>
+        <div id="pilot-passport"></div>
+
         <h2 class="section-heading">Жол картасы: Қайда? · Қашан? · Қалай?</h2>
+        <p class="section-lead">Жобаны Алматының 8 ауданында 3 кезеңмен кезең-кезеңімен жүзеге асыру жоспары</p>
         <div id="roadmap-grid" class="roadmap-grid"></div>
         <p class="plan-note">
           Жобалық ұсыныс: локациялар мен мерзімдер «Jasyl Qala» зерттеу тобының 3.2 және 3.4 бөлімдері бойынша ұсынылған; нақты жүзеге асыру Open Almaty «Халық қатысатын бюджет» және 2040 Бас жоспар аясында қарастырылады.
         </p>
 
         <h2 class="section-heading">Неліктен бұл тәсіл жұмыс істейді — әлемдік үлгілер</h2>
+        <p class="section-lead">Алматыға ұқсас өзен арналары мен тығыз аудандары бар қалаларда дәлелденген нәтижелер</p>
         <div id="world-grid" class="world-grid"></div>
       </div>
     </section>
@@ -430,21 +438,51 @@
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="page-kicker">Абай атындағы ҚазҰПУ · География (IP) 4-топ · 2.1 (101 нысан), 2.2 (133 нысан, 700 м GIS), n = 52</div>
-            <h1 class="page-h1">Талдау нәтижелері және қорғауға арналған QR</h1>
-            <p class="page-lead">8 аудан деректері, тұрғындардың негізгі шағымдары және Canva немесе PowerPoint слайдына қосатын QR-код.</p>
+            <div class="page-kicker">Абай атындағы ҚазҰПУ · География (IP) 4-топ · Зерттеу деректері</div>
+            <h1 class="page-h1">Зерттеу нәтижелері, сандардың мағынасы және QR</h1>
+            <p class="page-lead">Әр пайыз бен сан қарапайым тілмен түсіндірілген: қай ауданда саябаққа жаяу жету қиын және тұрғындар неге шағымданады</p>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-card">
+            <div class="stat-label">700 м жаяу қамту (қала орташасы)</div>
+            <div class="stat-val">34,1%</div>
+            <div class="stat-sub">2040 мақсат: 68%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Аудандар арасындағы алшақтық</div>
+            <div class="stat-val">4,2×</div>
+            <div class="stat-sub">Алатау 17,8% vs Алмалы 74,0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Тұрғындар сауалнамасы (n = 52)</div>
+            <div class="stat-val">52 адам</div>
+            <div class="stat-sub">50% (26 адам) қоқысқа шағымданды</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">GIS талдаудағы жасыл нысандар</div>
+            <div class="stat-val">133 нысан</div>
+            <div class="stat-sub">2.1-бөлімде 101 негізгі нысан</div>
           </div>
         </div>
 
         <div class="res-grid">
           <div class="card">
-            <h2 class="card-title">8 аудан: 700 м қамту (2026 қазіргі → 2035 мақсат)</h2>
-            <p class="card-lead">Қалың жолақ — 2026 ж., ашық жолақ — 2035 ж. болжам.</p>
+            <h2 class="card-title">8 аудан: үйден 700 м (10 мин жаяу) саябақпен қамтылуы</h2>
+            <p class="card-lead">Пайыз — сол аудан аумағының қанша бөлігі жақын саябаққа 10 минут жаяу (700 м) жете алатынын көрсетеді. Мысалы, Алатауда 17,8% — яғни 82,2% аумақта жақын саябақ жоқ; ашық жолақ 2035 жылғы мақсатты білдіреді.</p>
+            <div class="chart-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch" style="background:#b84a3b"></span>Шұғыл тапшылық (&lt;25%)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#6e665b"></span>Орташа деңгей (25–50%)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#1b5e43"></span>Жоғары қамту (&gt;50%)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:rgba(27,94,67,0.25)"></span>2035 мақсат</span>
+            </div>
             <div id="res-districts-chart"></div>
           </div>
 
           <div class="card">
-            <h2 class="card-title">Сауалнама (n = 52): басты проблемалар → шешімдер</h2>
+            <h2 class="card-title">Тұрғындар сауалнамасы (52 адам): басты шағымдар</h2>
+            <p class="card-lead">Алматының 52 тұрғынынан сұралды (бір адам бірнеше мәселені таңдай алды, сондықтан пайыз қосындысы 100%-дан асады). Әр жолда қанша адам атағаны және біздің шешім көрсетілген.</p>
             <div id="res-survey-chart"></div>
           </div>
         </div>
@@ -466,7 +504,7 @@
         <div class="card sources-card">
           <h2 class="card-title">Ғылыми дереккөздер және геодеректер</h2>
           <div id="sources-list" class="sources-list"></div>
-          <p class="plan-note">Ескертпе: 12,4 → 16,3 м²/адам — 2040 Бас жоспар бойынша жалпы жасыл аумақ; 3.1-бөлімдегі абаттандырылған саябақтар үлесі ~5 → 15–16,05 м²/адам.</p>
+          <p class="plan-note">Ескертпе: 101 нысан (2.1-бөлім) — ірі саябақ пен скверлер тізімі; 133 нысан (2.2-бөлім) — 700 м GIS буферіне кірген барлық жасыл нүктелер. 12,4 → 16,3 м²/адам — 2040 Бас жоспар бойынша жалпы жасыл аумақ; 3.1-бөлімдегі абаттандырылған саябақтар үлесі ~5 → 15–16,05 м²/адам.</p>
           <p class="credits-line">3D ассеттер: Poly Haven, Quaternius, Kenney (CC0) · Интерфейс жүйесі: unslop (Damir Sokolovsky, CC BY 4.0) · Толық тізім: <span class="mono">CREDITS.md</span></p>
         </div>
       </div>
@@ -476,10 +514,10 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="js/almaty-geo.js?v=20261221d"></script>
-  <script src="js/data.js?v=20261221d"></script>
-  <script src="js/map.js?v=20261221d"></script>
-  <script src="js/app.js?v=20261221d"></script>
-  <script type="module" src="js/diorama3d.js?v=20261221d"></script>
+  <script src="js/almaty-geo.js?v=20261221e"></script>
+  <script src="js/data.js?v=20261221e"></script>
+  <script src="js/map.js?v=20261221e"></script>
+  <script src="js/app.js?v=20261221e"></script>
+  <script type="module" src="js/diorama3d.js?v=20261221e"></script>
 </body>
 </html>

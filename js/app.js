@@ -334,6 +334,8 @@
           <div class="sol-qa-row"><dt>Қайда?</dt><dd>${s.where}</dd></div>
           <div class="sol-qa-row"><dt>Қашан?</dt><dd>${s.when}</dd></div>
           <div class="sol-qa-row"><dt>Қалай?</dt><dd>${s.how}</dd></div>
+          <div class="sol-qa-row"><dt>Материалдар</dt><dd>${s.materials}</dd></div>
+          <div class="sol-qa-row"><dt>Қаржы көзі</dt><dd>${s.funding}</dd></div>
         </dl>
         <div class="sol-result"><b>Нәтиже:</b> ${s.result}</div>
         <div class="sol-actions">${actions.join("")}</div>
@@ -353,6 +355,59 @@
         renderSolutions();
       });
     });
+  }
+
+  function renderPilotPassport() {
+    const box = document.getElementById("pilot-passport");
+    const pp = DATA.pilotPassport;
+    if (!box || !pp) return;
+
+    const rowsHtml = pp.materials.map((m) => `
+      <tr>
+        <td class="mat-group">${m.group}</td>
+        <td>${m.items}</td>
+        <td class="mat-role">${m.role}</td>
+      </tr>
+    `).join("");
+
+    const outcomesHtml = pp.outcomes.map((o) => `<li>${o}</li>`).join("");
+
+    box.innerHTML = `
+      <div class="card passport-card">
+        <div class="passport-main">
+          <div class="panel-kicker">№1 пилот · Алатау ауданы</div>
+          <h3 class="passport-title">${pp.title}</h3>
+          <p class="passport-sub">${pp.subtitle}</p>
+          <div class="table-wrap">
+            <table class="mat-table" aria-label="Саялы пилотына қажетті материалдар">
+              <thead>
+                <tr>
+                  <th>Топ</th>
+                  <th>Қажетті материалдар мен элементтер</th>
+                  <th>Не үшін керек</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="passport-side">
+          <div class="passport-block">
+            <div class="passport-block-title">${pp.fundingHeading}</div>
+            <p class="passport-note">${pp.fundingNote}</p>
+          </div>
+          <div class="passport-block">
+            <div class="passport-block-title">Күтілетін нәтиже</div>
+            <ul class="ba-list">${outcomesHtml}</ul>
+          </div>
+          <div class="sol-actions">
+            <button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.jumpToProposal('prop_sayaly_park')">Картадан көру</button>
+            <button class="btn-primary btn-sm" type="button" onclick="window.GAAApp.openDiorama('pocket')">3D макетте</button>
+            <button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.openBeforeAfter('sayaly')">Бұрын / Кейін</button>
+          </div>
+        </aside>
+      </div>
+    `;
   }
 
   function renderRoadmap() {
@@ -394,14 +449,14 @@
     if (dBox) {
       const sorted = [...DISTRICTS.features].map((f) => f.properties).sort((a, b) => a.cov2026 - b.cov2026);
       dBox.innerHTML = sorted.map((p) => {
-        const col = p.cov2026 < 25 ? "#b84a3b" : p.cov2026 < 38 ? "#a8623b" : p.cov2026 < 48 ? "#9a6e1f" : "#1b5e43";
+        const col = p.cov2026 < 25 ? "#b84a3b" : p.cov2026 >= 60 ? "#1b5e43" : "#6e665b";
         return `<div class="chart-row">
           <span class="chart-lbl">${p.name}</span>
           <div class="chart-track">
-            <div class="chart-bar-ghost chart-bar" data-w="${p.cov2035}" style="width:0%;color:transparent"></div>
-            <div class="chart-bar" data-w="${p.cov2026}" style="width:0%;background:${col}">${p.cov2026.toFixed(1).replace(".", ",")}%</div>
+            <div class="chart-bar-ghost chart-bar" style="--w:${p.cov2035}%"></div>
+            <div class="chart-bar" style="--w:${p.cov2026}%;background:${col}"></div>
           </div>
-          <span class="chart-val">→ ${p.cov2035.toFixed(0)}%</span>
+          <span class="chart-val"><span class="val-now">${p.cov2026.toFixed(1).replace(".", ",")}%</span><span class="val-arrow">→</span><span class="val-goal">${p.cov2035.toFixed(0)}%</span></span>
         </div>`;
       }).join("");
     }
@@ -412,12 +467,12 @@
         <div class="sv-item">
           <div class="sv-head">
             <span>${p.label}</span>
-            <span class="sv-pct" style="color:${p.color}">${p.pct.toFixed(1).replace(".", ",")}%</span>
+            <span class="sv-pct" style="color:${p.color}">${p.pct.toFixed(1).replace(".", ",")}% <span class="sv-count">(${p.count}/${p.total})</span></span>
           </div>
           <div class="sv-track">
-            <div class="sv-fill chart-bar" data-w="${p.pct}" style="width:0%;padding:0;background:${p.color}"></div>
+            <div class="sv-fill" style="--w:${p.pct}%;background:${p.color}"></div>
           </div>
-          <div class="sv-action">→ ${p.action}</div>
+          <div class="sv-action">Шешімі: ${p.action}</div>
         </div>
       `).join("");
     }
@@ -438,10 +493,9 @@
   }
 
   function animateResearchBars() {
-    document.querySelectorAll("#view-research .chart-bar[data-w]").forEach((bar) => {
-      const w = Math.min(100, Number(bar.dataset.w));
-      bar.style.width = w + "%";
-    });
+    const view = document.getElementById("view-research");
+    if (!view) return;
+    requestAnimationFrame(() => view.classList.add("is-ready"));
   }
 
   function renderQr(url) {
@@ -506,6 +560,7 @@
 
     wireSolutionFilters();
     renderSolutions();
+    renderPilotPassport();
     renderRoadmap();
     renderWorldCases();
     renderResearch();
