@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/app.css?v=20261221c">
+  <link rel="stylesheet" href="css/app.css?v=20261221d">
 
   <script type="importmap">
   {
@@ -66,7 +66,7 @@
     </nav>
 
     <div class="topbar-right">
-      <div class="meta-stat">8 аудан · 101–133 GIS нысан · 10 жоба</div>
+      <div class="meta-stat">8 аудан · 101–133 GIS нысан · 16 жоба</div>
     </div>
   </header>
 
@@ -173,10 +173,10 @@
         </div>
 
         <div class="quick-sites">
-          <div class="chip-label quick-head">3 проблемалық локация</div>
+          <div class="chip-label quick-head">6 пилоттық шешім нүктесі</div>
           <button class="quick-site-btn" type="button" data-fly-prop="prop_sayaly_park">
             <span class="quick-dot" style="background:#1b5e43"></span>
-            Саялы · Шағын саябақ (пилот)
+            Саялы · Шағын саябақ
           </button>
           <button class="quick-site-btn" type="button" data-fly-prop="prop_kalkaman_stop">
             <span class="quick-dot" style="background:#2a6f8f"></span>
@@ -185,6 +185,18 @@
           <button class="quick-site-btn" type="button" data-fly-prop="prop_corridor_bak">
             <span class="quick-dot" style="background:#4f6f5e"></span>
             ҮАК / Есентай · Жасыл дәліз
+          </button>
+          <button class="quick-site-btn" type="button" data-fly-prop="prop_rain_seyfullin">
+            <span class="quick-dot" style="background:#2a6f8f"></span>
+            Сейфуллин · Жаңбыр бағы
+          </button>
+          <button class="quick-site-btn" type="button" data-fly-prop="prop_wall_alatau">
+            <span class="quick-dot" style="background:#2c6e49"></span>
+            Алатау · Вертикалды бақ
+          </button>
+          <button class="quick-site-btn" type="button" data-fly-prop="prop_bins_sairan">
+            <span class="quick-dot" style="background:#7a5c24"></span>
+            Сайран · Смарт эко-урна
           </button>
         </div>
       </div>
@@ -246,6 +258,9 @@
             <h1 class="page-h1">Алматыда не саламыз: 3D пилоттық модельдер</h1>
             <p class="page-lead">Тінтуірмен бұрып, жақындатыңыз және төмендегі жүгірткімен бос аумақтың жасыл кеңістікке айналуын қараңыз.</p>
           </div>
+          <div class="hero-actions">
+            <a class="btn-secondary" href="https://saprans.github.io/jasyl-qala-3d/" target="_blank" rel="noopener">Толық экранды 3D орам (жел / жаңбыр) ↗</a>
+          </div>
         </div>
 
         <div class="diorama-shell">
@@ -277,7 +292,7 @@
             </div>
 
             <div id="diorama-fallback" class="diorama-fallback">
-              <img src="assets/after_pocket_park.jpg?v=20261221c" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
+              <img src="assets/after_pocket_park.jpg?v=20261221d" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
               <p class="fallback-note">Бұл құрылғыда WebGL қолжетімсіз. «Бұрын / Кейін» бөлімінен жобалық визуалды қараңыз.</p>
             </div>
           </div>
@@ -339,9 +354,9 @@
       <div class="page-wrap">
         <div class="page-hero">
           <div>
-            <div class="page-kicker">3 проблемалық локация · Алматы</div>
+            <div class="page-kicker">6 нақты шешім · Алматының Wikimedia Commons фотолары</div>
             <h1 class="page-h1">Бұрын / Кейін визуалды салыстыру</h1>
-            <p class="page-lead">«Бұрын» — Алматының Wikimedia Commons-тан алынған нақты фотолары; «Кейін» — дәл сол ракурста 3D моделімізбен сәйкестендірілген жобалық визуал. Тұтқаны сүйреп салыстырыңыз.</p>
+            <p class="page-lead">«Бұрын» — Алматының Wikimedia Commons-тан алынған нақты фотолары; «Кейін» — дәл сол ракурсқа бекітілген жобалық дизайн-концепт. Тұтқаны сүйреп салыстырыңыз.</p>
           </div>
         </div>
 
@@ -349,9 +364,9 @@
 
         <div class="ba-grid">
           <div id="ba-compare" class="ba-compare" tabindex="0" role="slider" aria-label="Бұрын және кейін салыстыру" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221c" alt="Бұрын" decoding="async">
+            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221d" alt="Бұрын" decoding="async">
             <div id="ba-after-wrap" class="ba-after-wrap">
-              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221c" alt="Кейін" decoding="async">
+              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221d" alt="Кейін" decoding="async">
             </div>
             <span class="ba-badge before">Бұрын</span>
             <span class="ba-badge after">Кейін</span>
@@ -461,10 +476,10 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="js/almaty-geo.js?v=20261221c"></script>
-  <script src="js/data.js?v=20261221c"></script>
-  <script src="js/map.js?v=20261221c"></script>
-  <script src="js/app.js?v=20261221c"></script>
-  <script type="module" src="js/diorama3d.js?v=20261221c"></script>
+  <script src="js/almaty-geo.js?v=20261221d"></script>
+  <script src="js/data.js?v=20261221d"></script>
+  <script src="js/map.js?v=20261221d"></script>
+  <script src="js/app.js?v=20261221d"></script>
+  <script type="module" src="js/diorama3d.js?v=20261221d"></script>
 </body>
 </html>

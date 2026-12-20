@@ -191,11 +191,16 @@ function makeAlmatyFacadeTex(variant = "panel5") {
     return finalizeTex(c, 1, 1);
   }
   const cfg = {
-    panel5:   { base: "#d6cfc2", seam: "#a89f90", cols: 6, rows: 5, win: "#2d3b42", bal: "#bdb5a6" },
-    tower9:   { base: "#cfc0a6", seam: "#a3957c", cols: 6, rows: 9, win: "#2c3940", bal: "#e2dacb" },
-    modern14: { base: "#e5dfd3", seam: "#b5aa99", cols: 8, rows: 12, win: "#27343b", bal: "#80888b" }
-  }[variant] || { base: "#d6cfc2", seam: "#a89f90", cols: 6, rows: 5, win: "#2d3b42", bal: "#bdb5a6" };
+    panel5:   { base: "#c5bca9", seam: "#958b7a", cols: 6, rows: 5, win: "#29363d", bal: "#aba292" },
+    tower9:   { base: "#bcae94", seam: "#8e8067", cols: 6, rows: 9, win: "#26333a", bal: "#d4cab8" },
+    modern14: { base: "#cdc4b5", seam: "#9c9282", cols: 8, rows: 12, win: "#233037", bal: "#747c80" }
+  }[variant] || { base: "#c5bca9", seam: "#958b7a", cols: 6, rows: 5, win: "#29363d", bal: "#aba292" };
   g.fillStyle = cfg.base; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 1600; i++) {
+    const a = 0.03 + rnd() * 0.04;
+    g.fillStyle = rnd() > 0.5 ? `rgba(255,252,245,${a})` : `rgba(60,54,46,${a})`;
+    g.fillRect(rnd() * 512, rnd() * 512, 6 + rnd() * 14, 6 + rnd() * 14);
+  }
   const cw = 512 / cfg.cols, rh = 512 / cfg.rows;
   g.strokeStyle = cfg.seam; g.lineWidth = variant === "modern14" ? 2 : 3;
   for (let r = 0; r <= cfg.rows; r++) { g.beginPath(); g.moveTo(0, r * rh); g.lineTo(512, r * rh); g.stroke(); }
@@ -213,6 +218,47 @@ function makeAlmatyFacadeTex(variant = "panel5") {
       }
     }
   }
+  return finalizeTex(c, 1, 1);
+}
+function makeShopfrontTex() {
+  const [c, g] = makeCanvas(512, 128);
+  g.fillStyle = "#252724"; g.fillRect(0, 0, 512, 128);
+  const items = [["ДҮКЕН", "#1b5e43"], ["ДӘРІХАНА", "#2a6f8f"], ["КОФЕ", "#5c4b3a"], ["НАУБАЙХАНА", "#70583f"]];
+  const w = 512 / items.length;
+  items.forEach(([label, col], i) => {
+    const x = i * w;
+    g.fillStyle = col; g.fillRect(x + 6, 10, w - 12, 34);
+    g.fillStyle = "#f4f0e8"; g.font = "600 18px 'IBM Plex Sans', sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(label, x + w / 2, 28);
+    g.fillStyle = "#28353b"; g.fillRect(x + 8, 52, w - 16, 66);
+    g.strokeStyle = "rgba(255,244,220,0.22)"; g.lineWidth = 2; g.strokeRect(x + 8, 52, w - 16, 66);
+  });
+  return finalizeTex(c, 1, 1);
+}
+function makeFenceTex() {
+  // культовый советский забор ПО-2 с ромбиками как на фото Саялы
+  const [c, g] = makeCanvas(256, 128);
+  g.fillStyle = "#a39f96"; g.fillRect(0, 0, 256, 128);
+  g.fillStyle = "#8a867e"; g.fillRect(0, 0, 256, 14); g.fillRect(0, 114, 256, 14);
+  for (let x = 0; x < 256; x += 64) {
+    g.strokeStyle = "rgba(62,58,52,0.45)"; g.lineWidth = 3;
+    g.strokeRect(x + 2, 16, 60, 96);
+    for (let r = 0; r < 2; r++) {
+      for (let col = 0; col < 2; col++) {
+        const cx = x + 18 + col * 28, cy = 40 + r * 44;
+        g.fillStyle = "#b4b0a6";
+        g.beginPath(); g.moveTo(cx, cy - 14); g.lineTo(cx + 11, cy); g.lineTo(cx, cy + 14); g.lineTo(cx - 11, cy); g.closePath(); g.fill();
+        g.strokeStyle = "rgba(55,52,48,0.38)"; g.lineWidth = 1.5; g.stroke();
+      }
+    }
+  }
+  return finalizeTex(c, 4, 1);
+}
+function makeBusHeadTex() {
+  const [c, g] = makeCanvas(128, 32);
+  g.fillStyle = "#111614"; g.fillRect(0, 0, 128, 32);
+  g.fillStyle = "#4cc38a"; g.font = "600 20px 'IBM Plex Mono', monospace";
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("12 · АБАЙ", 64, 16);
   return finalizeTex(c, 1, 1);
 }
 function makeSedumTex() {
@@ -644,41 +690,128 @@ class AlmatyDiorama {
     return g;
   }
 
+  makeEcoBinStation(x, y, z, rotY, sceneKey) {
+    // 3-секционная смарт эко-урна как на фото Желтоксан-Айтеке би + QR-стойка
+    const g = new THREE.Group();
+    g.position.set(x, y, z);
+    g.rotation.y = rotY;
+    const bodyMat = stdMat("#2b3030", 0.52, 0.35);
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.05, 0.85), stdMat("#8d8b84", 0.9));
+    pad.position.y = 0.025; pad.receiveShadow = true; g.add(pad);
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(1.76, 1.08, 0.56), bodyMat);
+    frame.position.y = 0.58; frame.castShadow = true; frame.receiveShadow = true; g.add(frame);
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.1, 0.68), bodyMat);
+    hood.position.set(0, 1.18, 0.02); hood.rotation.x = 0.08; hood.castShadow = true; g.add(hood);
+    ["#2e6a47", "#2a6f8f", "#9a6e1f"].forEach((col, i) => {
+      const slot = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.24, 0.04), stdMat(col, 0.5, 0.15));
+      slot.position.set((i - 1) * 0.56, 0.84, 0.28); g.add(slot);
+      const hole = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.1, 0.05), stdMat("#141818", 0.9));
+      hole.position.set((i - 1) * 0.56, 0.88, 0.285); g.add(hole);
+    });
+    // маленькая стойка с QR-табличкой Open Almaty
+    const pole = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.35, 0.06), bodyMat);
+    pole.position.set(1.06, 0.7, 0); g.add(pole);
+    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.04), stdMat("#efe9de", 0.65));
+    plaque.position.set(1.06, 1.24, 0.02); g.add(plaque);
+    this.growables.push({ obj: g, sceneKey, start: 0.36, end: 0.84, mode: "scale" });
+    return g;
+  }
+
+  makeLivingWallPanel(w, h, x, y, z, rotY, sceneKey) {
+    const g = new THREE.Group();
+    g.position.set(x, y, z);
+    g.rotation.y = rotY;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.34, h + 0.34, 0.16), stdMat("#222624", 0.45, 0.62));
+    frame.castShadow = true; g.add(frame);
+    const green = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.26), new THREE.MeshStandardMaterial({ map: this.tex.livingWall, roughness: 0.92 }));
+    green.castShadow = true; g.add(green);
+    const planter = new THREE.Mesh(new THREE.BoxGeometry(w + 0.45, 0.55, 0.65), stdMat("#3b3f3c", 0.82));
+    planter.position.set(0, -h / 2 - 0.15, 0.18); planter.receiveShadow = true; g.add(planter);
+    this.growables.push({ obj: g, sceneKey, start: 0.24, end: 0.82, mode: "scaleY" });
+    return g;
+  }
+
   makeElectricBus() {
+    // алматинский бело-зеленый электробус в стиле Yutong
     const bus = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(6.3, 1.85, 2.24), stdMat("#f6f5f1", 0.32, 0.12));
-    body.position.y = 1.42; body.castShadow = true; bus.add(body);
-    // чуть шире делаем чтоб текстуры не мерцали (z-fighting)
-    const skirt = new THREE.Mesh(new THREE.BoxGeometry(6.34, 0.68, 2.30), stdMat("#1b5e43", 0.36, 0.2));
-    skirt.position.y = 0.84; bus.add(skirt);
-    const winBand = new THREE.Mesh(new THREE.BoxGeometry(5.85, 0.72, 2.31), stdMat("#1b2629", 0.14, 0.72));
-    winBand.position.y = 1.66; bus.add(winBand);
-    const roofPod = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.18, 1.55), stdMat("#1b5e43", 0.38, 0.18));
-    roofPod.position.y = 2.42; bus.add(roofPod);
-    [[-1.95, -1.04], [1.95, -1.04], [-1.95, 1.04], [1.95, 1.04]].forEach(([wx, wz]) => {
-      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.26, 16), stdMat("#222524", 0.9));
+    const body = new THREE.Mesh(new THREE.BoxGeometry(7.2, 2.0, 2.3), stdMat("#f1f0eb", 0.28, 0.12));
+    body.position.y = 1.48; body.castShadow = true; bus.add(body);
+    const skirt = new THREE.Mesh(new THREE.BoxGeometry(7.24, 0.72, 2.36), stdMat("#1b5e43", 0.32, 0.22));
+    skirt.position.y = 0.86; bus.add(skirt);
+    const winBand = new THREE.Mesh(new THREE.BoxGeometry(6.75, 0.82, 2.37), stdMat("#182428", 0.1, 0.72));
+    winBand.position.y = 1.82; bus.add(winBand);
+    const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.38, 2.08), stdMat("#19262b", 0.08, 0.78));
+    windshield.position.set(3.6, 1.56, 0); bus.add(windshield);
+    // светодиодное табло маршрута спереди
+    if (!this.tex.busHead) this.tex.busHead = makeBusHeadTex();
+    const led = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.24), new THREE.MeshStandardMaterial({ map: this.tex.busHead, emissiveMap: this.tex.busHead, emissive: "#4cc38a", emissiveIntensity: 0.85 }));
+    led.position.set(3.63, 2.26, 0); led.rotation.y = Math.PI / 2; bus.add(led);
+    // фары
+    [-0.78, 0.78].forEach((hz) => {
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.28), stdMat("#fff4d1", 0.2, 0, { emissive: "#ffe3a3", emissiveIntensity: 0.6 }));
+      hl.position.set(3.62, 0.72, hz); bus.add(hl);
+    });
+    const roofPod = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.24, 1.58), stdMat("#1b5e43", 0.34, 0.2));
+    roofPod.position.y = 2.58; bus.add(roofPod);
+    [[-2.2, -1.08], [2.2, -1.08], [-2.2, 1.08], [2.2, 1.08]].forEach(([wx, wz]) => {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.26, 16), stdMat("#1e2020", 0.9));
       wheel.rotation.x = Math.PI / 2; wheel.position.set(wx, 0.42, wz); bus.add(wheel);
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.28, 12), stdMat("#c2c6c2", 0.35, 0.65));
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.28, 12), stdMat("#cfd3cf", 0.3, 0.68));
       hub.rotation.x = Math.PI / 2; hub.position.set(wx, 0.42, wz); bus.add(hub);
     });
     return bus;
   }
 
-  makeAlmatyBlock({ x, z, w, h, d, variant = "panel5", castShadow = false }) {
+  makeAlmatyBlock({ x, z, w, h, d, variant = "panel5", castShadow = false, shopfront = false, balconies = false }) {
     if (!this.facadeMats) {
+      const p5 = makeAlmatyFacadeTex("panel5");
+      const t9 = makeAlmatyFacadeTex("tower9");
+      const m14 = makeAlmatyFacadeTex("modern14");
+      const g20 = makeAlmatyFacadeTex("glass20");
       this.facadeMats = {
-        panel5: stdMat("#ffffff", 0.9, 0.02, { map: makeAlmatyFacadeTex("panel5") }),
-        tower9: stdMat("#ffffff", 0.88, 0.03, { map: makeAlmatyFacadeTex("tower9") }),
-        modern14: stdMat("#ffffff", 0.82, 0.05, { map: makeAlmatyFacadeTex("modern14") }),
-        glass20: stdMat("#ffffff", 0.28, 0.48, { map: makeAlmatyFacadeTex("glass20") })
+        panel5:     stdMat("#f4f0e8", 0.9, 0.02, { map: p5 }),
+        panel5warm: stdMat("#e8cdb3", 0.91, 0.02, { map: p5 }),
+        tower9:     stdMat("#f0eade", 0.88, 0.03, { map: t9 }),
+        tower9sage: stdMat("#cdd4ca", 0.89, 0.03, { map: t9 }),
+        modern14:   stdMat("#eae5dc", 0.82, 0.05, { map: m14 }),
+        glass20:    stdMat("#dae5ee", 0.28, 0.48, { map: g20 })
       };
     }
+    if (!this.tex.shopfront) this.tex.shopfront = makeShopfrontTex();
     const g = new THREE.Group();
     g.position.set(x, 0, z);
     const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), this.facadeMats[variant] || this.facadeMats.panel5);
     body.position.y = h / 2; body.castShadow = castShadow; body.receiveShadow = true; g.add(body);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.36, d + 0.4), stdMat(variant === "glass20" ? "#3b4952" : "#54524c", 0.88));
-    roof.position.y = h + 0.18; g.add(roof);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.44, 0.42, d + 0.44), stdMat(variant === "glass20" ? "#3b4952" : "#54524c", 0.88));
+    roof.position.y = h + 0.2; g.add(roof);
+
+    // машинное отделение и вентиляция на крыше как на настоящих домах
+    if (h >= 14 && variant !== "glass20") {
+      const pent = new THREE.Mesh(new THREE.BoxGeometry(Math.min(3.8, w * 0.24), 1.4, Math.min(2.8, d * 0.32)), stdMat("#b2afa6", 0.82));
+      pent.position.set(-w * 0.18, h + 1.0, 0); g.add(pent);
+    }
+    // 3d балконы на главных домах для объема
+    if (balconies) {
+      const balMat = stdMat("#dcd6ca", 0.85);
+      const railMat = stdMat("#323837", 0.55, 0.4);
+      const floors = Math.min(6, Math.floor((h - 3) / 2.7));
+      for (let f = 0; f < floors; f++) {
+        const by = 4.2 + f * 2.65;
+        [-w * 0.28, w * 0.28].forEach((bx) => {
+          const slab = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.14, 0.72), balMat);
+          slab.position.set(bx, by, d / 2 + 0.34); slab.castShadow = true; g.add(slab);
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.65, 0.08), railMat);
+          rail.position.set(bx, by + 0.38, d / 2 + 0.68); g.add(rail);
+        });
+      }
+    }
+    // казахские вывески на первом этаже
+    if (shopfront) {
+      const sf = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.86, 2.8), stdMat("#ffffff", 0.72, 0.04, { map: this.tex.shopfront }));
+      sf.position.set(0, 1.48, d / 2 + 0.05); g.add(sf);
+      const awn = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.15, 1.15), stdMat("#1b5e43", 0.75));
+      awn.position.set(0, 2.94, d / 2 + 0.52); g.add(awn);
+    }
     return g;
   }
 
@@ -772,11 +905,26 @@ class AlmatyDiorama {
       dash.position.set(dx, 0.04, 21.5); root.add(dash);
     }
 
-    // настоящие алматинские дома вокруг двора (панельки + 9-этажка)
-    root.add(this.makeAlmatyBlock({ x: -19, z: -18, w: 20, h: 15, d: 8.5, variant: "panel5", castShadow: true }));
-    root.add(this.makeAlmatyBlock({ x: 16, z: -19, w: 20, h: 24, d: 9.0, variant: "tower9", castShadow: true }));
+    // настоящие алматинские дома вокруг двора (панельки + 9-этажка + 3D балконы + вывески)
+    root.add(this.makeAlmatyBlock({ x: -19, z: -18, w: 20, h: 15, d: 8.5, variant: "panel5warm", castShadow: true, balconies: true, shopfront: true }));
+    root.add(this.makeAlmatyBlock({ x: 16, z: -19, w: 20, h: 24, d: 9.0, variant: "tower9sage", castShadow: true, balconies: true, shopfront: true }));
     root.add(this.makeAlmatyBlock({ x: -34, z: -2, w: 12, h: 14, d: 16, variant: "panel5", castShadow: true }));
     root.add(this.makeAlmatyBlock({ x: 34, z: -2, w: 12, h: 18, d: 16, variant: "modern14", castShadow: true }));
+
+    // вертикальный живой фасад на торце правого дома
+    root.add(this.makeLivingWallPanel(8.2, 12.6, 27.82, 7.6, -2, -Math.PI / 2, key));
+
+    // классический бетонный забор ПО-2 как на реальном фото двора Алматы
+    if (!this.tex.fencePO2) this.tex.fencePO2 = makeFenceTex();
+    const fenceMat = stdMat("#ffffff", 0.94, 0.02, { map: this.tex.fencePO2 });
+    const fBack = new THREE.Mesh(new THREE.BoxGeometry(28, 2.2, 0.24), fenceMat);
+    fBack.position.set(-1.5, 1.1, -11.4); fBack.castShadow = true; fBack.receiveShadow = true; root.add(fBack);
+    const fSide = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.2, 19.6), fenceMat);
+    fSide.position.set(13.6, 1.1, -1.6); fSide.castShadow = true; fSide.receiveShadow = true; root.add(fSide);
+    // вьющийся плющ вдоль забора в режиме «ПОСЛЕ»
+    [-11, -5, 2, 8].forEach((fx) => {
+      root.add(this.makeFlora(fx, 0.14, -10.9, 1.2, "bush1", key, fx));
+    });
 
     // до: старые тачки и камни на пыльном пустыре
     const parked = [
@@ -865,15 +1013,8 @@ class AlmatyDiorama {
     root.add(slide);
     this.growables.push({ obj: slide, sceneKey: key, start: 0.35, end: 0.85, mode: "scaleY" });
 
-    // урны для сортировки
-    const bins = new THREE.Group();
-    bins.position.set(-3.4, 0.16, 1.8);
-    ["#1b5e43", "#2a6f8f", "#9a6e1f"].forEach((col, i) => {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.82, 0.4), stdMat(col, 0.5, 0.2));
-      b.position.set(i * 0.46, 0.41, 0); b.castShadow = true; bins.add(b);
-    });
-    root.add(bins);
-    this.growables.push({ obj: bins, sceneKey: key, start: 0.42, end: 0.88, mode: "scale" });
+    // 3-секционная смарт эко-урна с датчиком и QR Open Almaty
+    root.add(this.makeEcoBinStation(-3.6, 0.14, 1.9, 0.2, key));
 
     // деревья и кусты
     const trees = [
@@ -931,11 +1072,22 @@ class AlmatyDiorama {
     tactile.position.set(0, 0.14, -0.35); root.add(tactile);
     this.growables.push({ obj: tactile, sceneKey: key, start: 0.2, end: 0.65, mode: "opacity" });
 
-    // алматинские дома вдоль магистрали
-    root.add(this.makeAlmatyBlock({ x: -16, z: -18, w: 22, h: 15.5, d: 9.0, variant: "panel5", castShadow: true }));
-    root.add(this.makeAlmatyBlock({ x: 16, z: -18, w: 22, h: 24, d: 9.5, variant: "tower9", castShadow: true }));
-    root.add(this.makeAlmatyBlock({ x: -46, z: -18, w: 22, h: 16, d: 9.0, variant: "modern14", castShadow: false }));
+    // алматинские дома вдоль магистрали (балконы + вывески + вертикальный бақ)
+    root.add(this.makeAlmatyBlock({ x: -16, z: -18, w: 22, h: 15.5, d: 9.0, variant: "panel5warm", castShadow: true, balconies: true, shopfront: true }));
+    root.add(this.makeAlmatyBlock({ x: 16, z: -18, w: 22, h: 24, d: 9.5, variant: "tower9sage", castShadow: true, balconies: true, shopfront: true }));
+    root.add(this.makeAlmatyBlock({ x: -46, z: -18, w: 22, h: 16, d: 9.0, variant: "modern14", castShadow: false, shopfront: true }));
     root.add(this.makeAlmatyBlock({ x: 46, z: -18, w: 22, h: 15.5, d: 9.0, variant: "panel5", castShadow: false }));
+    root.add(this.makeLivingWallPanel(7.6, 12.8, 16, 9.2, -13.1, 0, key));
+
+    // настоящий алматинский уличный арык вдоль остановки с водой и решеткой
+    const stArykBed = new THREE.Mesh(new THREE.BoxGeometry(120, 0.14, 0.96), stdMat("#8e8c84", 0.92));
+    stArykBed.position.set(0, 0.18, -0.95); stArykBed.receiveShadow = true; root.add(stArykBed);
+    const stArykWater = new THREE.Mesh(new THREE.PlaneGeometry(118, 0.7), stdMat("#1e9bc4", 0.1, 0.25, { transparent: true, opacity: 0.86 }));
+    stArykWater.rotation.x = -Math.PI / 2; stArykWater.position.set(0, 0.26, -0.95); root.add(stArykWater);
+    this.waterMeshes.push({ mesh: stArykWater, sceneKey: key, baseY: 0.26 });
+    const grate = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.05, 1.02), stdMat("#3a3e3d", 0.55, 0.65));
+    grate.position.set(0, 0.28, -0.95); root.add(grate);
+    this.growables.push({ obj: stArykWater, sceneKey: key, start: 0.22, end: 0.65, mode: "opacity" });
 
     // до: старая ржавая остановка
     const oldSh = new THREE.Group();
@@ -988,11 +1140,8 @@ class AlmatyDiorama {
     pav.add(this.makeBench(-1.2, 0, -0.45, 0, key, 1.05));
     pav.add(this.makeBench(1.2, 0, -0.45, 0, key, 1.05));
 
-    // Dual sorting bin
-    ["#1b5e43", "#2a6f8f"].forEach((col, i) => {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.84, 0.42), stdMat(col, 0.48, 0.2));
-      b.position.set(4.15 + i * 0.48, 0.42, -0.2); b.castShadow = true; pav.add(b);
-    });
+    // 3-секционная смарт эко-урна с датчиком и QR Open Almaty рядом с остановкой
+    root.add(this.makeEcoBinStation(4.85, 0.26, -3.1, 0, key));
 
     // мелкий туман под козырьком
     const mistGroup = new THREE.Group();
@@ -1078,25 +1227,53 @@ class AlmatyDiorama {
     river.rotation.x = -Math.PI / 2; river.position.set(0, -0.10, -40); root.add(river);
     this.waterMeshes.push({ mesh: river, sceneKey: key, baseY: -0.10 });
 
-    // дальний автомобильный мост через канал
+    // 4 бетонно-каменных каскадных порога реки Есентай с белой пеной
+    const foamMat = stdMat("#eef7fa", 0.55, 0.05, { transparent: true, opacity: 0.82 });
+    [-24, -10, 4, 18].forEach((wz) => {
+      const weir = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.38, 0.9), stdMat("#88857d", 0.9));
+      weir.position.set(0, -0.02, wz); weir.receiveShadow = true; root.add(weir);
+      const foam = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.08, 1.35), foamMat);
+      foam.position.set(0, 0.04, wz + 0.95); root.add(foam);
+      this.growables.push({ obj: foam, sceneKey: key, start: 0.16, end: 0.56, mode: "opacity" });
+      [-2.1, -0.7, 1.0, 2.2].forEach((bx) => {
+        const rk = this.makeFlora(bx, -0.05, wz + 0.65, 0.44, bx < 0 ? "rockQ1" : "rockQ2", key, wz + bx, 0.18);
+        root.add(rk);
+      });
+    });
+
+    // дальний автомобильный мост через канал с перилами
     const roadBridge = new THREE.Mesh(new THREE.BoxGeometry(82, 0.85, 10), this.pbrMat("asphalt", "#3d4042"));
     roadBridge.position.set(0, 1.85, -36); roadBridge.castShadow = true; root.add(roadBridge);
 
     // жилые кварталы вдоль обеих набережных
-    root.add(this.makeAlmatyBlock({ x: -20, z: -18, w: 14, h: 16, d: 18, variant: "panel5", castShadow: true }));
-    root.add(this.makeAlmatyBlock({ x: 20, z: -18, w: 14, h: 24, d: 18, variant: "tower9", castShadow: true }));
+    root.add(this.makeAlmatyBlock({ x: -20, z: -18, w: 14, h: 16, d: 18, variant: "panel5warm", castShadow: true, balconies: true }));
+    root.add(this.makeAlmatyBlock({ x: 20, z: -18, w: 14, h: 24, d: 18, variant: "tower9sage", castShadow: true, balconies: true }));
 
+    // смарт эко-урны на набережной
+    root.add(this.makeEcoBinStation(-8.5, 0.87, 3.2, Math.PI / 2, key));
+    root.add(this.makeEcoBinStation(8.5, 0.87, -8.5, -Math.PI / 2, key));
+
+    const ironMat = stdMat("#222624", 0.5, 0.68);
     [-1, 1].forEach((dir) => {
-      [0, 1, 2].forEach((step) => {
+      // 4-ступенчатая каменная терраса с живой травой как на фото Есентая
+      [0, 1, 2, 3].forEach((step) => {
         const terrace = new THREE.Mesh(
-          new THREE.BoxGeometry(1.18, 0.48, 160),
-          step % 2 === 0 ? cobMat : grassMat
+          new THREE.BoxGeometry(0.95, 0.42, 160),
+          step % 2 === 0 ? cobMat : stdMat("#5d7d4d", 0.94)
         );
-        terrace.position.set(dir * (3.0 + step * 0.92), -0.05 + step * 0.34, -26);
+        terrace.position.set(dir * (2.9 + step * 0.78), -0.06 + step * 0.28, -26);
         terrace.receiveShadow = true;
         root.add(terrace);
-        this.growables.push({ obj: terrace, sceneKey: key, start: 0.06 + step * 0.06, end: 0.52 + step * 0.08, mode: "scaleY" });
+        this.growables.push({ obj: terrace, sceneKey: key, start: 0.06 + step * 0.05, end: 0.52 + step * 0.07, mode: "scaleY" });
       });
+
+      // классические черные алматинские перила вдоль променада
+      const railTop = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 120), ironMat);
+      railTop.position.set(dir * 5.45, 1.72, -16); root.add(railTop);
+      for (let rz = -68; rz <= 36; rz += 6) {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.9, 0.08), ironMat);
+        post.position.set(dir * 5.45, 1.28, rz); root.add(post);
+      }
 
       const bankGrass = new THREE.Mesh(new THREE.BoxGeometry(21.6, 0.10, 165), stdMat("#5d7d4d", 0.94));
       bankGrass.position.set(dir * 16, 0.80, -26); bankGrass.receiveShadow = true; root.add(bankGrass);

@@ -590,7 +590,7 @@ button:focus-visible, input:focus-visible {
 .amenity-item.no  { background: var(--deficit-soft); color: var(--deficit); border-color: rgba(184, 74, 59, 0.22); }
 
 /* иконки на карте без пульсации */
-.mk-park, .mk-prop, .mk-bus {
+.mk-park, .mk-prop, .mk-bus, .mk-wall, .mk-rain, .mk-bins {
   display: grid; place-items: center;
   border-radius: 50%;
   cursor: pointer;
@@ -601,8 +601,11 @@ button:focus-visible, input:focus-visible {
 .mk-park { width: 22px; height: 22px; background: var(--accent); color: var(--surface); }
 .mk-prop { width: 28px; height: 28px; background: var(--ink); color: var(--surface); }
 .mk-bus  { width: 26px; height: 26px; background: var(--river); color: var(--surface); }
-.mk-park:hover, .mk-prop:hover, .mk-bus:hover { transform: scale(1.14); }
-.mk-park svg, .mk-prop svg, .mk-bus svg { width: 12px; height: 12px; display: block; }
+.mk-wall { width: 25px; height: 25px; background: #2c6e49; color: var(--surface); }
+.mk-rain { width: 25px; height: 25px; background: #2a6f8f; color: var(--surface); }
+.mk-bins { width: 25px; height: 25px; background: #7a5c24; color: var(--surface); }
+.mk-park:hover, .mk-prop:hover, .mk-bus:hover, .mk-wall:hover, .mk-rain:hover, .mk-bins:hover { transform: scale(1.14); }
+.mk-park svg, .mk-prop svg, .mk-bus svg, .mk-wall svg, .mk-rain svg, .mk-bins svg { width: 12px; height: 12px; display: block; }
 
 .dist-map-label {
   padding: 3px 8px;

@@ -21,6 +21,9 @@
     leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
     wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 5-2.5 5-2.5"/><path d="M2 15c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 5-2.5 5-2.5"/></svg>',
     bus:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 17v2M16 17v2"/></svg>',
+    wall: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg>',
+    drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 6 9.5a7 7 0 1 0 12 0z"/></svg>',
+    bin:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
     play: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
     pause:'<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>',
@@ -40,7 +43,10 @@
     pocket:   "Шағын саябақ (Pocket Park)",
     anchor:   "Тірек саябақ (I кезек)",
     busstop:  "Жасыл аялдама (Green Bus Stop)",
-    corridor: "Көк-жасыл өзен дәлізі"
+    corridor: "Көк-жасыл өзен дәлізі",
+    wall:     "Вертикалды бақ (Green Wall)",
+    rain:     "Жаңбыр бағы / био-арық",
+    bins:     "Смарт эко-урна станциясы"
   };
 
   const PARK_KIND_LABELS = {
@@ -363,13 +369,23 @@
     // Layer 5: Proposed JASYL QALA interventions
     DATA.proposals.forEach((pr) => {
       const el = document.createElement("div");
-      el.className = pr.kind === "busstop" ? "mk-bus" : "mk-prop";
+      el.className = pr.kind === "busstop" ? "mk-bus"
+        : pr.kind === "wall" ? "mk-wall"
+        : pr.kind === "rain" ? "mk-rain"
+        : pr.kind === "bins" ? "mk-bins"
+        : "mk-prop";
       el.setAttribute("role", "button");
       el.setAttribute("aria-label", pr.name);
-      el.innerHTML = pr.kind === "busstop" ? ICON.bus : pr.kind === "corridor" ? ICON.wave : ICON.plus;
+      el.innerHTML = pr.kind === "busstop" ? ICON.bus
+        : pr.kind === "corridor" ? ICON.wave
+        : pr.kind === "wall" ? ICON.wall
+        : pr.kind === "rain" ? ICON.drop
+        : pr.kind === "bins" ? ICON.bin
+        : ICON.plus;
 
+      const szText = pr.sizeLabel || (pr.areaHa < 0.1 ? "1 павильон" : pr.areaHa.toFixed(2).replace(".", ",") + " га");
       const popup = new maplibregl.Popup({ offset: 20, closeButton: false, closeOnClick: false })
-        .setHTML(`<div style="font-size:12px"><b style="color:#1b5e43">${pr.name}</b><br><span style="color:#544c42">${pr.year} ж. · ${pr.areaHa < 0.1 ? "1 павильон" : pr.areaHa.toFixed(2).replace(".", ",") + " га"} · ${pr.cooling}</span></div>`);
+        .setHTML(`<div style="font-size:12px"><b style="color:#1b5e43">${pr.name}</b><br><span style="color:#544c42">${pr.year} ж. · ${szText} · ${pr.cooling}</span></div>`);
 
       el.addEventListener("mouseenter", () => popup.setLngLat(pr.coords).addTo(map));
       el.addEventListener("mouseleave", () => popup.remove());
@@ -569,7 +585,7 @@
       <div class="drawer-metrics">
         <div class="d-metric"><div class="d-metric-v">${prop.year} ж.</div><div class="d-metric-l">Іске асыру кезеңі</div></div>
         <div class="d-metric"><div class="d-metric-v">${prop.cooling}</div><div class="d-metric-l">Салқындау</div></div>
-        <div class="d-metric"><div class="d-metric-v">${prop.areaHa < 0.1 ? "1 павильон" : prop.areaHa.toFixed(2).replace(".", ",") + " га"}</div><div class="d-metric-l">Көлемі</div></div>
+        <div class="d-metric"><div class="d-metric-v">${prop.sizeLabel || (prop.areaHa < 0.1 ? "1 павильон" : prop.areaHa.toFixed(2).replace(".", ",") + " га")}</div><div class="d-metric-l">Көлемі</div></div>
       </div>
       <div class="drawer-info-strip accent">
         Қамтылатын халық: ${prop.residents}
@@ -592,7 +608,7 @@
     const c35 = Number(p.cov2035);
     const c40 = Number(p.cov2040);
 
-    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221c" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221c" : "assets/tier_1_park.jpg";
+    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221d" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221d" : "assets/tier_1_park.jpg";
     hero.alt = p.name;
     tag.textContent = p.tierLabel || "Аудан талдауы";
 
