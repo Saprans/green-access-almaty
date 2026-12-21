@@ -647,6 +647,135 @@ class AlmatyDiorama {
     return g;
   }
 
+  // постоянное взрослое дерево окружения (видно и в 0%, и в 100%)
+  makePermanentTree(x, y, z, height, variant, sceneKey, ry = 0) {
+    const g = this.placeModel(variant, { x, y, z, height, ry });
+    if (!g) return new THREE.Group();
+    this.swayTrees.push({ obj: g, sceneKey, phase: (x + z) * 0.5, amp: 0.011 });
+    return g;
+  }
+
+  // классический советский металлический гараж во дворе («Бұрын»)
+  makeMetalGarage(x, z, rotY, sceneKey, tint = "#7f8783") {
+    const g = new THREE.Group();
+    g.position.set(x, 0.04, z);
+    g.rotation.y = rotY;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(3.25, 2.35, 5.2), stdMat(tint, 0.86, 0.25));
+    body.position.y = 1.18; body.castShadow = true; body.receiveShadow = true; g.add(body);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(3.48, 0.14, 5.5), stdMat("#5a5853", 0.9, 0.2));
+    roof.position.set(0, 2.42, 0.02); roof.rotation.x = 0.04; roof.castShadow = true; g.add(roof);
+    const doorL = new THREE.Mesh(new THREE.BoxGeometry(1.32, 2.02, 0.08), stdMat("#635952", 0.85, 0.35));
+    doorL.position.set(-0.7, 1.02, 2.61); g.add(doorL);
+    const doorR = new THREE.Mesh(new THREE.BoxGeometry(1.32, 2.02, 0.08), stdMat("#5e544d", 0.85, 0.35));
+    doorR.position.set(0.7, 1.02, 2.61); g.add(doorR);
+    const rust = new THREE.Mesh(new THREE.BoxGeometry(3.28, 0.28, 0.06), stdMat("#7d4f34", 0.92, 0.15));
+    rust.position.set(0, 0.22, 2.62); g.add(rust);
+    this.fadeBefore.push({ obj: g, sceneKey, mode: "scaleY" });
+    return g;
+  }
+
+  // старая контейнерная площадка с 2 баками и мешками (50% жалоб в опросе n=52)
+  makeOldDumpster(x, z, rotY, sceneKey) {
+    const g = new THREE.Group();
+    g.position.set(x, 0.04, z);
+    g.rotation.y = rotY;
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.08, 1.85), stdMat("#7d7a72", 0.95));
+    pad.position.y = 0.04; pad.receiveShadow = true; g.add(pad);
+    [-0.85, 0.85].forEach((bx, bi) => {
+      const bin = new THREE.Mesh(new THREE.BoxGeometry(1.18, 1.06, 0.88), stdMat(bi === 0 ? "#4e5c4e" : "#5e6261", 0.84, 0.32));
+      bin.position.set(bx, 0.6, -0.05); bin.castShadow = true; bin.receiveShadow = true; g.add(bin);
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.08, 0.92), stdMat("#3d4240", 0.82, 0.38));
+      lid.position.set(bx, 1.18, -0.18); lid.rotation.x = bi === 0 ? -0.35 : -0.12; lid.castShadow = true; g.add(lid);
+    });
+    // темные пакеты с мусором рядом с баками
+    [[-1.45, 0.48], [1.42, 0.42], [0.05, 0.56]].forEach(([px, pz], pi) => {
+      const bag = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24 + (pi % 2) * 0.05, 0), stdMat(pi === 1 ? "#2b3036" : "#242624", 0.65));
+      bag.scale.set(1.1, 0.82, 1.0); bag.position.set(px, 0.24, pz); bag.castShadow = true; g.add(bag);
+    });
+    this.fadeBefore.push({ obj: g, sceneKey });
+    return g;
+  }
+
+  // старый уличный киоск / ларек рядом с остановкой («Бұрын»)
+  makeOldKiosk(x, z, rotY, sceneKey) {
+    const g = new THREE.Group();
+    g.position.set(x, 0.24, z);
+    g.rotation.y = rotY;
+    const base = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.65, 2.3), stdMat("#c9c3b8", 0.9));
+    base.position.y = 1.32; base.castShadow = true; base.receiveShadow = true; g.add(base);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(3.75, 0.24, 2.75), stdMat("#5a4438", 0.85, 0.2));
+    roof.position.y = 2.72; roof.castShadow = true; g.add(roof);
+    const win = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.15, 0.08), stdMat("#32424a", 0.22, 0.5));
+    win.position.set(0, 1.48, 1.16); g.add(win);
+    const awn = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.42, 0.14), stdMat("#824438", 0.82));
+    awn.position.set(0, 2.35, 1.19); g.add(awn);
+    this.fadeBefore.push({ obj: g, sceneKey, mode: "scaleY" });
+    return g;
+  }
+
+  // старый советский металлический каркас качелей / выбивалки ковров («Бұрын»)
+  makeOldYardPlayground(x, z, rotY, sceneKey) {
+    const g = new THREE.Group();
+    g.position.set(x, 0.04, z);
+    g.rotation.y = rotY;
+    const rustMat = stdMat("#74553d", 0.82, 0.42);
+    const dirt = new THREE.Mesh(new THREE.CircleGeometry(2.4, 18), stdMat("#8c7c60", 0.96));
+    dirt.rotation.x = -Math.PI / 2; dirt.position.y = 0.02; g.add(dirt);
+    const topBar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 3.2, 8), rustMat);
+    topBar.rotation.z = Math.PI / 2; topBar.position.y = 2.35; topBar.castShadow = true; g.add(topBar);
+    [-1.45, 1.45].forEach((lx) => {
+      [-0.55, 0.55].forEach((lz) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.055, 2.6, 8), rustMat);
+        leg.position.set(lx, 1.2, lz); leg.rotation.x = lz < 0 ? 0.24 : -0.24; leg.castShadow = true; g.add(leg);
+      });
+    });
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.06, 0.28), stdMat("#5e4938", 0.9));
+    seat.position.set(-0.4, 0.65, 0); g.add(seat);
+    [-0.65, -0.15].forEach((cx) => {
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.72, 6), rustMat);
+      rod.position.set(cx, 1.5, 0); g.add(rod);
+    });
+    this.fadeBefore.push({ obj: g, sceneKey });
+    return g;
+  }
+
+  // асфальтовая парковка с выцветшей разметкой и колесоотбойниками («Бұрын»)
+  makeParkingLotMarkings(x, z, w, d, stalls, rotY, sceneKey) {
+    const g = new THREE.Group();
+    g.position.set(x, 0.045, z);
+    g.rotation.y = rotY;
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, d), stdMat("#484947", 0.94));
+    pad.position.y = 0.02; pad.receiveShadow = true; g.add(pad);
+    const lineMat = stdMat("#cfcac0", 0.9, 0, { transparent: true, opacity: 0.72 });
+    const step = w / stalls;
+    for (let i = 0; i <= stalls; i++) {
+      const lx = -w / 2 + i * step;
+      const line = new THREE.Mesh(new THREE.PlaneGeometry(0.11, d - 0.5), lineMat);
+      line.rotation.x = -Math.PI / 2; line.position.set(lx, 0.046, 0); g.add(line);
+      if (i < stalls) {
+        const stop = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 0.18), stdMat("#9c988e", 0.92));
+        stop.position.set(lx + step / 2, 0.08, -d / 2 + 0.55); g.add(stop);
+      }
+    }
+    this.fadeBefore.push({ obj: g, sceneKey, mode: "opacity" });
+    return g;
+  }
+
+  // выжженный сухой газон / проплешины земли («Бұрын», как на реальных фото)
+  makeDryGrassPatch(x, z, w, d, sceneKey) {
+    const g = new THREE.Group();
+    g.position.set(x, 0.055, z);
+    const soil = new THREE.Mesh(new THREE.PlaneGeometry(w, d), stdMat("#8e7f62", 0.97, 0, { transparent: true, opacity: 0.95 }));
+    soil.rotation.x = -Math.PI / 2; soil.receiveShadow = true; g.add(soil);
+    const matDry = stdMat("#9e9468", 0.96, 0, { transparent: true, opacity: 0.88 });
+    const patch1 = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.62, d * 0.44), matDry);
+    patch1.rotation.x = -Math.PI / 2; patch1.position.set(-w * 0.14, 0.01, -d * 0.12); g.add(patch1);
+    const patch2 = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.48, d * 0.36), matDry);
+    patch2.rotation.x = -Math.PI / 2; patch2.position.set(w * 0.2, 0.012, d * 0.18); g.add(patch2);
+    this.fadeBefore.push({ obj: g, sceneKey, mode: "opacity" });
+    return g;
+  }
+
   makeFlora(x, y, z, height, keyName, sceneKey, ry = 0, start = 0.14) {
     const g = this.placeModel(keyName, { x, y, z, height, ry });
     if (!g) return new THREE.Group();
@@ -898,6 +1027,26 @@ class AlmatyDiorama {
       if (sceneKey) {
         this.growables.push({ obj: rGrp, sceneKey, start: 0.20, end: 0.78, mode: "scaleY" });
       }
+      // «Бұрын (0%)»: старая бетонная крыша с вентблоками и машинным отделением
+      if (sceneKey) {
+        const brGrp = new THREE.Group();
+        brGrp.position.y = h + 0.42;
+        const tar = new THREE.Mesh(new THREE.BoxGeometry(w - 0.5, 0.1, d - 0.5), stdMat("#4b4945", 0.96));
+        tar.position.y = 0.05; brGrp.add(tar);
+        const hvacMat = stdMat("#9b9c98", 0.8, 0.3);
+        const pent = new THREE.Mesh(new THREE.BoxGeometry(Math.min(3.4, w * 0.26), 1.45, Math.min(2.6, d * 0.3)), stdMat("#a6a197", 0.86));
+        pent.position.set(-w * 0.24, 0.78, -d * 0.12); pent.castShadow = true; brGrp.add(pent);
+        [[w * 0.16, 0.22], [w * 0.28, -0.18], [-w * 0.02, d * 0.22]].forEach(([hx, hz], hi) => {
+          const box = new THREE.Mesh(new THREE.BoxGeometry(1.1 + (hi % 2) * 0.35, 0.68, 0.85), hvacMat);
+          box.position.set(hx, 0.38, hz); box.castShadow = true; brGrp.add(box);
+        });
+        [[-w * 0.34, d * 0.26], [w * 0.08, -d * 0.28]].forEach(([vx, vz]) => {
+          const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.1, 8), stdMat("#5c5e5d", 0.7, 0.45));
+          pipe.position.set(vx, 0.6, vz); brGrp.add(pipe);
+        });
+        g.add(brGrp);
+        this.fadeBefore.push({ obj: brGrp, sceneKey, mode: "scaleY" });
+      }
     }
     return g;
   }
@@ -984,13 +1133,21 @@ class AlmatyDiorama {
     const bare = new THREE.Mesh(new THREE.BoxGeometry(56, 0.08, 36), new THREE.MeshStandardMaterial({ map: this.tex.barren, roughness: 0.96 }));
     bare.position.set(0, 0.0, -2); bare.receiveShadow = true; root.add(bare);
 
-    // 180м проспект вдоль двора
+    // 180м проспект вдоль двора + постоянный тротуар и взрослые деревья на аллее (видны и в 0%, и в 100%)
     const stRoad = new THREE.Mesh(new THREE.BoxGeometry(180, 0.08, 11), this.pbrMat("asphalt", "#3d4042", { normalScale: 0.7 }));
     stRoad.position.set(0, -0.01, 21.5); stRoad.receiveShadow = true; root.add(stRoad);
     for (let dx = -84; dx <= 84; dx += 6) {
       const dash = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.02, 0.16), stdMat("#eceae2", 0.85));
       dash.position.set(dx, 0.04, 21.5); root.add(dash);
     }
+    const permWalk = new THREE.Mesh(new THREE.BoxGeometry(180, 0.16, 3.0), stdMat("#b9b3a7", 0.92));
+    permWalk.position.set(0, 0.02, 15.2); permWalk.receiveShadow = true; root.add(permWalk);
+    const permCurb = new THREE.Mesh(new THREE.BoxGeometry(180, 0.2, 0.22), stdMat("#8d887e", 0.9));
+    permCurb.position.set(0, 0.06, 16.75); root.add(permCurb);
+    [[-56, 14.1, 6.5, "birch2"], [-42, 14.1, 6.8, "treeC3"], [-26, 14.1, 6.2, "pine1"], [-16, 14.1, 5.9, "treeC2"],
+     [16, 14.1, 5.8, "birch1"], [26, 14.1, 6.3, "treeC1"], [42, 14.1, 6.8, "pine1"], [56, 14.1, 6.5, "treeC1"]].forEach(([tx, tz, th, tv], i) => {
+      root.add(this.makePermanentTree(tx, 0.06, tz, th, tv, key, i * 0.7));
+    });
 
     // настоящие алматинские дома вокруг двора (панельки + 9-этажка + 3D балконы + вывески + шатыр бағы)
     root.add(this.makeAlmatyBlock({ x: -19, z: -18, w: 20, h: 15, d: 8.5, variant: "panel5warm", castShadow: true, balconies: true, shopfront: true, greenRoof: true, sceneKey: key }));
@@ -1013,22 +1170,37 @@ class AlmatyDiorama {
       root.add(this.makeFlora(fx, 0.14, -10.9, 1.2, "bush1", key, fx));
     });
 
-    // до: старые тачки и камни на пыльном пустыре
-    const parked = [
-      ["sedan", -7.2, 6.2, 0.15],
-      ["suv",   -2.8, 6.4, -0.08],
-      ["taxi",   7.2, 5.9, 2.95]
-    ];
-    parked.forEach(([ck, x, z, ry]) => {
-      const car = this.placeModel(ck, { x, y: 0.04, z, height: 1.48, ry });
+    // до (0%): реальный алматинский двор — асфальт с разметкой, 7 машин, 2 гаража, мусорка, старые качели и сухая трава
+    root.add(this.makeParkingLotMarkings(-4.0, 6.2, 17.5, 5.4, 6, 0, key));
+    [
+      ["sedan", -11.2, 6.2, 0.02],
+      ["suv",    -8.3, 6.2, -0.03],
+      ["taxi",   -5.4, 6.2, 0.01],
+      ["sedan",  -2.5, 6.2, 0.04],
+      ["suv",     0.4, 6.2, -0.02],
+      ["taxi",    3.3, 6.2, 0.03],
+      ["sedan",   8.6, 6.4, Math.PI / 2]
+    ].forEach(([ck, x, z, ry]) => {
+      const car = this.placeModel(ck, { x, y: 0.08, z, height: 1.48, ry });
       if (car) { root.add(car); this.fadeBefore.push({ obj: car, sceneKey: key }); }
     });
-    for (let i = 0; i < 6; i++) {
-      const rk = this.placeModel(i % 2 === 0 ? "rockQ1" : "rockQ2", {
-        x: -7 + i * 3.1, y: 0.04, z: -2.2 + ((i * 3) % 5) - 2, height: 0.36, ry: i * 1.1, tint: "#a89f93"
-      });
-      if (rk) { root.add(rk); this.fadeBefore.push({ obj: rk, sceneKey: key }); }
-    }
+    root.add(this.makeMetalGarage(10.8, -7.8, 0, key, "#7a827d"));
+    root.add(this.makeMetalGarage(7.1, -7.8, 0, key, "#898174"));
+    root.add(this.makeOldDumpster(-10.4, 1.4, Math.PI / 2, key));
+    root.add(this.makeOldYardPlayground(4.8, -0.8, 0.2, key));
+    root.add(this.makeDryGrassPatch(-3.5, -5.2, 14.5, 8.2, key));
+    root.add(this.makeDryGrassPatch(7.8, 0.4, 8.8, 8.5, key));
+    const oldWalk = new THREE.Mesh(new THREE.BoxGeometry(16, 0.05, 1.5), stdMat("#7d7a72", 0.94, 0, { transparent: true, opacity: 0.88 }));
+    oldWalk.position.set(-2.5, 0.06, 1.5); oldWalk.rotation.y = 0.08; root.add(oldWalk);
+    this.fadeBefore.push({ obj: oldWalk, sceneKey: key, mode: "opacity" });
+    [[-12.1, -8.5], [12.1, 8.8]].forEach(([px, pz]) => {
+      const pGrp = new THREE.Group();
+      pGrp.position.set(px, 0.04, pz);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 5.2, 8), stdMat("#9b978d", 0.94));
+      pole.position.y = 2.6; pole.rotation.z = px < 0 ? 0.03 : -0.025; pole.castShadow = true;
+      pGrp.add(pole); root.add(pGrp);
+      this.fadeBefore.push({ obj: pGrp, sceneKey: key, mode: "scaleY" });
+    });
 
     // после: газон и эко-плитка
     const lawn = new THREE.Mesh(new THREE.BoxGeometry(25.2, 0.14, 19.2), this.pbrMat("grass", "#5b7d4e", { normalScale: 0.8 }));
@@ -1109,11 +1281,9 @@ class AlmatyDiorama {
       [4.5, -6.5, 5.9, "treeC2", 0.9], [9.9, -5.4, 6.3, "pine2", 0.2], [10.4, 5.6, 5.1, "treeC3", 1.8],
       [4.2, 6.3, 4.9, "birch2", 2.4], [-4.2, 6.8, 5.2, "treeC2", 1.3], [0.1, -7.2, 5.6, "treeC1", 0.6],
       [-9.5, 1.2, 4.6, "birch1", 1.5], [9.8, -0.8, 4.9, "treeC3", 2.2],
-      // дополнительные деревья по периметру расширенного двора 56×42 м и вдоль проспекта
+      // дополнительные деревья по периметру расширенного двора 56×42 м (вдоль проспекта уже стоят постоянные)
       [-21, 12, 6.2, "treeC1", 0.3], [-12, 12.5, 5.9, "birch2", 1.2], [12, 12.5, 6.0, "pine1", 2.1], [22, 12, 6.5, "treeC3", 0.8],
-      [-24, 2, 6.4, "pine2", 1.5], [24, 3, 6.1, "treeC2", 0.7], [-24, -8, 6.2, "birch1", 2.5], [24, -8, 6.3, "treeC1", 1.1],
-      [-16, 13.5, 5.7, "treeC2", 0.2], [16, 13.5, 5.8, "birch1", 1.9], [-42, 14, 6.8, "treeC3", 0.5], [42, 14, 6.8, "pine1", 1.3],
-      [-56, 14, 6.5, "birch2", 2.0], [56, 14, 6.5, "treeC1", 0.4]
+      [-24, 2, 6.4, "pine2", 1.5], [24, 3, 6.1, "treeC2", 0.7], [-24, -8, 6.2, "birch1", 2.5], [24, -8, 6.3, "treeC1", 1.1]
     ];
     trees.forEach(([x, z, h, v, ry]) => root.add(this.makeTree(x, 0.14, z, h, v, key, ry)));
 
@@ -1187,8 +1357,28 @@ class AlmatyDiorama {
     });
     const oldBack = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.8, 0.06), stdMat("#8f9ba0", 0.32, 0.1, { transparent: true, opacity: 0.45 }));
     oldBack.position.set(0, 1.2, -0.82); oldSh.add(oldBack);
+    const oldBench = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 0.48), stdMat("#6b5944", 0.92));
+    oldBench.position.set(0, 0.46, -0.35); oldSh.add(oldBench);
+    const oldBin = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.72, 10), stdMat("#4e6a7c", 0.78, 0.32));
+    oldBin.position.set(2.9, 0.36, -0.3); oldBin.castShadow = true; oldSh.add(oldBin);
     root.add(oldSh);
     this.fadeBefore.push({ obj: oldSh, sceneKey: key });
+
+    // до (0%): старый уличный киоск, рекламный щит, грязные ямы вместо био-арыка и машины на бордюре
+    root.add(this.makeOldKiosk(-7.6, -5.4, 0.08, key));
+    const bill = new THREE.Group();
+    bill.position.set(7.4, 0.24, -4.4);
+    const bPole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 3.2, 8), stdMat("#3a3e3d", 0.6, 0.5));
+    bPole.position.y = 1.6; bill.add(bPole);
+    const bBoard = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.65, 0.22), stdMat("#696c6a", 0.72));
+    bBoard.position.y = 3.2; bBoard.castShadow = true; bill.add(bBoard);
+    root.add(bill); this.fadeBefore.push({ obj: bill, sceneKey: key, mode: "scaleY" });
+    root.add(this.makeDryGrassPatch(-8.4, -1.4, 5.8, 1.8, key));
+    root.add(this.makeDryGrassPatch(8.4, -1.4, 5.8, 1.8, key));
+    [[12.6, 0.4, 0.08], [-13.2, 0.4, -0.06]].forEach(([cx, cz, ry]) => {
+      const car = this.placeModel(cx > 0 ? "sedan" : "suv", { x: cx, y: 0.12, z: cz, height: 1.48, ry });
+      if (car) { root.add(car); this.fadeBefore.push({ obj: car, sceneKey: key }); }
+    });
 
     // после: новая эко-остановка
     const pav = new THREE.Group();
@@ -1259,8 +1449,9 @@ class AlmatyDiorama {
     root.add(this.makeTree(-10.8, 0.26, -5.2, 5.4, "birch1", key, 1.7));
     root.add(this.makeTree(7.8, 0.26, -4.3, 5.8, "treeC2", key, 0.9));
     root.add(this.makeTree(10.8, 0.26, -5.0, 6.2, "pine1", key, 0.2));
+    // дальние взрослые деревья вдоль проспекта — постоянные (бульвар не пустой при 0%)
     [-22, -32, -44, -56, 20, 30, 42, 54].forEach((bx, idx) => {
-      root.add(this.makeTree(bx, 0.24, -4.8, 6.2 + (idx % 3) * 0.8, ["treeC1", "birch2", "pine2"][idx % 3], key, idx * 0.6));
+      root.add(this.makePermanentTree(bx, 0.24, -4.8, 6.2 + (idx % 3) * 0.8, ["treeC1", "birch2", "pine2"][idx % 3], key, idx * 0.6));
     });
 
     root.add(this.makeLamp(-5.4, 0.26, -1.9, 3.6, key));
@@ -1303,10 +1494,37 @@ class AlmatyDiorama {
     const bed = new THREE.Mesh(new THREE.BoxGeometry(10.4, 0.3, 200), this.pbrMat("gravel", "#8d8a84"));
     bed.position.set(0, -0.45, -40); bed.receiveShadow = true; root.add(bed);
     [-4.1, 4.1].forEach((sx) => {
-      const slab = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.35, 198), stdMat("#9b9c98", 0.95));
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.35, 198), stdMat("#9b9c98", 0.95, 0, { transparent: true, opacity: 0.96 }));
       slab.position.set(sx, 0.18, -40); slab.rotation.z = sx < 0 ? -0.55 : 0.55;
       root.add(slab);
-      this.fadeBefore.push({ obj: slab, sceneKey: key });
+      this.fadeBefore.push({ obj: slab, sceneKey: key, mode: "opacity" });
+    });
+
+    // до (0%): старые асфальтовые тротуары, сухая земля, ржавые барьеры, машины у берега и трубы стока
+    [-1, 1].forEach((dir) => {
+      const oldAsp = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.08, 160), stdMat("#5a5b58", 0.95, 0, { transparent: true, opacity: 0.94 }));
+      oldAsp.position.set(dir * 9.2, 0.85, -26); oldAsp.receiveShadow = true; root.add(oldAsp);
+      this.fadeBefore.push({ obj: oldAsp, sceneKey: key, mode: "opacity" });
+      const dryStrip = this.makeDryGrassPatch(dir * 6.8, -18, 2.5, 140, key);
+      dryStrip.position.y = 0.84; root.add(dryStrip);
+      // дренажные трубы в бетонном откосе
+      [-18, 2].forEach((cz) => {
+        const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 1.3, 10), stdMat("#63625d", 0.9));
+        pipe.rotation.z = Math.PI / 2; pipe.position.set(dir * 3.25, 0.38, cz);
+        root.add(pipe); this.fadeBefore.push({ obj: pipe, sceneKey: key });
+      });
+      // ржавая урна и старые трубчатые барьеры
+      const rBin = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.78, 10), stdMat("#6d5e4e", 0.86, 0.3));
+      rBin.position.set(dir * 8.4, 1.24, dir < 0 ? 3.2 : -8.5);
+      root.add(rBin); this.fadeBefore.push({ obj: rBin, sceneKey: key });
+      // постоянные деревья у фасадов домов (район не лысый при 0%)
+      [-48, -36, -24, -12, 0, 12].forEach((tz, ti) => {
+        root.add(this.makePermanentTree(dir * 16.5, 0.8, tz, 6.2 + (ti % 3) * 0.7, ti % 2 === 0 ? "treeC1" : "birch1", key, tz * 0.3));
+      });
+    });
+    [[-11.2, 6.5, 0.05], [-11.2, 1.2, -0.04], [11.2, 8.2, Math.PI], [11.2, -5.2, Math.PI - 0.06]].forEach(([cx, cz, ry], ci) => {
+      const car = this.placeModel(ci % 2 === 0 ? "sedan" : "suv", { x: cx, y: 0.82, z: cz, height: 1.48, ry });
+      if (car) { root.add(car); this.fadeBefore.push({ obj: car, sceneKey: key }); }
     });
 
     const riverMat = stdMat("#1e9bc4", 0.12, 0.26, { transparent: true, opacity: 0.9, emissive: "#0a4b63", emissiveIntensity: 0.18 });
@@ -1444,29 +1662,89 @@ class AlmatyDiorama {
     const bare = new THREE.Mesh(new THREE.BoxGeometry(44, 0.1, 34), new THREE.MeshStandardMaterial({ map: this.tex.barren, roughness: 0.96 }));
     bare.position.set(1.5, 0.0, 1.5); bare.receiveShadow = true; root.add(bare);
 
+    // постоянное городское окружение (дома, тротуар, бордюр и взрослые деревья — видны и в 0%, и в 100%)
     const stRoad = new THREE.Mesh(new THREE.BoxGeometry(180, 0.08, 10.5), this.pbrMat("asphalt", "#3d4042", { normalScale: 0.7 }));
     stRoad.position.set(0, -0.01, 22.8); stRoad.receiveShadow = true; root.add(stRoad);
     for (let dx = -84; dx <= 84; dx += 6) {
       const dash = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.02, 0.15), stdMat("#eceae2", 0.85));
       dash.position.set(dx, 0.04, 22.8); root.add(dash);
     }
+    const ecoWalk = new THREE.Mesh(new THREE.BoxGeometry(180, 0.16, 2.8), stdMat("#b9b3a7", 0.92));
+    ecoWalk.position.set(0, 0.02, 16.8); ecoWalk.receiveShadow = true; root.add(ecoWalk);
+    const ecoCurb = new THREE.Mesh(new THREE.BoxGeometry(180, 0.2, 0.22), stdMat("#8d887e", 0.9));
+    ecoCurb.position.set(0, 0.06, 18.2); root.add(ecoCurb);
 
-    // до (fadeBefore): пустая пыльная парковка со старыми машинами
+    // соседние алматинские дома слева и сзади (квартал не висит в пустоте!)
+    root.add(this.makeAlmatyBlock({ x: -26, z: -8, w: 13, h: 15, d: 14, variant: "panel5", castShadow: true, balconies: true }));
+    root.add(this.makeAlmatyBlock({ x: -4, z: -26, w: 22, h: 18, d: 9.5, variant: "tower9sage", castShadow: true, balconies: true }));
+    [[-34, 15.6, 6.2, "treeC1"], [-22, 15.6, 5.8, "birch1"], [24, 15.6, 6.4, "pine1"],
+     [34, 15.6, 6.0, "treeC2"], [-20, -21, 6.6, "pine2"], [22, -21, 6.3, "birch2"]].forEach(([tx, tz, th, tv], i) => {
+      root.add(this.makePermanentTree(tx, 0.06, tz, th, tv, key, i * 0.9));
+    });
+
+    // до (fadeBefore): плотная реальная алматинская застройка ДО реконструкции
+    // 1) Старая 1-этажная бежевая пристройка-котельная / ТП на месте будущего биокупола (как в before_dome.jpg)
+    const oldAnnex = new THREE.Group();
+    oldAnnex.position.set(-5.2, 0.05, -4.6);
+    const axBody = new THREE.Mesh(new THREE.BoxGeometry(11.4, 4.1, 7.2), stdMat("#c9beab", 0.94));
+    axBody.position.y = 2.05; axBody.castShadow = true; axBody.receiveShadow = true; oldAnnex.add(axBody);
+    const axRoof = new THREE.Mesh(new THREE.BoxGeometry(11.8, 0.34, 7.6), stdMat("#4e4d49", 0.95));
+    axRoof.position.y = 4.22; axRoof.castShadow = true; oldAnnex.add(axRoof);
+    const axDoor = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.7, 0.14), stdMat("#4d5355", 0.72, 0.35));
+    axDoor.position.set(-2.4, 1.35, 3.62); oldAnnex.add(axDoor);
+    const axWin = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.15, 0.12), stdMat("#3a4b52", 0.3, 0.45));
+    axWin.position.set(2.4, 2.55, 3.62); oldAnnex.add(axWin);
+    [[-3.6, -1.2], [2.2, 0.8]].forEach(([vx, vz]) => {
+      const vent = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.72, 0.95), stdMat("#8f918d", 0.8, 0.3));
+      vent.position.set(vx, 4.72, vz); oldAnnex.add(vent);
+    });
+    root.add(oldAnnex);
+    this.fadeBefore.push({ obj: oldAnnex, sceneKey: key, mode: "scaleY" });
+
+    // бетонный забор ПО-2 вдоль старой парковки
+    if (!this.tex.fencePO2) this.tex.fencePO2 = makeFenceTex();
+    const fenceMat = stdMat("#ffffff", 0.94, 0.02, { map: this.tex.fencePO2 });
+    const oldFenceGrp = new THREE.Group();
+    oldFenceGrp.position.set(-5.2, 0.04, -10.8);
+    const oldFence = new THREE.Mesh(new THREE.BoxGeometry(16, 2.1, 0.22), fenceMat);
+    oldFence.position.y = 1.05; oldFence.castShadow = true; oldFenceGrp.add(oldFence);
+    root.add(oldFenceGrp); this.fadeBefore.push({ obj: oldFenceGrp, sceneKey: key, mode: "scaleY" });
+
+    // 2) Асфальтовая парковка с разметкой, шлагбаумом и 5 машинами перед пристройкой
+    root.add(this.makeParkingLotMarkings(-5.2, 2.8, 15.6, 5.4, 5, 0, key));
     [
-      ["sedan", -9.5, 5.2, 0.1],
-      ["suv",   -3.8, -1.5, -0.25],
-      ["taxi",   6.5, 7.2, 2.8],
-      ["sedan",  1.2, 8.8, 0.05]
+      ["sedan", -11.4, 2.8, 0.02],
+      ["suv",    -8.3, 2.8, -0.02],
+      ["taxi",   -5.2, 2.8, 0.01],
+      ["sedan",  -2.1, 2.8, -0.03],
+      ["suv",     1.0, 2.8, 0.02]
     ].forEach(([ck, x, z, ry]) => {
-      const car = this.placeModel(ck, { x, y: 0.05, z, height: 1.48, ry });
+      const car = this.placeModel(ck, { x, y: 0.08, z, height: 1.48, ry });
       if (car) { root.add(car); this.fadeBefore.push({ obj: car, sceneKey: key }); }
     });
-    for (let i = 0; i < 6; i++) {
-      const rk = this.placeModel(i % 2 === 0 ? "rockQ1" : "rockQ2", {
-        x: -10 + i * 3.8, y: 0.05, z: -6 + ((i * 5) % 8), height: 0.34, ry: i * 1.1, tint: "#a89f93"
-      });
-      if (rk) { root.add(rk); this.fadeBefore.push({ obj: rk, sceneKey: key }); }
-    }
+    // шлагбаум на въезде
+    const barrier = new THREE.Group();
+    barrier.position.set(2.9, 0.05, 5.4);
+    const bBox = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.05, 0.35), stdMat("#c9892a", 0.72));
+    bBox.position.y = 0.52; barrier.add(bBox);
+    const bArm = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 0.08), stdMat("#eceae2", 0.6));
+    bArm.position.set(-1.6, 0.92, 0); barrier.add(bArm);
+    root.add(barrier); this.fadeBefore.push({ obj: barrier, sceneKey: key });
+
+    // 3) На месте будущей зимней теплицы — ряд из 3 металлических гаражей + переполненная мусорка
+    root.add(this.makeMetalGarage(6.8, 6.2, 0, key, "#7c827e"));
+    root.add(this.makeMetalGarage(10.5, 6.2, 0, key, "#8a8072"));
+    root.add(this.makeMetalGarage(14.2, 6.2, 0, key, "#6f7775"));
+    root.add(this.makeOldDumpster(17.8, 8.2, -0.2, key));
+
+    // 4) На месте будущего террасного резервуара — сухая бурая земля, лужа и треснувший асфальт (как в before_reservoir.jpg)
+    root.add(this.makeDryGrassPatch(-5.2, 9.8, 14.8, 7.6, key));
+    const oldResWalk = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.05, 2.0), stdMat("#5a5b58", 0.95, 0, { transparent: true, opacity: 0.92 }));
+    oldResWalk.position.set(-5.2, 0.06, 14.3); root.add(oldResWalk);
+    this.fadeBefore.push({ obj: oldResWalk, sceneKey: key, mode: "opacity" });
+    const puddle = new THREE.Mesh(new THREE.CircleGeometry(1.7, 16), stdMat("#6b7c82", 0.18, 0.25, { transparent: true, opacity: 0.72 }));
+    puddle.rotation.x = -Math.PI / 2; puddle.scale.set(1.5, 0.75, 1); puddle.position.set(-6.4, 0.072, 10.6);
+    root.add(puddle); this.fadeBefore.push({ obj: puddle, sceneKey: key, mode: "opacity" });
 
     // после: единое мощеное эко-пространство
     const plaza = new THREE.Mesh(new THREE.BoxGeometry(40, 0.14, 30), cobMat);
@@ -1506,12 +1784,12 @@ class AlmatyDiorama {
     poolWater.position.y = 1.98; domeGrp.add(poolWater);
     this.waterMeshes.push({ mesh: poolWater, sceneKey: key, baseY: 1.98 });
 
-    // внутренние CC0 деревья и папоротники (видны сквозь стекло)
+    // внутренние CC0 деревья и папоротники (строго внутри купола, без вылета крон сквозь стекло)
     [
-      [-3.5, -2.1, 4.9, "pine1", 0.3], [3.6, -2.0, 4.6, "treeC1", 1.2],
-      [-3.4, 2.5, 4.4, "birch1", 2.0], [3.3, 2.4, 4.5, "treeC2", 0.7],
-      [0.1, -4.1, 5.1, "treeC3", 1.8], [-5.2, 0.2, 3.8, "birch2", 0.5],
-      [5.1, 0.3, 3.9, "pine2", 2.2]
+      [-3.5, -2.1, 4.0, "pine1", 0.3], [3.6, -2.0, 3.8, "treeC1", 1.2],
+      [-3.4, 2.5, 3.6, "birch1", 2.0], [3.3, 2.4, 3.7, "treeC2", 0.7],
+      [0.1, -4.1, 4.0, "treeC3", 1.8], [-5.2, 0.2, 3.2, "birch2", 0.5],
+      [5.1, 0.3, 3.3, "pine2", 2.2]
     ].forEach(([tx, tz, th, tk, ry]) => {
       const tr = this.placeModel(tk, { x: tx, y: 1.45, z: tz, height: th, ry });
       if (tr) domeGrp.add(tr);
@@ -1760,8 +2038,24 @@ class AlmatyDiorama {
     this.fadeBefore.forEach((item) => {
       if (item.sceneKey !== key) return;
       const f = 1 - smoothstep(0.05, 0.55, t);
-      item.obj.visible = f > 0.02;
-      item.obj.scale.setScalar(Math.max(0.001, 0.65 + 0.35 * f));
+      if (item.mode === "opacity") {
+        item.obj.visible = f > 0.02;
+        item.obj.scale.set(1, 1, 1);
+        const setOp = (m) => {
+          if (!m.material) return;
+          m.material.transparent = true;
+          if (m.userData.baseOp === undefined) m.userData.baseOp = m.material.opacity ?? 1;
+          m.material.opacity = m.userData.baseOp * f;
+        };
+        if (item.obj.isMesh) setOp(item.obj);
+        else item.obj.traverse((o) => { if (o.isMesh) setOp(o); });
+      } else if (item.mode === "scaleY") {
+        item.obj.visible = f > 0.02;
+        item.obj.scale.set(1, Math.max(0.001, f), 1);
+      } else {
+        item.obj.visible = f > 0.02;
+        item.obj.scale.setScalar(Math.max(0.001, 0.65 + 0.35 * f));
+      }
     });
     this.growables.forEach((item) => {
       if (item.sceneKey !== key) return;
