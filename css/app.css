@@ -721,7 +721,7 @@ button:focus-visible, input:focus-visible {
 .stage-top-left {
   position: absolute;
   top: 12px; left: 12px;
-  display: flex; flex-wrap: wrap; gap: 4px;
+  display: flex; flex-wrap: wrap; max-width: calc(100% - 24px); gap: 4px;
   padding: 4px;
   border-radius: var(--r-md);
   background: var(--surface);
@@ -832,7 +832,7 @@ button:focus-visible, input:focus-visible {
 .fallback-note { font-size: 13px; color: var(--ink-2); max-width: 400px; }
 
 /* до/после слайдер */
-.ba-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.ba-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
 .ba-tab {
   padding: 14px 16px;
   border-radius: var(--r-lg);
@@ -1286,6 +1286,9 @@ button:focus-visible, input:focus-visible {
   color: var(--ink);
 }
 .ref-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: auto;
   padding-top: 4px;
 }
@@ -1444,4 +1447,23 @@ button:focus-visible, input:focus-visible {
   .quick-sites { display: none; }
   .detail-drawer { left: 10px; right: 10px; width: auto; top: auto; bottom: 80px; max-height: 62%; }
   .qr-card { flex-direction: column; align-items: flex-start; }
+  .stage-top-left {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(100% - 24px);
+    box-sizing: border-box;
+    gap: 4px;
+  }
+  .stage-chip {
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+    height: 26px;
+    padding: 0 7px;
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stage-chip kbd { display: none; }
 }

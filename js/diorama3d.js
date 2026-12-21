@@ -65,6 +65,27 @@ const SCENE_META = {
       entry:    { pos: [2, 6, 36], target: [0, 2.0, -18] },
       top:      { pos: [0.1, 68, 14], target: [0, 0, -6] }
     }
+  },
+  ecohub: {
+    title: "«4 маусым» эко-орталығы",
+    sub: "Биокүмбез · Шатыр бағы · Жылыжай · Қар-жаңбыр резервуары",
+    tempBefore: 42.8,
+    tempAfter: 33.2,
+    airDelta: "ауа −3,4 °C",
+    canopyAfter: 52,
+    scope: "4 маусым · 2029–2035",
+    features: [
+      "Jewel Changi үлгісіндегі шыны биокүмбез және орталық Rain Vortex су ағыны",
+      "Алматы көпқабатты үйінің шатырындағы жасыл бақша, ағаш жәшіктер мен пергола",
+      "−20 °C аязда жұмыс істейтін қалалық қысқы жылыжай (көшет өсіру)",
+      "Жаңбыр мен еріген қар суын жинайтын террасалы алаң және жерасты резервуар кесіндісі",
+      "Тұйық су циклі: резервуар → тамшылатып суару → шатыр бағы мен жылыжай"
+    ],
+    cam: {
+      overview: { pos: [30, 20, 38], target: [0.8, 3.2, 1.0] },
+      entry:    { pos: [-4, 5.2, 24], target: [-2, 3.0, 2] },
+      top:      { pos: [0.5, 44, 16], target: [0, 1.0, 0] }
+    }
   }
 };
 
@@ -336,6 +357,8 @@ class AlmatyDiorama {
     this.lamps = [];
     this.waterMeshes = [];
     this.mistGroup = null;
+    this.vortexGroup = null;
+    this.ecohubGlowMats = [];
     this.movingBus = null;
     this.movingCars = [];
     this.camLerp = null;
@@ -438,6 +461,7 @@ class AlmatyDiorama {
         this.sceneGroups.pocket = this.buildPocketPark();
         this.sceneGroups.busstop = this.buildBusStop();
         this.sceneGroups.corridor = this.buildCorridor();
+        this.sceneGroups.ecohub = this.buildEcoHub();
         Object.values(this.sceneGroups).forEach((g) => this.scene.add(g));
 
         this.assetsReady = true;
@@ -762,7 +786,7 @@ class AlmatyDiorama {
     return bus;
   }
 
-  makeAlmatyBlock({ x, z, w, h, d, variant = "panel5", castShadow = false, shopfront = false, balconies = false }) {
+  makeAlmatyBlock({ x, z, w, h, d, variant = "panel5", castShadow = false, shopfront = false, balconies = false, greenRoof = false, sceneKey = null }) {
     if (!this.facadeMats) {
       const p5 = makeAlmatyFacadeTex("panel5");
       const t9 = makeAlmatyFacadeTex("tower9");
@@ -783,10 +807,10 @@ class AlmatyDiorama {
     const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), this.facadeMats[variant] || this.facadeMats.panel5);
     body.position.y = h / 2; body.castShadow = castShadow; body.receiveShadow = true; g.add(body);
     const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.44, 0.42, d + 0.44), stdMat(variant === "glass20" ? "#3b4952" : "#54524c", 0.88));
-    roof.position.y = h + 0.2; g.add(roof);
+    roof.position.y = h + 0.2; roof.receiveShadow = true; g.add(roof);
 
     // машинное отделение и вентиляция на крыше как на настоящих домах
-    if (h >= 14 && variant !== "glass20") {
+    if (h >= 14 && variant !== "glass20" && !greenRoof) {
       const pent = new THREE.Mesh(new THREE.BoxGeometry(Math.min(3.8, w * 0.24), 1.4, Math.min(2.8, d * 0.32)), stdMat("#b2afa6", 0.82));
       pent.position.set(-w * 0.18, h + 1.0, 0); g.add(pent);
     }
@@ -811,6 +835,69 @@ class AlmatyDiorama {
       sf.position.set(0, 1.48, d / 2 + 0.05); g.add(sf);
       const awn = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.15, 1.15), stdMat("#1b5e43", 0.75));
       awn.position.set(0, 2.94, d / 2 + 0.52); g.add(awn);
+    }
+    // зеленая крыша (седум, деревянные грядки, пергола, стекло-ограждение)
+    if (greenRoof) {
+      const rGrp = new THREE.Group();
+      rGrp.position.y = h + 0.42;
+      const rw = w - 0.5;
+      const rd = d - 0.5;
+      const sedumMat = new THREE.MeshStandardMaterial({ map: this.tex.sedum, roughness: 0.94 });
+      const turf = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.16, rd), sedumMat);
+      turf.position.y = 0.08; turf.receiveShadow = true; rGrp.add(turf);
+
+      const oakMat = this.pbrMat("oak", "#a47e56", { normalScale: 0.65 });
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(rw * 0.48, 0.2, rd * 0.68), oakMat);
+      deck.position.set(rw * 0.18, 0.12, 0.1); deck.receiveShadow = true; rGrp.add(deck);
+
+      // стеклянный бортик безопасности по периметру
+      const railGlass = stdMat("#cfe4ea", 0.14, 0.3, { transparent: true, opacity: 0.38, depthWrite: false });
+      const railCap = stdMat("#222825", 0.45, 0.55);
+      [[0, rd / 2, rw, 0.06], [0, -rd / 2, rw, 0.06], [-rw / 2, 0, 0.06, rd], [rw / 2, 0, 0.06, rd]].forEach(([px, pz, gw, gd]) => {
+        const gp = new THREE.Mesh(new THREE.BoxGeometry(gw, 0.92, gd), railGlass);
+        gp.position.set(px, 0.46, pz); rGrp.add(gp);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(gw + 0.04, 0.07, gd + 0.04), railCap);
+        cap.position.set(px, 0.94, pz); rGrp.add(cap);
+      });
+
+      // деревянные высокие грядки с зеленью
+      [-rd * 0.24, rd * 0.22].forEach((bz, bi) => {
+        const bed = new THREE.Mesh(new THREE.BoxGeometry(rw * 0.36, 0.52, Math.max(1.2, rd * 0.24)), oakMat);
+        bed.position.set(-rw * 0.24, 0.3, bz); bed.castShadow = true; bed.receiveShadow = true; rGrp.add(bed);
+        const soil = new THREE.Mesh(new THREE.BoxGeometry(rw * 0.33, 0.08, Math.max(1.0, rd * 0.2)), stdMat("#4e3e2d", 0.96));
+        soil.position.set(-rw * 0.24, 0.54, bz); rGrp.add(soil);
+        [-rw * 0.34, -rw * 0.24, -rw * 0.14].forEach((sx, si) => {
+          const sh = this.placeModel(si % 2 === 0 ? "bush1" : "bush2", { x: sx, y: 0.55, z: bz, height: 0.72 + (bi % 2) * 0.18, ry: si * 1.3 + bi });
+          if (sh) rGrp.add(sh);
+        });
+      });
+
+      // компактная пергола на деревянной террасе
+      const pgW = Math.min(4.8, rw * 0.4);
+      const pgD = Math.min(3.4, rd * 0.46);
+      const pgX = rw * 0.18;
+      [[-pgW / 2, -pgD / 2], [pgW / 2, -pgD / 2], [-pgW / 2, pgD / 2], [pgW / 2, pgD / 2]].forEach(([px, pz]) => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.35, 0.14), railCap);
+        post.position.set(pgX + px, 1.36, pz); post.castShadow = true; rGrp.add(post);
+      });
+      for (let sx = -pgW / 2; sx <= pgW / 2 + 0.01; sx += 0.52) {
+        const slat = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, pgD + 0.35), oakMat);
+        slat.position.set(pgX + sx, 2.58, 0); slat.castShadow = true; rGrp.add(slat);
+      }
+
+      // 2 декоративных деревца в кадках
+      const potX = [pgX - pgW * 0.42, pgX + pgW * 0.42];
+      potX.forEach((px, pi) => {
+        const pot = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.62, 0.82), stdMat("#5c5a54", 0.86));
+        pot.position.set(px, 0.46, rd * 0.32); pot.castShadow = true; rGrp.add(pot);
+        const tr = this.placeModel(pi === 0 ? "treeC3" : "birch1", { x: px, y: 0.72, z: rd * 0.32, height: 2.3, ry: pi * 1.6 });
+        if (tr) rGrp.add(tr);
+      });
+
+      g.add(rGrp);
+      if (sceneKey) {
+        this.growables.push({ obj: rGrp, sceneKey, start: 0.20, end: 0.78, mode: "scaleY" });
+      }
     }
     return g;
   }
@@ -905,8 +992,8 @@ class AlmatyDiorama {
       dash.position.set(dx, 0.04, 21.5); root.add(dash);
     }
 
-    // настоящие алматинские дома вокруг двора (панельки + 9-этажка + 3D балконы + вывески)
-    root.add(this.makeAlmatyBlock({ x: -19, z: -18, w: 20, h: 15, d: 8.5, variant: "panel5warm", castShadow: true, balconies: true, shopfront: true }));
+    // настоящие алматинские дома вокруг двора (панельки + 9-этажка + 3D балконы + вывески + шатыр бағы)
+    root.add(this.makeAlmatyBlock({ x: -19, z: -18, w: 20, h: 15, d: 8.5, variant: "panel5warm", castShadow: true, balconies: true, shopfront: true, greenRoof: true, sceneKey: key }));
     root.add(this.makeAlmatyBlock({ x: 16, z: -19, w: 20, h: 24, d: 9.0, variant: "tower9sage", castShadow: true, balconies: true, shopfront: true }));
     root.add(this.makeAlmatyBlock({ x: -34, z: -2, w: 12, h: 14, d: 16, variant: "panel5", castShadow: true }));
     root.add(this.makeAlmatyBlock({ x: 34, z: -2, w: 12, h: 18, d: 16, variant: "modern14", castShadow: true }));
@@ -1072,8 +1159,8 @@ class AlmatyDiorama {
     tactile.position.set(0, 0.14, -0.35); root.add(tactile);
     this.growables.push({ obj: tactile, sceneKey: key, start: 0.2, end: 0.65, mode: "opacity" });
 
-    // алматинские дома вдоль магистрали (балконы + вывески + вертикальный бақ)
-    root.add(this.makeAlmatyBlock({ x: -16, z: -18, w: 22, h: 15.5, d: 9.0, variant: "panel5warm", castShadow: true, balconies: true, shopfront: true }));
+    // алматинские дома вдоль магистрали (балконы + вывески + вертикальный бақ + шатыр бағы)
+    root.add(this.makeAlmatyBlock({ x: -16, z: -18, w: 22, h: 15.5, d: 9.0, variant: "panel5warm", castShadow: true, balconies: true, shopfront: true, greenRoof: true, sceneKey: key }));
     root.add(this.makeAlmatyBlock({ x: 16, z: -18, w: 22, h: 24, d: 9.5, variant: "tower9sage", castShadow: true, balconies: true, shopfront: true }));
     root.add(this.makeAlmatyBlock({ x: -46, z: -18, w: 22, h: 16, d: 9.0, variant: "modern14", castShadow: false, shopfront: true }));
     root.add(this.makeAlmatyBlock({ x: 46, z: -18, w: 22, h: 15.5, d: 9.0, variant: "panel5", castShadow: false }));
@@ -1341,6 +1428,316 @@ class AlmatyDiorama {
     return root;
   }
 
+  // сцена 4: «4 маусым» эко-орталығы (биокупол + крыша-сад + зимняя теплица + резервуар)
+  buildEcoHub() {
+    const key = "ecohub";
+    const root = new THREE.Group();
+
+    this.addAlmatyCityRing(root, "pocket");
+
+    const cobMat = this.pbrMat("cobble", "#cac4b8", { normalScale: 0.85 });
+    const oakMat = this.pbrMat("oak", "#a7825a", { normalScale: 0.7 });
+    const steelMat = stdMat("#222825", 0.42, 0.62);
+    const stoneMat = stdMat("#b9b5ab", 0.88, 0.04);
+
+    // основание квартала 42×32 м + улица спереди
+    const bare = new THREE.Mesh(new THREE.BoxGeometry(44, 0.1, 34), new THREE.MeshStandardMaterial({ map: this.tex.barren, roughness: 0.96 }));
+    bare.position.set(1.5, 0.0, 1.5); bare.receiveShadow = true; root.add(bare);
+
+    const stRoad = new THREE.Mesh(new THREE.BoxGeometry(180, 0.08, 10.5), this.pbrMat("asphalt", "#3d4042", { normalScale: 0.7 }));
+    stRoad.position.set(0, -0.01, 22.8); stRoad.receiveShadow = true; root.add(stRoad);
+    for (let dx = -84; dx <= 84; dx += 6) {
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.02, 0.15), stdMat("#eceae2", 0.85));
+      dash.position.set(dx, 0.04, 22.8); root.add(dash);
+    }
+
+    // до (fadeBefore): пустая пыльная парковка со старыми машинами
+    [
+      ["sedan", -9.5, 5.2, 0.1],
+      ["suv",   -3.8, -1.5, -0.25],
+      ["taxi",   6.5, 7.2, 2.8],
+      ["sedan",  1.2, 8.8, 0.05]
+    ].forEach(([ck, x, z, ry]) => {
+      const car = this.placeModel(ck, { x, y: 0.05, z, height: 1.48, ry });
+      if (car) { root.add(car); this.fadeBefore.push({ obj: car, sceneKey: key }); }
+    });
+    for (let i = 0; i < 6; i++) {
+      const rk = this.placeModel(i % 2 === 0 ? "rockQ1" : "rockQ2", {
+        x: -10 + i * 3.8, y: 0.05, z: -6 + ((i * 5) % 8), height: 0.34, ry: i * 1.1, tint: "#a89f93"
+      });
+      if (rk) { root.add(rk); this.fadeBefore.push({ obj: rk, sceneKey: key }); }
+    }
+
+    // после: единое мощеное эко-пространство
+    const plaza = new THREE.Mesh(new THREE.BoxGeometry(40, 0.14, 30), cobMat);
+    plaza.position.set(1.5, 0.07, 1.5); plaza.receiveShadow = true; root.add(plaza);
+    this.growables.push({ obj: plaza, sceneKey: key, start: 0.02, end: 0.42, mode: "opacity" });
+
+    // A) Алматинский 5-этажный дом с садом на крыше (x=11.5, z=-4.5)
+    root.add(this.makeAlmatyBlock({
+      x: 11.5, z: -4.5, w: 13.5, h: 11.2, d: 9.5,
+      variant: "panel5warm", castShadow: true, balconies: true, shopfront: true,
+      greenRoof: true, sceneKey: key
+    }));
+    // вертикальный живой фасад на торце дома к куполу
+    root.add(this.makeLivingWallPanel(6.2, 8.6, 4.62, 5.8, -4.5, -Math.PI / 2, key));
+
+    // B) Тороидальный стеклянный биокупол (стиль Jewel Changi, x=-5.2, z=-3.2)
+    const domeGrp = new THREE.Group();
+    domeGrp.position.set(-5.2, 0.14, -3.2);
+
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 8.85, 0.36, 40), stoneMat);
+    plinth.position.y = 0.18; plinth.receiveShadow = true; domeGrp.add(plinth);
+    const rimRing = new THREE.Mesh(new THREE.TorusGeometry(8.15, 0.24, 12, 48), steelMat);
+    rimRing.rotation.x = Math.PI / 2; rimRing.position.y = 0.42; domeGrp.add(rimRing);
+
+    // внутренние террасы и почва под деревья
+    const t1 = new THREE.Mesh(new THREE.CylinderGeometry(7.6, 7.8, 0.45, 36), stdMat("#5e7b52", 0.92));
+    t1.position.y = 0.45; t1.receiveShadow = true; domeGrp.add(t1);
+    const t2 = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.9, 1.05, 32), stoneMat);
+    t2.position.y = 0.9; t2.receiveShadow = true; domeGrp.add(t2);
+    const t2Grass = new THREE.Mesh(new THREE.CylinderGeometry(5.45, 5.45, 0.12, 32), stdMat("#4d7548", 0.92));
+    t2Grass.position.y = 1.44; domeGrp.add(t2Grass);
+
+    // чаша центрального водопада Rain Vortex
+    const poolWall = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.55, 0.65, 28), stoneMat);
+    poolWall.position.y = 1.65; domeGrp.add(poolWall);
+    const poolWater = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.12, 28), stdMat("#228cb0", 0.12, 0.3, { transparent: true, opacity: 0.88 }));
+    poolWater.position.y = 1.98; domeGrp.add(poolWater);
+    this.waterMeshes.push({ mesh: poolWater, sceneKey: key, baseY: 1.98 });
+
+    // внутренние CC0 деревья и папоротники (видны сквозь стекло)
+    [
+      [-3.5, -2.1, 4.9, "pine1", 0.3], [3.6, -2.0, 4.6, "treeC1", 1.2],
+      [-3.4, 2.5, 4.4, "birch1", 2.0], [3.3, 2.4, 4.5, "treeC2", 0.7],
+      [0.1, -4.1, 5.1, "treeC3", 1.8], [-5.2, 0.2, 3.8, "birch2", 0.5],
+      [5.1, 0.3, 3.9, "pine2", 2.2]
+    ].forEach(([tx, tz, th, tk, ry]) => {
+      const tr = this.placeModel(tk, { x: tx, y: 1.45, z: tz, height: th, ry });
+      if (tr) domeGrp.add(tr);
+    });
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const r = 6.3 + (i % 2) * 0.45;
+      const fk = i % 3 === 0 ? "fern" : (i % 3 === 1 ? "bush1" : "sorrel");
+      const fl = this.placeModel(fk, { x: Math.cos(a) * r, y: 0.65, z: Math.sin(a) * r, height: 0.95, ry: a });
+      if (fl) domeGrp.add(fl);
+    }
+
+    // тороидальный стеклянный купол + металлические диагрид-арки + верхний окулус
+    const domeShellGeo = new THREE.SphereGeometry(8.1, 32, 16, 0, Math.PI * 2, 0.14, Math.PI * 0.44);
+    domeShellGeo.scale(1, 0.92, 1);
+    const domeGlassMat = stdMat("#cfe8f0", 0.1, 0.28, { transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide });
+    const domeGlass = new THREE.Mesh(domeShellGeo, domeGlassMat);
+    domeGlass.position.y = 0.42; domeGrp.add(domeGlass);
+
+    // верхний окулус
+    const oculus = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.18, 12, 32), steelMat);
+    oculus.rotation.x = Math.PI / 2; oculus.position.y = 7.72; domeGrp.add(oculus);
+
+    // меридиональные стальные арки и горизонтальные кольца
+    for (let i = 0; i < 10; i++) {
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(8.12, 0.085, 6, 32, Math.PI * 0.88), steelMat);
+      arch.rotation.y = (i / 10) * Math.PI;
+      arch.rotation.z = Math.PI * 0.06;
+      arch.scale.set(1, 0.92, 1);
+      arch.position.y = 0.42;
+      arch.castShadow = true;
+      domeGrp.add(arch);
+    }
+    [0.32, 0.56, 0.78].forEach((f) => {
+      const r = Math.cos(f * Math.PI * 0.48) * 8.1;
+      const y = Math.sin(f * Math.PI * 0.48) * 8.1 * 0.92 + 0.42;
+      const lat = new THREE.Mesh(new THREE.TorusGeometry(r, 0.065, 6, 40), steelMat);
+      lat.rotation.x = Math.PI / 2; lat.position.y = y; domeGrp.add(lat);
+    });
+
+    // входной портал со стороны площади
+    const portal = new THREE.Mesh(new THREE.BoxGeometry(3.8, 3.0, 1.8), steelMat);
+    portal.position.set(0, 1.8, 7.6); domeGrp.add(portal);
+    const portalGlass = new THREE.Mesh(new THREE.BoxGeometry(3.1, 2.55, 1.9), stdMat("#9ec8d8", 0.1, 0.4, { transparent: true, opacity: 0.48 }));
+    portalGlass.position.set(0, 1.68, 7.6); domeGrp.add(portalGlass);
+
+    // центральный анимированный водопад Rain Vortex
+    const vortexGroup = new THREE.Group();
+    const coreStream = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.62, 0.92, 5.9, 20, 1, true),
+      new THREE.MeshBasicMaterial({ color: "#b8ebfb", transparent: true, opacity: 0.62, side: THREE.DoubleSide, depthWrite: false })
+    );
+    coreStream.position.y = 4.78; vortexGroup.add(coreStream);
+    const ringMat = new THREE.MeshBasicMaterial({ color: "#e8f8ff", transparent: true, opacity: 0.68, depthWrite: false });
+    for (let i = 0; i < 10; i++) {
+      const vr = new THREE.Mesh(new THREE.TorusGeometry(0.82 + (i % 2) * 0.16, 0.068, 6, 20), ringMat);
+      vr.rotation.x = Math.PI / 2;
+      vr.position.y = 7.45 - i * 0.55;
+      vr.userData = { speed: 1.55 + (i % 3) * 0.25, offset: i * 0.1 };
+      vortexGroup.add(vr);
+    }
+    domeGrp.add(vortexGroup);
+    this.vortexGroup = vortexGroup;
+
+    // теплая вечерняя подсветка внутри биокупола
+    const domeGlowMat = new THREE.MeshStandardMaterial({ color: "#fff1cf", emissive: "#ffb357", emissiveIntensity: 0, roughness: 0.3 });
+    const domeGlowRing = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.1, 8, 32), domeGlowMat);
+    domeGlowRing.rotation.x = Math.PI / 2; domeGlowRing.position.y = 2.05; domeGrp.add(domeGlowRing);
+    const domeLight = new THREE.PointLight("#ffd085", 0, 22, 1.4);
+    domeLight.position.set(0, 4.6, 0); domeGrp.add(domeLight);
+    this.lamps.push({ bulbMat: domeGlowMat, light: domeLight, sceneKey: key });
+
+    root.add(domeGrp);
+    this.growables.push({ obj: domeGrp, sceneKey: key, start: 0.10, end: 0.72, mode: "scaleY" });
+
+    // C) Городская зимняя теплица (x=11.0, z=6.8, w=9.8, h=4.4, d=6.2)
+    const gh = new THREE.Group();
+    gh.position.set(11.0, 0.14, 6.8);
+    const gw = 9.8, gd = 6.2, wallH = 2.55, peakH = 4.35;
+
+    const ghBase = new THREE.Mesh(new THREE.BoxGeometry(gw, 0.65, gd), stoneMat);
+    ghBase.position.y = 0.325; ghBase.castShadow = true; ghBase.receiveShadow = true; gh.add(ghBase);
+
+    const ghGlassMat = stdMat("#d8ecf2", 0.1, 0.25, { transparent: true, opacity: 0.36, depthWrite: false, side: THREE.DoubleSide });
+    const ghWalls = new THREE.Mesh(new THREE.BoxGeometry(gw - 0.12, wallH - 0.65, gd - 0.12), ghGlassMat);
+    ghWalls.position.y = 0.65 + (wallH - 0.65) / 2; gh.add(ghWalls);
+
+    // двускатная стеклянная крыша
+    const slopeLen = Math.hypot(gd / 2 + 0.1, peakH - wallH);
+    const slopeAng = Math.atan2(peakH - wallH, gd / 2);
+    [-1, 1].forEach((side) => {
+      const rp = new THREE.Mesh(new THREE.BoxGeometry(gw + 0.08, 0.06, slopeLen), ghGlassMat);
+      rp.position.set(0, wallH + (peakH - wallH) / 2, side * (gd / 4));
+      rp.rotation.x = side * slopeAng;
+      gh.add(rp);
+    });
+    // стальные рамы и конек теплицы
+    const ridge = new THREE.Mesh(new THREE.BoxGeometry(gw + 0.2, 0.12, 0.12), steelMat);
+    ridge.position.y = peakH; gh.add(ridge);
+    for (let i = -2; i <= 2; i++) {
+      const bx = i * (gw / 4.2);
+      [-gd / 2, gd / 2].forEach((bz) => {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.11, wallH, 0.11), steelMat);
+        col.position.set(bx, wallH / 2, bz); col.castShadow = true; gh.add(col);
+      });
+      [-1, 1].forEach((side) => {
+        const raf = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, slopeLen), steelMat);
+        raf.position.set(bx, wallH + (peakH - wallH) / 2, side * (gd / 4));
+        raf.rotation.x = side * slopeAng; gh.add(raf);
+      });
+    }
+    // грядки внутри теплицы
+    [-1.7, 0, 1.7].forEach((bz, bi) => {
+      const bed = new THREE.Mesh(new THREE.BoxGeometry(gw - 1.8, 0.56, 1.05), oakMat);
+      bed.position.set(0, 0.9, bz); bed.castShadow = true; gh.add(bed);
+      for (let rx = -3.1; rx <= 3.1; rx += 1.55) {
+        const pk = (bi + Math.round(rx + 3)) % 2 === 0 ? "fern" : "sorrel";
+        const pl = this.placeModel(pk, { x: rx, y: 1.15, z: bz, height: 0.72, ry: rx + bi });
+        if (pl) gh.add(pl);
+      }
+    });
+    // фитосвет LED на вечернем режиме
+    const ghBulbMat = new THREE.MeshStandardMaterial({ color: "#fff4d9", emissive: "#ffd596", emissiveIntensity: 0, roughness: 0.3 });
+    const ledBar = new THREE.Mesh(new THREE.BoxGeometry(gw - 1.8, 0.08, 0.22), ghBulbMat);
+    ledBar.position.set(0, 3.25, 0); gh.add(ledBar);
+    const ghLight = new THREE.PointLight("#ffe0a8", 0, 16, 1.5);
+    ghLight.position.set(0, 2.9, 0); gh.add(ghLight);
+    this.lamps.push({ bulbMat: ghBulbMat, light: ghLight, sceneKey: key });
+
+    root.add(gh);
+    this.growables.push({ obj: gh, sceneKey: key, start: 0.16, end: 0.76, mode: "scaleY" });
+
+    // D) Террасалы жаңбыр-қар суы резервуары (полая рамка из 4 стенок + видимая вода + разрез)
+    const res = new THREE.Group();
+    res.position.set(-5.2, 0.14, 9.8);
+    const rw = 13.8, rd = 7.4;
+
+    const addRectFrame = (outerW, outerD, thick, h, yCenter, mat) => {
+      const north = new THREE.Mesh(new THREE.BoxGeometry(outerW, h, thick), mat);
+      north.position.set(0, yCenter, -outerD / 2 + thick / 2);
+      north.castShadow = true; north.receiveShadow = true; res.add(north);
+      const south = new THREE.Mesh(new THREE.BoxGeometry(outerW, h, thick), mat);
+      south.position.set(0, yCenter, outerD / 2 - thick / 2);
+      south.castShadow = true; south.receiveShadow = true; res.add(south);
+      const innerD = outerD - thick * 2;
+      const west = new THREE.Mesh(new THREE.BoxGeometry(thick, h, innerD), mat);
+      west.position.set(-outerW / 2 + thick / 2, yCenter, 0);
+      west.castShadow = true; west.receiveShadow = true; res.add(west);
+      const east = new THREE.Mesh(new THREE.BoxGeometry(thick, h, innerD), mat);
+      east.position.set(outerW / 2 - thick / 2, yCenter, 0);
+      east.castShadow = true; east.receiveShadow = true; res.add(east);
+    };
+
+    // гранитный бортик и 2 внутренние террасы (Стиль Benthemplein Water Square)
+    addRectFrame(rw + 1.0, rd + 1.0, 0.72, 0.56, 0.28, stoneMat);
+    addRectFrame(rw - 0.44, rd - 0.44, 0.68, 0.40, 0.20, stdMat("#c8c4ba", 0.88));
+    addRectFrame(rw - 1.80, rd - 1.80, 0.66, 0.26, 0.13, stdMat("#aba79e", 0.90));
+
+    // темное дно бассейна + живая прозрачная вода сверху (четко видна!)
+    const basinFloor = new THREE.Mesh(new THREE.BoxGeometry(rw - 2.9, 0.06, rd - 2.9), stdMat("#1a4d66", 0.75));
+    basinFloor.position.y = 0.06; basinFloor.receiveShadow = true; res.add(basinFloor);
+    const waterMat = stdMat("#2698c4", 0.08, 0.35, { transparent: true, opacity: 0.82 });
+    const basinWater = new THREE.Mesh(new THREE.PlaneGeometry(rw - 3.0, rd - 3.0), waterMat);
+    basinWater.rotation.x = -Math.PI / 2; basinWater.position.y = 0.22; res.add(basinWater);
+    this.waterMeshes.push({ mesh: basinWater, sceneKey: key, baseY: 0.22 });
+
+    // декоративные ступеньки-островки через воду + водоприемные решетки
+    [-2.4, 2.4].forEach((sx) => {
+      const padStone = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.24, 1.15), stdMat("#d8d4ca", 0.85));
+      padStone.position.set(sx, 0.17, 0); padStone.receiveShadow = true; res.add(padStone);
+    });
+    [-4.2, 0, 4.2].forEach((gx) => {
+      const grate = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.06, 0.48), steelMat);
+      grate.position.set(gx, 0.57, -rd / 2 - 0.14); res.add(grate);
+    });
+    // деревянные лавки-ступени на верхнем гранитном бортике
+    [-2.6, 2.6].forEach((bx) => {
+      const edgeSeat = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 0.58), oakMat);
+      edgeSeat.position.set(bx, 0.62, -rd / 2 - 0.14); edgeSeat.castShadow = true; res.add(edgeSeat);
+    });
+
+    // передний стеклянный резервуар-индикатор (показывает накопитель талой/дождевой воды)
+    const cutW = 7.4, cutH = 1.05;
+    const cutBack = new THREE.Mesh(new THREE.BoxGeometry(cutW, cutH, 0.62), steelMat);
+    cutBack.position.set(0, 0.52, rd / 2 + 0.72); cutBack.castShadow = true; res.add(cutBack);
+    const cutWater = new THREE.Mesh(
+      new THREE.BoxGeometry(cutW - 0.28, cutH * 0.72, 0.68),
+      stdMat("#2698c4", 0.1, 0.3, { transparent: true, opacity: 0.86 })
+    );
+    cutWater.position.set(0, 0.42, rd / 2 + 0.72); res.add(cutWater);
+    const cutGlass = new THREE.Mesh(
+      new THREE.BoxGeometry(cutW - 0.16, cutH - 0.12, 0.74),
+      stdMat("#d9eef4", 0.06, 0.35, { transparent: true, opacity: 0.26, depthWrite: false })
+    );
+    cutGlass.position.set(0, 0.52, rd / 2 + 0.73); res.add(cutGlass);
+    // белые риски уровня воды
+    [0.25, 0.5, 0.75].forEach((ry) => {
+      const tick = new THREE.Mesh(new THREE.BoxGeometry(cutW - 0.34, 0.03, 0.76), stdMat("#f4f0e8", 0.5));
+      tick.position.set(0, ry, rd / 2 + 0.74); res.add(tick);
+    });
+
+    // труба капельного полива от резервуара к зимней теплице
+    const pipeMat = stdMat("#2284ae", 0.3, 0.55);
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 10.6, 12), pipeMat);
+    pipe.rotation.z = Math.PI / 2; pipe.position.set(10.8, 0.36, -2.0); res.add(pipe);
+
+    root.add(res);
+    this.growables.push({ obj: res, sceneKey: key, start: 0.14, end: 0.68, mode: "scaleY" });
+
+    // влаголюбивые растения, деревья по краю площади, скамейки и фонари
+    [[-15.2, -9.5, 5.8, "birch1"], [-15.5, 8.8, 5.4, "treeC1"], [18.5, 11.2, 5.6, "pine1"], [3.8, 12.2, 5.1, "treeC2"]].forEach(([tx, tz, th, tk], i) => {
+      root.add(this.makeTree(tx, 0.14, tz, th, tk, key, i * 1.1));
+    });
+    [[-13.0, 9.6, "fern"], [-13.0, 11.4, "sorrel"], [2.6, 9.4, "fern"], [2.6, 11.4, "bush2"], [4.6, 6.2, "flowers"]].forEach(([fx, fz, fk], i) => {
+      root.add(this.makeFlora(fx, 0.14, fz, fk === "flowers" ? 0.52 : 0.85, fk, key, i * 0.9));
+    });
+    root.add(this.makeBench(3.8, 0.14, 3.6, Math.PI / 2, key));
+    root.add(this.makeBench(-13.8, 0.14, 2.2, Math.PI / 2, key));
+    root.add(this.makeEcoBinStation(5.2, 0.14, 12.6, 0, key));
+    [[-14.2, 13.5], [16.5, 13.5], [4.0, 2.0]].forEach(([lx, lz], i) => {
+      root.add(this.makeLamp(lx, 0.14, lz, 3.6, key, i * Math.PI * 0.5));
+    });
+
+    return root;
+  }
+
   setScene(key, resetCam = true) {
     if (!SCENE_META[key]) return;
     this.activeSceneKey = key;
@@ -1385,6 +1782,7 @@ class AlmatyDiorama {
       }
     });
     if (this.mistGroup) this.mistGroup.visible = key === "busstop" && t > 0.45;
+    if (this.vortexGroup) this.vortexGroup.visible = key === "ecohub" && t > 0.45;
   }
 
   loadDuskEnv() {
@@ -1553,6 +1951,14 @@ class AlmatyDiorama {
           const cycle = ((elapsed * p.userData.speed + p.userData.offset) % 1.2) / 1.2;
           p.position.y = p.userData.baseY - cycle * 1.15;
           p.scale.setScalar(0.6 + cycle * 1.1);
+        });
+      }
+      if (this.vortexGroup && this.vortexGroup.visible) {
+        this.vortexGroup.children.forEach((ch) => {
+          if (!ch.userData || typeof ch.userData.speed !== "number") return;
+          const cycle = ((elapsed * ch.userData.speed + ch.userData.offset) % 1.0);
+          ch.position.y = 7.45 - cycle * 5.35;
+          ch.scale.setScalar(0.86 + Math.sin(cycle * Math.PI) * 0.22);
         });
       }
       if (this.movingBus && this.activeSceneKey === "busstop") {

@@ -172,6 +172,18 @@
         whenDiorama((d) => d.setMorph(v));
       });
     });
+
+    document.addEventListener("keydown", (e) => {
+      const view3d = document.getElementById("view-3d");
+      if (!view3d || !view3d.classList.contains("active")) return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      const keyMap = { "1": "pocket", "2": "busstop", "3": "corridor", "4": "ecohub" };
+      const sceneKey = keyMap[e.key];
+      if (!sceneKey) return;
+      document.querySelectorAll("[data-scene]").forEach((b) => b.classList.toggle("active", b.dataset.scene === sceneKey));
+      whenDiorama((d) => d.setScene(sceneKey));
+    });
   }
 
   // слайдер до/после
@@ -242,6 +254,15 @@
   }
 
   function jumpFromBA(baId) {
+    const item = DATA.beforeAfter.find((x) => x.id === baId);
+    if (item && item.mapAction) {
+      if (item.mapAction.type === "park") {
+        jumpToPark(item.mapAction.target);
+      } else {
+        jumpToProposal(item.mapAction.target);
+      }
+      return;
+    }
     const prop = DATA.proposals.find((p) => p.beforeAfterId === baId);
     switchView("map");
     if (prop) setTimeout(() => window.GAAMap.flyToProposal(prop.id), 220);
@@ -479,6 +500,8 @@
               <div class="ref-dl-row"><dt>Жобамен байланысы</dt><dd>${r.projectLink}</dd></div>
             </dl>
             <div class="ref-actions">
+              ${r.dioramaId ? `<button class="btn-primary btn-sm" type="button" onclick="window.GAAApp.openDiorama('${r.dioramaId}')">3D макетте</button>` : ""}
+              ${r.beforeAfterId ? `<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.openBeforeAfter('${r.beforeAfterId}')">Бұрын / Кейін</button>` : ""}
               <button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.${fn}('${r.actionTarget}')">${r.actionLabel}</button>
             </div>
           </div>

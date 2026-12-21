@@ -277,7 +277,7 @@ window.GAA_DATA = {
       residents: "6 200 (500 м) · 8 300 (800 м)",
       beforeAfterId: "sayaly",
       dioramaId: "pocket",
-      photo: "assets/after_pocket_park.jpg?v=20261221f",
+      photo: "assets/after_pocket_park.jpg?v=20261221g",
       note: "Біздің №1 пилоттық жоба. Бос, шаңды жерді көлеңкелі скверге, арықты тамшылатып суаруға, смарт-урна мен инклюзивті ортаға айналдыру."
     },
     {
@@ -309,7 +309,7 @@ window.GAA_DATA = {
       residents: "3 400 жолаушы/күн",
       beforeAfterId: "kalkaman",
       dioramaId: "busstop",
-      photo: "assets/after_green_stop.jpg?v=20261221f",
+      photo: "assets/after_green_stop.jpg?v=20261221g",
       note: "Күн панелі, жасыл төбе (седум), вертикалды өсімдік қабырғасы, LED-жарық және сұрыптау урнасы бар пилоттық аялдама (4 көлеңкелі ағаш және тактильді жолмен бірге)."
     },
     {
@@ -356,7 +356,7 @@ window.GAA_DATA = {
       residents: "95 000 тұрғын",
       beforeAfterId: "corridor",
       dioramaId: "corridor",
-      photo: "assets/after_green_corridor.jpg?v=20261221f",
+      photo: "assets/after_green_corridor.jpg?v=20261221g",
       note: "Сеулдегі Чхонгечхон үлгісімен бетон арнаны табиғи жағалауға, жаяу-вело жолға және салқын тау желі дәлізіне айналдыру."
     },
     {
@@ -386,7 +386,7 @@ window.GAA_DATA = {
       coords: [76.9590, 43.2360],
       cooling: "−3,6 °C",
       residents: "4 100 жолаушы/күн",
-      photo: "assets/after_green_stop.jpg?v=20261221f",
+      photo: "assets/after_green_stop.jpg?v=20261221g",
       note: "Жазғы аптапта жолаушыларды қорғайтын күн-LED жасыл павильоны."
     },
     {
@@ -416,7 +416,7 @@ window.GAA_DATA = {
       coords: [76.9310, 43.2405],
       cooling: "−3,8 °C",
       residents: "5 600 жолаушы/күн",
-      photo: "assets/after_green_stop.jpg?v=20261221f",
+      photo: "assets/after_green_stop.jpg?v=20261221g",
       note: "Ауа тазартатын мүк/седум жабындысы және QR-шағым нүктесі."
     },
     {
@@ -434,7 +434,7 @@ window.GAA_DATA = {
       residents: "4 200 тұрғын",
       beforeAfterId: "greenwall",
       dioramaId: "pocket",
-      photo: "assets/after_green_wall.jpg?v=20261221f",
+      photo: "assets/after_green_wall.jpg?v=20261221g",
       note: "Оңтүстік күнге қараған бос қабырғаға орнатылатын модульдік вертикалды бақ; тамшылатып суару арық суымен қосылады."
     },
     {
@@ -452,7 +452,7 @@ window.GAA_DATA = {
       residents: "6 500 тұрғын/күн",
       beforeAfterId: "greenwall",
       dioramaId: "pocket",
-      photo: "assets/after_green_wall.jpg?v=20261221f",
+      photo: "assets/after_green_wall.jpg?v=20261221g",
       note: "Тығыз салынған орталық көшеде жер алмай, жасыл қабатты тігінен арттыратын пилоттық фасад."
     },
     {
@@ -470,7 +470,7 @@ window.GAA_DATA = {
       residents: "18 000 тұрғын/күн",
       beforeAfterId: "raingarden",
       dioramaId: "pocket",
-      photo: "assets/after_rain_garden.jpg?v=20261221f",
+      photo: "assets/after_rain_garden.jpg?v=20261221g",
       note: "Жол жиегіндегі ашық лайлы жыраны қиыршықты био-арық пен ылғал сүйгіш өсімдіктері бар жаңбыр бағына айналдыру."
     },
     {
@@ -488,7 +488,7 @@ window.GAA_DATA = {
       residents: "9 400 тұрғын",
       beforeAfterId: "raingarden",
       dioramaId: "busstop",
-      photo: "assets/after_rain_garden.jpg?v=20261221f",
+      photo: "assets/after_rain_garden.jpg?v=20261221g",
       note: "Аялдама маңындағы ағаштарды тау мен жаңбыр суымен табиғи суаратын гранит жиекті био-арық."
     },
     {
@@ -506,7 +506,7 @@ window.GAA_DATA = {
       residents: "14 000 келуші/күн",
       beforeAfterId: "ecobins",
       dioramaId: "pocket",
-      photo: "assets/after_eco_bins.jpg?v=20261221f",
+      photo: "assets/after_eco_bins.jpg?v=20261221g",
       note: "Сауалнамада 50% тұрғын атаған қоқыс мәселесін шешетін пластик/қағаз/жалпы бөліп жинау станциясы мен Open Almaty QR."
     },
     {
@@ -524,7 +524,7 @@ window.GAA_DATA = {
       residents: "7 800 келуші/күн",
       beforeAfterId: "ecobins",
       dioramaId: "pocket",
-      photo: "assets/after_eco_bins.jpg?v=20261221f",
+      photo: "assets/after_eco_bins.jpg?v=20261221g",
       note: "Қоқысты бөлек сұрыптау, толу датчигі және жедел кері байланыс QR-белгісі."
     }
   ],
@@ -538,8 +538,8 @@ window.GAA_DATA = {
       district: "Алатау ауданы (қамту: 17,8%)",
       coords: [76.8195, 43.2985],
       dioramaId: "pocket",
-      beforeImg: "assets/before_pocket_park.jpg?v=20261221f",
-      afterImg: "assets/after_pocket_park.jpg?v=20261221f",
+      beforeImg: "assets/before_pocket_park.jpg?v=20261221g",
+      afterImg: "assets/after_pocket_park.jpg?v=20261221g",
       problems: ["Көлеңке жоқ (+42 °C асфальт)", "Шаң мен қоқыс", "Балалар/қарттарға орын жоқ"],
       solutions: [
         "Жергілікті ыстыққа төзімді 28 ағаш (қарағаш, емен, Сиверс алмасы)",
@@ -561,8 +561,8 @@ window.GAA_DATA = {
       district: "Наурызбай ауданы (қамту: 18,4%)",
       coords: [76.7985, 43.2268],
       dioramaId: "busstop",
-      beforeImg: "assets/before_bus_stop.jpg?v=20261221f",
-      afterImg: "assets/after_green_stop.jpg?v=20261221f",
+      beforeImg: "assets/before_bus_stop.jpg?v=20261221g",
+      afterImg: "assets/after_green_stop.jpg?v=20261221g",
       problems: ["Түскі аптапта көлеңке жоқ", "Шыны пана қызады", "Тактильді жол жоқ"],
       solutions: [
         "Седум жасыл төбе және тік (вертикалды) өсімдік қабырғасы",
@@ -584,8 +584,8 @@ window.GAA_DATA = {
       district: "Жетісу / Алмалы (42,3% → 63%)",
       coords: [76.9185, 43.2805],
       dioramaId: "corridor",
-      beforeImg: "assets/before_canal.jpg?v=20261221f",
-      afterImg: "assets/after_green_corridor.jpg?v=20261221f",
+      beforeImg: "assets/before_canal.jpg?v=20261221g",
+      afterImg: "assets/after_green_corridor.jpg?v=20261221g",
       problems: ["Бетон жағалау қызу жинайды", "Көлеңкелі жаяу жол жоқ", "Тау самалы үзілген"],
       solutions: [
         "Тас-террасалы табиғи жағалау және жергілікті қамыс пен бұталар",
@@ -607,8 +607,8 @@ window.GAA_DATA = {
       district: "Алмалы / Наурызбай (био-арық)",
       coords: [76.9348, 43.2590],
       dioramaId: "pocket",
-      beforeImg: "assets/before_rain_garden.jpg?v=20261221f",
-      afterImg: "assets/after_rain_garden.jpg?v=20261221f",
+      beforeImg: "assets/before_rain_garden.jpg?v=20261221g",
+      afterImg: "assets/after_rain_garden.jpg?v=20261221g",
       problems: ["Жол жиегі лай мен шаңға айналған", "Нөсер суы жиналады", "Ағаш тамырына ылғал жетпейді"],
       solutions: [
         "Гранит жиекпен нығайтылған 180 м био-арық және тас бөгеттер",
@@ -630,8 +630,8 @@ window.GAA_DATA = {
       district: "Алмалы / Алатау (тік көгалдандыру)",
       coords: [76.9255, 43.2412],
       dioramaId: "pocket",
-      beforeImg: "assets/before_green_wall.jpg?v=20261221f",
-      afterImg: "assets/after_green_wall.jpg?v=20261221f",
+      beforeImg: "assets/before_green_wall.jpg?v=20261221g",
+      afterImg: "assets/after_green_wall.jpg?v=20261221g",
       problems: ["Оңтүстік қабырға қатты қызады", "Тығыз құрылыста бос жер жоқ", "Көшеде жасыл қабат жетіспейді"],
       solutions: [
         "Болат торлы каркас пен модульдік тірі өсімдік кассеталары",
@@ -653,8 +653,8 @@ window.GAA_DATA = {
       district: "Барлық 8 аудан (n=52: 50% қоқыс шағымы)",
       coords: [76.8655, 43.2435],
       dioramaId: "pocket",
-      beforeImg: "assets/before_eco_bins.jpg?v=20261221f",
-      afterImg: "assets/after_eco_bins.jpg?v=20261221f",
+      beforeImg: "assets/before_eco_bins.jpg?v=20261221g",
+      afterImg: "assets/after_eco_bins.jpg?v=20261221g",
       problems: ["Тот басқан, тасыған ескі урна", "Қоқыс бөлінбейді", "Сауалнамада 50% басты проблема"],
       solutions: [
         "3 секциялы болат станция: ПЛАСТИК · ҚАҒАЗ · ЖАЛПЫ",
@@ -668,6 +668,78 @@ window.GAA_DATA = {
         { v: "2026–2027", l: "I кезең" }
       ],
       note: "Нақты орналасқан жер — Желтоқсан–Әйтеке би, Алматы (Wikimedia Commons, Nikolai Bulykin, CC BY-SA 4.0) → дизайн-концепт"
+    },
+    {
+      id: "rooftop",
+      num: "07 · Green Roof & Greenhouse",
+      title: "Dostyk Plaza · Бос шатыр → Бақша мен қысқы жылыжай",
+      district: "Медеу / Алмалы (жер тапшы тығыз аудандар)",
+      coords: [76.9565, 43.2335],
+      dioramaId: "ecohub",
+      mapAction: { type: "prop", target: "prop_wall_almaly" },
+      beforeImg: "assets/before_rooftop.jpg?v=20261221g",
+      afterImg: "assets/after_rooftop.jpg?v=20261221g",
+      problems: ["Ірі жалпақ шатыр жазда қатты қызады", "Тығыз орталықта жаңа саябаққа жер жоқ", "Қыста ашық көгалдандыру тоқтайды"],
+      solutions: [
+        "Седум жасыл жабын, ағаш жәшіктердегі бұталар мен көпжылдық өсімдіктер",
+        "Жыл бойы жұмыс істейтін шыны-болат қысқы жылыжай (көшет өсіру)",
+        "Ағаш пергола, демалыс орындықтары және қауіпсіз шыны қоршау",
+        "Тамшылатып суаруды жаңбыр мен еріген қар суы резервуарына қосу"
+      ],
+      metrics: [
+        { v: "4 маусым", l: "Жұмыс режимі" },
+        { v: "−20 °C", l: "Қысқы төзімділік" },
+        { v: "2029–2035", l: "Кезең" }
+      ],
+      note: "Нақты орналасқан жер — Dostyk Plaza, Алматы (Wikimedia Commons, Uderbay, CC BY-SA 4.0) → жобалық дизайн-концепт"
+    },
+    {
+      id: "dome",
+      num: "08 · Indoor Botanical Dome",
+      title: "Алматы әуежайы · Бос аумақ → Жабық биокүмбез",
+      district: "Түрксіб / Алатау (Jewel Changi үлгісі)",
+      coords: [76.9125, 43.2015],
+      dioramaId: "ecohub",
+      mapAction: { type: "park", target: "botanical" },
+      beforeImg: "assets/before_dome.jpg?v=20261221g",
+      afterImg: "assets/after_dome.jpg?v=20261221g",
+      problems: ["Қысқы аяз бен түтінде жасыл демалыс жоқ", "Көлік торабы маңында бос бетон қабырғалар", "Қалаға кіреберіс экологиялық бейнесі әлсіз"],
+      solutions: [
+        "Тороидалды шыны-болат ботаникалық атриум (Jewel Changi үлгісі)",
+        "Ішкі көпдеңгейлі жасыл бақша, мәңгі жасыл ағаштар мен ағаш жолдар",
+        "Орталық Rain Vortex жаңбыр суын қайта айналдыратын сарқырама",
+        "Тас төсем, қауіпсіз металл қоршау және қысқы кіру аймағы"
+      ],
+      metrics: [
+        { v: "4 маусым", l: "Ашық атриум" },
+        { v: "Rain Vortex", l: "Су циклі" },
+        { v: "2029–2035", l: "Кезең" }
+      ],
+      note: "Нақты орналасқан жер — Алматы әуежайы (Wikimedia Commons, Matti Blume, CC BY-SA 4.0) → жобалық дизайн-концепт"
+    },
+    {
+      id: "reservoir",
+      num: "09 · Rain & Snowmelt Reservoir",
+      title: "Республика алаңы · Бос жер → Қар-жаңбыр резервуары",
+      district: "Бостандық / Сейфуллин (Benthemplein үлгісі)",
+      coords: [76.9348, 43.2590],
+      dioramaId: "ecohub",
+      mapAction: { type: "prop", target: "prop_rain_seyfullin" },
+      beforeImg: "assets/before_reservoir.jpg?v=20261221g",
+      afterImg: "assets/after_reservoir.jpg?v=20261221g",
+      problems: ["Алаң жиегіндегі қураған бос жер", "Көктемгі қар мен нөсер суы босқа ағады", "Жазғы аптапта ағаш суаруға ылғал жетпейді"],
+      solutions: [
+        "3 сатылы гранит террасалы су жинау алаңы (Benthemplein үлгісі)",
+        "Жол жиегінен су қабылдайтын болат торлар мен тас арналар",
+        "Ылғал сүйгіш өсімдіктер, ағаш орындықтар және өткізгіш эко-плитка",
+        "Жерасты резервуарда сақтап, жазда шатыр бағы мен жылыжайды суару"
+      ],
+      metrics: [
+        { v: "Көктем → Жаз", l: "Су сақтау" },
+        { v: "Тұйық цикл", l: "Қайта суару" },
+        { v: "2027–2035", l: "Кезең" }
+      ],
+      note: "Нақты орналасқан жер — Республика алаңы, Алматы (Wikimedia Commons, Igor Savin, Public domain) → жобалық дизайн-концепт"
     }
   ],
 
@@ -889,10 +961,12 @@ window.GAA_DATA = {
       num: "01 · Green Roof",
       title: "Үй үстіндегі жасыл бақша (Жасыл шатыр)",
       tag: "Жазғы салқындау · Су ұстау",
-      img: "assets/ref_green_roof.jpg?v=20261221f",
+      img: "assets/ref_green_roof.jpg?v=20261221g",
       worldRef: "Базель (Швейцария) — 2002 жылдан бері барлық жаңа және жөнделген жалпақ шатырларда жасыл жабын міндетті; Чикаго қалалық әкімдігі шатыры (суретте) жаңбыр суын ұстап, ғимараттың қызуын азайтады [18].",
       almatyWhere: "Жер тапшы тығыз аудандар (Алмалы, Әуезов, Бостандық) — көпқабатты тұрғын үй, мектеп пен сауда орталықтарының жалпақ төбелері.",
       projectLink: "Шағын саябақ пен вертикалды бақты толықтырады: қосымша жер сатып алмай-ақ жоғары қабатта демалыс бақшасын ашу.",
+      dioramaId: "ecohub",
+      beforeAfterId: "rooftop",
       actionType: "prop",
       actionTarget: "prop_wall_almaly",
       actionLabel: "Картадан қарау (Алмалы)"
@@ -902,10 +976,12 @@ window.GAA_DATA = {
       num: "02 · Urban Greenhouse",
       title: "Қалалық қысқы жылыжай",
       tag: "−20 °C қыста жұмыс істейді",
-      img: "assets/ref_greenhouse.jpg?v=20261221f",
+      img: "assets/ref_greenhouse.jpg?v=20261221g",
       worldRef: "Lufa Farms (Монреаль, Канада) — қысқы аязда төменгі ғимарат жылуын пайдаланып, жаңбыр мен еріген қар суын (140 000 л резервуар) айналдырып өсімдік өсіреді [19].",
       almatyWhere: "Мектеп, университет (ҚазҰПУ) пен аудандық саябақ жанындағы немесе ірі ғимарат төбесіндегі қысқы жылыжай мен көшетхана.",
       projectLink: "Алматының суық қысында да жасыл ортаны сақтап, қалаға қажетті жергілікті көшеттерді (қарағаш, емен, ирис) өзімізде өсіру.",
+      dioramaId: "ecohub",
+      beforeAfterId: "rooftop",
       actionType: "prop",
       actionTarget: "prop_sayaly_park",
       actionLabel: "Картадан қарау (Саялы)"
@@ -915,10 +991,12 @@ window.GAA_DATA = {
       num: "03 · Indoor Botanical Atrium",
       title: "Жабық ботаникалық бақ (Биокүмбез)",
       tag: "4 маусым · Таза ауа",
-      img: "assets/ref_botanical_dome.jpg?v=20261221f",
+      img: "assets/ref_botanical_dome.jpg?v=20261221g",
       worldRef: "Jewel Changi Airport (Сингапур) — 40 м Rain Vortex сарқырамасы мен 900–2 000 ағаш, 60 000+ бұта өсетін жабық орман алқабы; жаңбыр суын сүзіп, қайта суаруға қолданады [18].",
       almatyWhere: "Алматы әуежайының жаңа терминалы, ірі көлік тораптары немесе Алатау/Наурызбай қоғамдық орталығындағы қысқы ботаникалық атриум.",
       projectLink: "Қысқы түтін мен аяз кезеңінде отбасылар, балалар мен қарттар демалатын жыл бойғы қоғамдық жасыл кеңістік.",
+      dioramaId: "ecohub",
+      beforeAfterId: "dome",
       actionType: "park",
       actionTarget: "botanical",
       actionLabel: "Картадан қарау (Ботаникалық бақ)"
@@ -928,10 +1006,12 @@ window.GAA_DATA = {
       num: "04 · Rain & Snowmelt Reservoir",
       title: "Жаңбыр мен еріген қар суы резервуары",
       tag: "Көктемгі қар → Жазғы суару",
-      img: "assets/ref_water_reservoir.jpg?v=20261221f",
+      img: "assets/ref_water_reservoir.jpg?v=20261221g",
       worldRef: "Benthemplein Water Square (Роттердам, Нидерланд, 1 700–1 800 м³) және Монреальдың көшелік су сүзу арнасы (суретте): нөсерде суды ұстап, құрғақ кезде ағаштарды суаруға береді [20].",
       almatyWhere: "Сейфуллин, ҮАК бойы және Алатау/Наурызбай жаңа тірек саябақтарының астындағы көктемгі қар суын жинау цистерналары.",
       projectLink: "Био-арықтар мен жаңбыр бақтарын біртұтас циклге қосады: көктемгі еріген қар суын сақтап, шілде–тамыз аптабында саябақ пен шатыр бағын суару.",
+      dioramaId: "ecohub",
+      beforeAfterId: "reservoir",
       actionType: "prop",
       actionTarget: "prop_rain_seyfullin",
       actionLabel: "Картадан қарау (Сейфуллин)"
