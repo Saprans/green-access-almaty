@@ -15,6 +15,12 @@
 - **05 · Абай даңғ. / Алатау вертикалды бағы (`assets/before_green_wall.jpg`)**: [File:Abay 130 residential complex facade at Abay Avenue 130k3 in Almaty.jpg](https://commons.wikimedia.org/wiki/File:Abay_130_residential_complex_facade_at_Abay_Avenue_130k3_in_Almaty.jpg) — авторы: **Lijingys**, лицензиясы: **CC0 1.0**. `assets/after_green_wall.jpg` — сол ракурсқа бекітілген жобалық визуалды концепт.
 - **06 · Желтоқсан–Әйтеке би смарт эко-урналары (`assets/before_eco_bins.jpg`)**: [File:Алматы, урна на Желтоксан-Айтеке би.jpg](https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_%D1%83%D1%80%D0%BD%D0%B0_%D0%BD%D0%B0_%D0%96%D0%B5%D0%BB%D1%82%D0%BE%D0%BA%D1%81%D0%B0%D0%BD-%D0%90%D0%B9%D1%82%D0%B5%D0%BA%D0%B5_%D0%B1%D0%B8.jpg) — авторы: **Nikolai Bulykin**, лицензиясы: **CC BY-SA 4.0**. `assets/after_eco_bins.jpg` — сол ракурсқа бекітілген жобалық визуалды концепт.
 
+## Сәулеттік-экологиялық референстер (Wikimedia Commons)
+- **01 · Үй үстіндегі жасыл бақша (`assets/ref_green_roof.jpg`)**: [File:20080708 Chicago City Hall Green Roof Edit1.jpg](https://commons.wikimedia.org/wiki/File:20080708_Chicago_City_Hall_Green_Roof_Edit1.jpg) — авторы: **TonyTheTiger / raeky**, лицензиясы: **CC BY-SA 3.0**.
+- **02 · Қалалық қысқы жылыжай (`assets/ref_greenhouse.jpg`)**: [File:Threave Gardens Greenhouse, Various plants - geograph.org.uk - 7571898.jpg](https://commons.wikimedia.org/wiki/File:Threave_Gardens_Greenhouse,_Various_plants_-_geograph.org.uk_-_7571898.jpg) — авторы: **Michael Garlick**, лицензиясы: **CC BY-SA 2.0**.
+- **03 · Жабық ботаникалық бақ (`assets/ref_botanical_dome.jpg`)**: [File:Jewel-Changi Airport.jpg](https://commons.wikimedia.org/wiki/File:Jewel-Changi_Airport.jpg) — авторы: **LanBo0428**, лицензиясы: **CC BY-SA 4.0**.
+- **04 · Жаңбыр мен еріген қар суы резервуары (`assets/ref_water_reservoir.jpg`)**: [File:Street Retention Basin Montreal.jpg](https://commons.wikimedia.org/wiki/File:Street_Retention_Basin_Montreal.jpg) — авторы: **Calvin411**, лицензиясы: **CC BY-SA 4.0**.
+
 ## Интерфейс және кітапханалар
 - Дизайн жүйесі: [unslop](https://github.com/heydamir/unslop) — Damir Sokolovsky (`@heydamir`, **CC BY 4.0**)
 - Қаріптер: **IBM Plex Sans** және **IBM Plex Mono** (SIL Open Font License)

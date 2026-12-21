@@ -613,7 +613,7 @@
     const c35 = Number(p.cov2035);
     const c40 = Number(p.cov2040);
 
-    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221e" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221e" : "assets/tier_1_park.jpg";
+    hero.src = c26 < 35 ? "assets/after_pocket_park.jpg?v=20261221f" : c26 < 46 ? "assets/after_green_corridor.jpg?v=20261221f" : "assets/tier_1_park.jpg";
     hero.alt = p.name;
     tag.textContent = p.tierLabel || "Аудан талдауы";
 
@@ -719,6 +719,15 @@
     state.map.flyTo({ center: anchor, zoom: 12.15, pitch: state.is3d ? 46 : 0, duration: 950 });
   }
 
+  function flyToPark(id) {
+    const pk = DATA.parks.find((x) => x.id === id);
+    if (!pk) return;
+    openParkDrawer(pk);
+    if (state.ready && state.map) {
+      state.map.flyTo({ center: pk.coords, zoom: 13.8, pitch: state.is3d ? 48 : 0, duration: 1050 });
+    }
+  }
+
   function flyToProposal(id) {
     const pr = DATA.proposals.find((x) => x.id === id);
     if (!pr) return;
@@ -740,7 +749,7 @@
 
   window.GAAMap = {
     init, setLayer, setIsoRing, setAmenityFilter, setBasemap, set3D,
-    setYear, setYearByIndex, togglePlay, flyToDistrict, flyToProposal,
+    setYear, setYearByIndex, togglePlay, flyToDistrict, flyToPark, flyToProposal,
     resetView, closeDrawer, resize
   };
 })();

@@ -253,6 +253,11 @@
     setTimeout(() => window.GAAMap && window.GAAMap.flyToProposal(propId), 220);
   }
 
+  function jumpToPark(parkId) {
+    switchView("map");
+    setTimeout(() => window.GAAMap && window.GAAMap.flyToPark(parkId), 220);
+  }
+
   function wireBaDrag() {
     const stage = document.getElementById("ba-compare");
     if (!stage) return;
@@ -443,6 +448,45 @@
     `).join("");
   }
 
+  // 4 сезонных архитектурных референса (крыша, теплица, биокупол, резервуар)
+  function renderArchRefs() {
+    const cycleEl = document.getElementById("arch-cycle");
+    if (cycleEl && DATA.archCycle) {
+      cycleEl.innerHTML = DATA.archCycle.map((st) => `
+        <div class="ref-cycle-step">
+          <div class="ref-cycle-kicker"><span class="ref-swatch" aria-hidden="true"></span>${st.step}</div>
+          <div class="ref-cycle-txt">${st.text}</div>
+        </div>
+      `).join("");
+    }
+
+    const grid = document.getElementById("arch-refs-grid");
+    if (!grid || !DATA.archRefs) return;
+    grid.innerHTML = DATA.archRefs.map((r) => {
+      const fn = r.actionType === "park" ? "jumpToPark" : "jumpToProposal";
+      return `
+        <article class="ref-card">
+          <img class="ref-img" src="${r.img}" alt="${r.title}" loading="lazy" decoding="async">
+          <div class="ref-body">
+            <div class="sol-head">
+              <span class="sol-kicker">${r.num}</span>
+              <span class="info-tag green">${r.tag}</span>
+            </div>
+            <h3 class="sol-title">${r.title}</h3>
+            <dl class="ref-dl">
+              <div class="ref-dl-row"><dt>Әлемдік үлгі</dt><dd>${r.worldRef}</dd></div>
+              <div class="ref-dl-row"><dt>Алматыда қайда</dt><dd>${r.almatyWhere}</dd></div>
+              <div class="ref-dl-row"><dt>Жобамен байланысы</dt><dd>${r.projectLink}</dd></div>
+            </dl>
+            <div class="ref-actions">
+              <button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.${fn}('${r.actionTarget}')">${r.actionLabel}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
   // графики и qr-код
   function renderResearch() {
     const dBox = document.getElementById("res-districts-chart");
@@ -563,6 +607,7 @@
     renderPilotPassport();
     renderRoadmap();
     renderWorldCases();
+    renderArchRefs();
     renderResearch();
 
     const qrBtn = document.getElementById("qr-update-btn");
@@ -582,5 +627,5 @@
     }
   });
 
-  window.GAAApp = { switchView, openDiorama, openBeforeAfter, jumpFromBA, jumpToProposal };
+  window.GAAApp = { switchView, openDiorama, openBeforeAfter, jumpFromBA, jumpToProposal, jumpToPark };
 })();

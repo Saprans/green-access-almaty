@@ -966,11 +966,18 @@ button:focus-visible, input:focus-visible {
 /* 6 решений — кайда, кашан, калай */
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
+.sol-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
 .sol-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 16px;
+  gap: 8px;
 }
 
 .sol-grid {
@@ -1188,9 +1195,100 @@ button:focus-visible, input:focus-visible {
   box-shadow: var(--shadow-sm);
 }
 .world-card img { width: 100%; height: 156px; object-fit: cover; display: block; }
-.world-card-body { padding: 14px 16px; }
+.world-card-body { padding: 16px; }
 .world-card-city { font-size: 14px; font-weight: 500; color: var(--ink); }
-.world-card-txt { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.48; }
+.world-card-txt { font-size: 12.5px; color: var(--ink-2); margin-top: 8px; line-height: 1.48; }
+
+/* 4 сезонных архитектурных референса */
+.ref-cycle {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ref-cycle-step {
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+.ref-cycle-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.ref-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.ref-cycle-txt {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ref-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.ref-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: var(--raised);
+}
+.ref-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.ref-dl {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.ref-dl-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.ref-dl-row dt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.ref-dl-row dd {
+  margin: 0;
+  color: var(--ink);
+}
+.ref-actions {
+  margin-top: auto;
+  padding-top: 4px;
+}
 
 /* исследования и qr */
 .stat-strip {
@@ -1318,8 +1416,8 @@ button:focus-visible, input:focus-visible {
 /* мобилка и планшеты */
 @media (max-width: 1120px) {
   .diorama-shell, .ba-grid, .res-grid, .passport-card { grid-template-columns: minmax(0, 1fr); height: auto; max-height: none; }
-  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ba-tabs, .sol-grid, .roadmap-grid { grid-template-columns: minmax(0, 1fr); }
+  .stat-strip, .ref-cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ba-tabs, .sol-grid, .roadmap-grid, .ref-grid { grid-template-columns: minmax(0, 1fr); }
   .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .world-grid { grid-template-columns: minmax(0, 1fr); }
   .tl-kpis, .brand-sub, .meta-stat { display: none; }
@@ -1328,8 +1426,9 @@ button:focus-visible, input:focus-visible {
 }
 @media (max-width: 720px) {
   .page-wrap { padding: 20px 16px 48px; }
-  .stat-strip, .matrix-grid { grid-template-columns: minmax(0, 1fr); }
+  .stat-strip, .matrix-grid, .ref-cycle { grid-template-columns: minmax(0, 1fr); }
   .sol-qa-row { grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
+  .ref-dl-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .chart-row { grid-template-columns: 80px minmax(0, 1fr) 104px; gap: 8px; }
   .mat-group { white-space: normal; }
   .mat-table, .mat-table tbody, .mat-table tr, .mat-table td { display: block; width: 100%; }

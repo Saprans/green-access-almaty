@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/app.css?v=20261221e">
+  <link rel="stylesheet" href="css/app.css?v=20261221f">
 
   <script type="importmap">
   {
@@ -293,7 +293,7 @@
             </div>
 
             <div id="diorama-fallback" class="diorama-fallback">
-              <img src="assets/after_pocket_park.jpg?v=20261221e" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
+              <img src="assets/after_pocket_park.jpg?v=20261221f" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
               <p class="fallback-note">Бұл құрылғыда WebGL қолжетімсіз. «Бұрын / Кейін» бөлімінен жобалық визуалды қараңыз.</p>
             </div>
           </div>
@@ -365,9 +365,9 @@
 
         <div class="ba-grid">
           <div id="ba-compare" class="ba-compare" tabindex="0" role="slider" aria-label="Бұрын және кейін салыстыру" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221e" alt="Бұрын" decoding="async">
+            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221f" alt="Бұрын" decoding="async">
             <div id="ba-after-wrap" class="ba-after-wrap">
-              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221e" alt="Кейін" decoding="async">
+              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221f" alt="Кейін" decoding="async">
             </div>
             <span class="ba-badge before">Бұрын</span>
             <span class="ba-badge after">Кейін</span>
@@ -408,10 +408,13 @@
           </div>
         </div>
 
-        <div id="sol-filters" class="sol-filters" role="group" aria-label="Кезең бойынша сүзгі">
-          <button class="chip active" type="button" data-sol-filter="all">Барлығы (6)</button>
-          <button class="chip" type="button" data-sol-filter="p1">I кезең · 2026–2027 (3)</button>
-          <button class="chip" type="button" data-sol-filter="p2">II–III кезең · 2027–2040 (3)</button>
+        <div class="sol-bar">
+          <div id="sol-filters" class="sol-filters" role="group" aria-label="Кезең бойынша сүзгі">
+            <button class="chip active" type="button" data-sol-filter="all">Барлығы (6)</button>
+            <button class="chip" type="button" data-sol-filter="p1">I кезең · 2026–2027 (3)</button>
+            <button class="chip" type="button" data-sol-filter="p2">II–III кезең · 2027–2040 (3)</button>
+          </div>
+          <button class="chip" type="button" onclick="document.getElementById('arch-refs-heading').scrollIntoView({behavior:'smooth'})">4 сәулеттік референс ↓</button>
         </div>
 
         <div id="solutions-grid" class="sol-grid"></div>
@@ -430,6 +433,11 @@
         <h2 class="section-heading">Неліктен бұл тәсіл жұмыс істейді — әлемдік үлгілер</h2>
         <p class="section-lead">Алматыға ұқсас өзен арналары мен тығыз аудандары бар қалаларда дәлелденген нәтижелер</p>
         <div id="world-grid" class="world-grid"></div>
+
+        <h2 id="arch-refs-heading" class="section-heading">Келесі деңгей референстері: 4 маусымдық жасыл жүйе</h2>
+        <p class="section-lead">Алматының жер тапшылығы, қысқы аязы (−20 °C) және жазғы қуаңшылығына бейімделген 4 әлемдік сәулеттік үлгі — еріген қар суынан бастап үй төбесіндегі баққа дейінгі тұйық цикл</p>
+        <div id="arch-cycle" class="ref-cycle"></div>
+        <div id="arch-refs-grid" class="ref-grid"></div>
       </div>
     </section>
 
@@ -514,10 +522,10 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="js/almaty-geo.js?v=20261221e"></script>
-  <script src="js/data.js?v=20261221e"></script>
-  <script src="js/map.js?v=20261221e"></script>
-  <script src="js/app.js?v=20261221e"></script>
-  <script type="module" src="js/diorama3d.js?v=20261221e"></script>
+  <script src="js/almaty-geo.js?v=20261221f"></script>
+  <script src="js/data.js?v=20261221f"></script>
+  <script src="js/map.js?v=20261221f"></script>
+  <script src="js/app.js?v=20261221f"></script>
+  <script type="module" src="js/diorama3d.js?v=20261221f"></script>
 </body>
 </html>
