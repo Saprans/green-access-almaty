@@ -219,7 +219,7 @@
     const note = document.getElementById("ba-note");
     if (bImg) { bImg.src = item.beforeImg; bImg.alt = item.title + " — Дейін"; }
     if (aImg) { aImg.src = item.afterImg;  aImg.alt = item.title + " — Кейін"; }
-    if (note) note.textContent = item.note;
+    if (note) note.textContent = item.caption || item.title;
 
     const info = document.getElementById("ba-info-card");
     if (info) {
@@ -336,13 +336,13 @@
         actions.push(`<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.jumpToProposal('${s.mapPropId}')">Картадан көру</button>`);
       }
       if (s.dioramaId) {
-        actions.push(`<button class="btn-primary btn-sm" type="button" onclick="window.GAAApp.openDiorama('${s.dioramaId}')">3D макетте</button>`);
+        actions.push(`<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.openDiorama('${s.dioramaId}')">3D макетте</button>`);
       }
       if (s.beforeAfterId) {
         actions.push(`<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.openBeforeAfter('${s.beforeAfterId}')">Бұрын / Кейін</button>`);
       }
       if (s.ext3dUrl) {
-        actions.push(`<a class="btn-primary btn-sm" href="${s.ext3dUrl}" target="_blank" rel="noopener">${s.ext3dLabel}</a>`);
+        actions.push(`<a class="btn-secondary btn-sm" href="${s.ext3dUrl}" target="_blank" rel="noopener">${s.ext3dLabel}</a>`);
       }
       if (s.researchJump) {
         actions.push(`<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.switchView('research')">Сауалнама нәтижесі</button>`);
@@ -500,7 +500,7 @@
               <div class="ref-dl-row"><dt>Жобамен байланысы</dt><dd>${r.projectLink}</dd></div>
             </dl>
             <div class="ref-actions">
-              ${r.dioramaId ? `<button class="btn-primary btn-sm" type="button" onclick="window.GAAApp.openDiorama('${r.dioramaId}')">3D макетте</button>` : ""}
+              ${r.dioramaId ? `<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.openDiorama('${r.dioramaId}')">3D макетте</button>` : ""}
               ${r.beforeAfterId ? `<button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.openBeforeAfter('${r.beforeAfterId}')">Бұрын / Кейін</button>` : ""}
               <button class="btn-secondary btn-sm" type="button" onclick="window.GAAApp.${fn}('${r.actionTarget}')">${r.actionLabel}</button>
             </div>
@@ -579,7 +579,7 @@
         return;
       } catch (_) {}
     }
-    box.innerHTML = `<div style="font-size:10px;color:#10241c;text-align:center;font-weight:700">QR<br>дайын емес</div>`;
+    box.innerHTML = `<div style="font-size:10px;color:#10241c;text-align:center;font-weight:500">QR<br>дайын емес</div>`;
   }
 
   function downloadQrPng() {

@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/app.css?v=20261221h">
+  <link rel="stylesheet" href="css/app.css?v=20261221i">
 
   <script type="importmap">
   {
@@ -83,7 +83,7 @@
             <span class="panel-title">Карта қабаттары</span>
             <span class="meta-count">5 қабат</span>
           </div>
-          <p class="panel-guide">Қабаттарды қосып-өшіріңіз; аудан не нүктені бассаңыз толық ақпарат ашылады</p>
+          <p class="panel-guide">Қабатты қосып-өшіріңіз · ауданды не нүктені басыңыз</p>
 
           <div class="layer-list">
             <button class="layer-btn active" type="button" data-layer="parks">
@@ -257,7 +257,7 @@
           <div>
             <div class="page-kicker">Интерактивті 3D макет · 4 негізгі пилоттық түр</div>
             <h1 class="page-h1">Алматыда не саламыз: 3D пилоттық модельдер</h1>
-            <p class="page-lead">Тінтуірмен бұрып, жақындатыңыз; оң жақтағы жүгірткімен аумақтың қазіргі (0%) және жобадан кейінгі (100%) күйін салыстырыңыз</p>
+            <p class="page-lead">Тінтуірмен бұрып, оң жақтағы жүгірткімен «Бұрын (0%)» мен «Кейін (100%)» күйін салыстырыңыз</p>
           </div>
           <div class="hero-actions">
             <a class="btn-secondary" href="https://saprans.github.io/jasyl-qala-3d/" target="_blank" rel="noopener">Толық экранды 3D орам (жел / жаңбыр) ↗</a>
@@ -294,7 +294,7 @@
             </div>
 
             <div id="diorama-fallback" class="diorama-fallback">
-              <img src="assets/after_pocket_park.jpg?v=20261221h" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
+              <img src="assets/after_pocket_park.jpg?v=20261221i" alt="3D макет алдын ала қарау" loading="lazy" decoding="async">
               <p class="fallback-note">Бұл құрылғыда WebGL қолжетімсіз. «Бұрын / Кейін» бөлімінен жобалық визуалды қараңыз.</p>
             </div>
           </div>
@@ -358,7 +358,7 @@
           <div>
             <div class="page-kicker">9 визуалды салыстыру · 6 шешім + 4 маусымдық референс</div>
             <h1 class="page-h1">Бұрын / Кейін визуалды салыстыру</h1>
-            <p class="page-lead">Сол жақ («Бұрын») — Алматының нақты фотосы; оң жақ («Кейін») — дәл сол ракурсқа салынған жобалық өзгеріс. Тұтқаны сүйреп салыстырыңыз</p>
+            <p class="page-lead">Сол жақ — Алматының нақты фотосы, оң жақ — жобадан кейінгі нұсқа · тұтқаны сүйреңіз</p>
           </div>
         </div>
 
@@ -366,9 +366,9 @@
 
         <div class="ba-grid">
           <div id="ba-compare" class="ba-compare" tabindex="0" role="slider" aria-label="Бұрын және кейін салыстыру" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221h" alt="Бұрын" decoding="async">
+            <img id="ba-before-img" class="ba-img" src="assets/before_pocket_park.jpg?v=20261221i" alt="Бұрын" decoding="async">
             <div id="ba-after-wrap" class="ba-after-wrap">
-              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221h" alt="Кейін" decoding="async">
+              <img id="ba-after-img" class="ba-img" src="assets/after_pocket_park.jpg?v=20261221i" alt="Кейін" decoding="async">
             </div>
             <span class="ba-badge before">Бұрын</span>
             <span class="ba-badge after">Кейін</span>
@@ -398,7 +398,7 @@
           <div>
             <div class="page-kicker">Практикалық бөлім (3.4) · Қайда? · Қашан? · Қалай? · Материалдар</div>
             <h1 class="page-h1">Алматыны жасылдандырудың 6 нақты шешімі</h1>
-            <p class="page-lead">Әр шешім бойынша қысқа әрі түсінікті жауап: қай жерде жасалады, қашан іске асады, қандай материалдар қолданылады және қаржы көзі қандай</p>
+            <p class="page-lead">Әр шешімнің нақты орны, мерзімі, тәсілі және материалдары</p>
           </div>
           <div class="hero-actions">
             <button class="btn-primary" type="button" onclick="window.GAAApp.openDiorama('pocket')">
@@ -465,13 +465,13 @@
             <div class="stat-sub">Алатау 17,8% vs Алмалы 74,0%</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Тұрғындар сауалнамасы (n = 52)</div>
-            <div class="stat-val">52 адам</div>
+            <div class="stat-label">Тұрғындар сауалнамасы (адам)</div>
+            <div class="stat-val">52</div>
             <div class="stat-sub">50% (26 адам) қоқысқа шағымданды</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">GIS талдаудағы жасыл нысандар</div>
-            <div class="stat-val">133 нысан</div>
+            <div class="stat-label">GIS талдаудағы жасыл нысан</div>
+            <div class="stat-val">133</div>
             <div class="stat-sub">2.1-бөлімде 101 негізгі нысан</div>
           </div>
         </div>
@@ -479,7 +479,7 @@
         <div class="res-grid">
           <div class="card">
             <h2 class="card-title">8 аудан: үйден 700 м (10 мин жаяу) саябақпен қамтылуы</h2>
-            <p class="card-lead">Пайыз — сол аудан аумағының қанша бөлігі жақын саябаққа 10 минут жаяу (700 м) жете алатынын көрсетеді. Мысалы, Алатауда 17,8% — яғни 82,2% аумақта жақын саябақ жоқ; ашық жолақ 2035 жылғы мақсатты білдіреді.</p>
+            <p class="card-lead">Аудан аумағының қанша бөлігі саябаққа 10 мин жаяу (700 м) жететінін көрсетеді; ашық жолақ — 2035 мақсат</p>
             <div class="chart-legend" aria-hidden="true">
               <span class="legend-item"><span class="legend-swatch" style="background:#b84a3b"></span>Шұғыл тапшылық (&lt;25%)</span>
               <span class="legend-item"><span class="legend-swatch" style="background:#6e665b"></span>Орташа деңгей (25–50%)</span>
@@ -491,7 +491,7 @@
 
           <div class="card">
             <h2 class="card-title">Тұрғындар сауалнамасы (52 адам): басты шағымдар</h2>
-            <p class="card-lead">Алматының 52 тұрғынынан сұралды (бір адам бірнеше мәселені таңдай алды, сондықтан пайыз қосындысы 100%-дан асады). Әр жолда қанша адам атағаны және біздің шешім көрсетілген.</p>
+            <p class="card-lead">Бір адам бірнеше мәселе таңдай алды, сондықтан қосындысы 100%-дан асады</p>
             <div id="res-survey-chart"></div>
           </div>
         </div>
@@ -523,10 +523,10 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="js/almaty-geo.js?v=20261221h"></script>
-  <script src="js/data.js?v=20261221h"></script>
-  <script src="js/map.js?v=20261221h"></script>
-  <script src="js/app.js?v=20261221h"></script>
-  <script type="module" src="js/diorama3d.js?v=20261221h"></script>
+  <script src="js/almaty-geo.js?v=20261221i"></script>
+  <script src="js/data.js?v=20261221i"></script>
+  <script src="js/map.js?v=20261221i"></script>
+  <script src="js/app.js?v=20261221i"></script>
+  <script type="module" src="js/diorama3d.js?v=20261221i"></script>
 </body>
 </html>
