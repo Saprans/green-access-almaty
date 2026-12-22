@@ -306,7 +306,7 @@
       paint: { "line-color": "#144833", "line-width": 1.5, "line-opacity": 0.85 }
     });
 
-    // Clickable districts -> drawer
+    // клик по району -> боковая карточка
     map.on("click", "districts-fill", (e) => {
       if (!e.features || !e.features.length) return;
       const p = e.features[0].properties;
@@ -324,7 +324,7 @@
   function addDomMarkers() {
     const map = state.map;
 
-    // District labels (urban anchors)
+    // подписи районов
     DISTRICTS.features.forEach((f) => {
       const p = f.properties;
       const anchor = LABEL_ANCHORS[p.name] || [p.lon, p.lat];
@@ -341,7 +341,7 @@
       state.labelMarkers.push({ marker, el, props: p });
     });
 
-    // Layer 1 & 4: Existing parks
+    // 1 и 4 слой: существующие парки
     DATA.parks.forEach((p) => {
       const el = document.createElement("div");
       el.className = "mk-park";
@@ -366,7 +366,7 @@
       state.parkMarkers.push({ marker, el, park: p });
     });
 
-    // Layer 5: Proposed JASYL QALA interventions
+    // 5 слой: наши предложения
     DATA.proposals.forEach((pr) => {
       const el = document.createElement("div");
       el.className = pr.kind === "busstop" ? "mk-bus"
@@ -405,7 +405,7 @@
     if (!state.ready) return;
     const map = state.map;
 
-    // Layer 3: deficit choropleth / extrusion
+    // 3 слой: дефицит (2D/3D)
     const showDef = state.layers.deficit;
     map.setLayoutProperty("districts-fill", "visibility", showDef && !state.is3d ? "visible" : "none");
     map.setLayoutProperty("districts-extrude", "visibility", showDef && state.is3d ? "visible" : "none");
@@ -414,7 +414,7 @@
       el.style.display = showDef ? "block" : "none";
     });
 
-    // Layer 2: isochrones
+    // 2 слой: изохроны 5/10/15 мин
     const showIso = state.layers.isochrone;
     const show5 = showIso && (state.isoRing === "all" || Number(state.isoRing) === 5);
     const show10 = showIso && (state.isoRing === "all" || Number(state.isoRing) === 10);
@@ -425,7 +425,7 @@
       map.setLayoutProperty(`iso-15-${s}`, "visibility", show15 ? "visible" : "none");
     });
 
-    // Layer 1 & 4: parks + amenity highlight filter
+    // 1 и 4 слой: парки и фильтр инфраструктуры
     const showParks = state.layers.parks;
     const filterKey = state.amenityFilter;
     state.parkMarkers.forEach(({ el, park }) => {
@@ -445,7 +445,7 @@
       }
     });
 
-    // Layer 5: proposals
+    // 5 слой: предложения
     const showProps = state.layers.proposals;
     state.propMarkers.forEach(({ el, prop }) => {
       el.style.display = showProps ? "grid" : "none";
@@ -455,7 +455,7 @@
       el.style.filter = active ? "none" : "saturate(0.6)";
     });
 
-    // River corridor width grows in 2029+
+    // ширина речного коридора с 2029+
     const wide = state.year >= 2029;
     map.setPaintProperty("rivers-halo", "line-width", wide ? 14 : 7);
     map.setPaintProperty("rivers-halo", "line-opacity", wide ? 0.52 : 0.32);

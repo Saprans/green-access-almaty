@@ -319,7 +319,7 @@ function makeBusSignTex() {
   g.strokeStyle = "rgba(239,233,222,0.18)";
   g.lineWidth = 3;
   g.strokeRect(2, 2, 508, 92);
-  // Green rounded route badge "12" matching after_green_stop.jpg
+  // зеленый бейдж маршрута 12
   g.fillStyle = "#1b5e43";
   g.beginPath();
   g.roundRect(18, 18, 72, 60, 12);

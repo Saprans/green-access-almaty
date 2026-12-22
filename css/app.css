@@ -1,4 +1,4 @@
-/* цвета и шрифты, warm paper ramp из unslop */
+/* цвета и шрифты */
 :root {
   --bg: #f6f3ee;
   --surface: #fdfbf7;
@@ -266,7 +266,7 @@ button:focus-visible, input:focus-visible {
 .chip.active { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .chip.active-blue { background: var(--river); border-color: var(--river); color: var(--surface); }
 
-/* Range Slider */
+/* ползунок */
 .range-track-input {
   -webkit-appearance: none;
   appearance: none;
@@ -290,7 +290,7 @@ button:focus-visible, input:focus-visible {
 }
 .range-track-input::-webkit-slider-thumb:active { transform: scale(0.94); cursor: grabbing; }
 
-/* ====== MAP VIEW ====== */
+/* карта */
 #map { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .map-overlay-left {
@@ -400,7 +400,7 @@ button:focus-visible, input:focus-visible {
 .dist-bar-fill { display: block; height: 100%; border-radius: 2px; }
 .dist-row-pct { font-family: var(--mono); font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; }
 
-/* Map Top-Right Controls */
+/* кнопки справа сверху */
 .map-controls-tr {
   position: absolute;
   top: 16px; right: 16px;
@@ -468,7 +468,7 @@ button:focus-visible, input:focus-visible {
 .quick-site-btn:hover { background: var(--raised); }
 .quick-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
 
-/* Bottom Timeline Simulation Dock */
+/* нижний таймлайн */
 .timeline-dock {
   position: absolute;
   left: 16px; right: 16px; bottom: 16px;
@@ -513,7 +513,7 @@ button:focus-visible, input:focus-visible {
 }
 .tl-kpi-lbl { font-size: 11px; color: var(--ink-3); margin-top: 2px; white-space: nowrap; }
 
-/* Right Detail Drawer */
+/* боковая карточка */
 .detail-drawer {
   position: absolute;
   top: 16px; right: 16px; bottom: 84px;
